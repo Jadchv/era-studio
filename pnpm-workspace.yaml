@@ -1,0 +1,5 @@
+# Makes this folder its own pnpm root (otherwise pnpm climbs up to a parent workspace)
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

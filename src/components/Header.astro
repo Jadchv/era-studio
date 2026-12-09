@@ -1,0 +1,26 @@
+---
+import { getSettings } from "../lib/content";
+
+const site = await getSettings();
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/", label: "Gallery", on: path === "/" },
+  { href: "/works/", label: "Works", on: path.startsWith("/works") },
+  { href: "/info/", label: "Info", on: path.startsWith("/info") },
+  { href: "/contact/", label: "Contact", on: path.startsWith("/contact") },
+];
+---
+<header>
+  <a href="/">{site.name}</a>
+  <span class="role">{site.role}</span>
+  <span class="loc">{site.city} <span id="clock" data-tz={site.timezone}>--:--</span></span>
+  <nav>{nav.map((l) => <a href={l.href} class:list={{ active: l.on }} aria-current={l.on ? "page" : undefined}>{l.label}</a>)}</nav>
+</header>
+
+<script>
+  // Studio's local time
+  const el = document.getElementById("clock")!;
+  const fmt = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", timeZone: el.dataset.tz });
+  const tick = () => (el.textContent = fmt.format(new Date()));
+  tick(); setInterval(tick, 1000);
+</script>

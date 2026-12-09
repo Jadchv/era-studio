@@ -1,0 +1,104 @@
+// Home: 3D ring (same geometry as rondo.framer.ai) driving the big lens image.
+// Thumbnails sit on a cylinder whose circumference is n x (thumb width + 10px); the front one grows to
+// 1.18x and lifts, linearly with its distance.
+import { lens, type LensBox } from "./lens";
+
+type P = { href: string; title: string; hero: string };
+const PROJECTS: P[] = JSON.parse(document.getElementById("projects-data")!.textContent || "[]");
+const $ = (id: string) => document.getElementById(id)!;
+const pad = (n: number) => String(n).padStart(2, "0");
+const home = $("home"), hero = $("hero") as LensBox, ring = $("ring"), ringWrap = $("ringWrap");
+
+if (PROJECTS.length) {
+  const STEP = 360 / PROJECTS.length;
+  const thumbs = [...document.querySelectorAll<HTMLElement>(".thumb")];
+  let angle = 0, target = 0, active = -1, R = 0, TH = 0, lastSent: number | null = null;
+  const snap = () => (target = Math.round(target / STEP) * STEP);
+  const cssPx = (v: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(v));
+  const measure = () => { R = PROJECTS.length * (cssPx("--tw") + 10) / (2 * Math.PI); TH = cssPx("--th"); lastSent = null; };
+  measure(); addEventListener("resize", measure);
+
+  const swapText = (el: HTMLElement, text: string) => {
+    const inner = document.createElement("span"); inner.textContent = text;
+    const clip = document.createElement("span"); clip.className = "clip"; clip.append(inner);
+    el.replaceChildren(clip);
+  };
+
+  // Hero box follows the visual's proportions, within 49vw x 53.8vh (phone: full width)
+  let heroRatio = 4 / 3;
+  const fitHero = () => {
+    const phone = innerWidth <= 809;
+    const maxW = phone ? innerWidth - 32 : innerWidth * 0.49, maxH = phone ? home.clientHeight * 0.55 : innerHeight * 0.538;
+    const w = Math.min(maxW, maxH * heroRatio), h = w / heroRatio;
+    Object.assign(hero.style, { width: `${w}px`, height: `${h}px` });
+    home.style.setProperty("--hero-w", `${w}px`);
+  };
+  addEventListener("resize", fitHero);
+  hero._onload = (im) => { heroRatio = im.naturalWidth / im.naturalHeight; fitHero(); };
+  fitHero();
+
+  const heroLens = lens(hero);
+  const setActive = (i: number) => {
+    if (i === active) return;
+    active = i;
+    const p = PROJECTS[i];
+    swapText($("counter"), `${pad(i + 1)} / ${PROJECTS.length}`);
+    swapText($("heroName"), p.title);
+    ($("heroName") as HTMLAnchorElement).href = hero.dataset.href = p.href;
+    hero.setAttribute("aria-label", `Open ${p.title}`);
+    heroLens.set(p.hero);
+  };
+
+  const frame = () => {
+    angle += (target - angle) * 0.13;
+    if (Math.abs(target - angle) < 0.001) angle = target;
+    if (angle !== lastSent) {
+      lastSent = angle;
+      ring.style.transform = `translateZ(${-R}px) rotateX(-6deg) rotateY(${-angle}deg)`;
+      thumbs.forEach((t, i) => {
+        const d = ((i * STEP - angle) % 360 + 540) % 360 - 180;   // signed distance to the front, in degrees
+        const e = Math.max(0, 1 - Math.abs(d) / STEP);            // 1 at the front, 0 one step away
+        const o = Math.min(1, Math.max(0, Math.cos(d * Math.PI / 180) / 0.52));
+        t.style.opacity = String(o); t.style.visibility = o ? "visible" : "hidden";
+        t.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px) translateY(${-0.18 * TH * e}px) scale(${1 + 0.18 * e})`;
+      });
+    }
+    const n = PROJECTS.length;
+    setActive(((Math.round(angle / STEP) % n) + n) % n);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  // Wheel / trackpad: one notch (or a short swipe) moves exactly one project
+  let wheelAcc = 0, wheelLock = 0;
+  home.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    if (performance.now() < wheelLock) return;
+    wheelAcc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(wheelAcc) < 30) return;
+    snap(); target += Math.sign(wheelAcc) * STEP;
+    wheelAcc = 0; wheelLock = performance.now() + 280;
+  }, { passive: false });
+
+  let dragX: number | null = null, vel = 0, moved = false;
+  ringWrap.addEventListener("pointerdown", (e) => { dragX = e.clientX; vel = 0; moved = false; ringWrap.setPointerCapture(e.pointerId); });
+  ringWrap.addEventListener("pointermove", (e) => {
+    if (dragX === null) return;
+    const dx = e.clientX - dragX; dragX = e.clientX;
+    if (Math.abs(dx) > 2) moved = true;
+    vel = -dx * 0.35; target += vel;
+  });
+  ringWrap.addEventListener("pointerup", (e) => {
+    dragX = null;
+    if (moved) { target += vel * 8; snap(); return; }
+    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>(".thumb");
+    if (!el) return;
+    target += ((+el.dataset.i! * STEP - target) % 360 + 540) % 360 - 180;
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { target += STEP; snap(); }
+    if (e.key === "ArrowLeft") { target -= STEP; snap(); }
+    if (e.key === "Enter" && hero.dataset.href) location.href = hero.dataset.href;
+  });
+  hero.addEventListener("click", () => hero.dataset.href && (location.href = hero.dataset.href));
+}

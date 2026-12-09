@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "era-studio",
+  "compatibility_date": "2026-12-09",
+  // Static site: Cloudflare serves the dist/ folder built by `pnpm build`; unknown URLs get 404.html
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

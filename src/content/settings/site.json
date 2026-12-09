@@ -1,0 +1,23 @@
+[
+  {
+    "id": "site",
+    "name": "Era Studio®",
+    "role": "Branding designer",
+    "city": "Paris",
+    "timezone": "Europe/Paris",
+    "email": "hello@example.com",
+    "phone": "+33 6 00 00 00 00",
+    "address": "Paris, France",
+    "socials": [
+      { "label": "Instagram", "url": "https://www.instagram.com/" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/" },
+      { "label": "Behance", "url": "https://www.behance.net/" }
+    ],
+    "bio": "Designer indépendant basé à Paris. Il construit des identités, du packaging et des sites pour des fondateurs et de petits studios attentifs aux détails.",
+    "contactIntro": "Parle-moi de ta marque, de ton calendrier et de ce dont tu as besoin. Je réponds à chaque message sous deux jours ouvrés.",
+    "portrait": "./portrait.jpg",
+    "capabilities": ["Brand Identity", "Art Direction", "Packaging", "Editorial Design", "Web Design", "Motion & 3D"],
+    "clients": ["Durex", "IMA", "Babolat", "Moko Coffee Shop", "Parc Floral"],
+    "approach": ["Listen", "Research", "Sketch", "Refine", "Launch"]
+  }
+]

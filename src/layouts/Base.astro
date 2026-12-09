@@ -1,0 +1,27 @@
+---
+import "@fontsource-variable/inter/opsz.css";
+import "@fontsource-variable/inter/opsz-italic.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import { getSettings } from "../lib/content";
+
+interface Props { title?: string; description?: string; preload?: string }
+const { title, description, preload } = Astro.props;
+const site = await getSettings();
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Portfolio`;
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description ?? `${site.name}, ${site.role.toLowerCase()} — ${site.city}.`}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" crossorigin="anonymous">}
+</head>
+<body>
+  <Header />
+  <slot />
+</body>
+</html>

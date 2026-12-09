@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import { getSettings, webp } from "../lib/content";
+
+const site = await getSettings();
+const portrait = site.portrait ? await webp(site.portrait, 1000) : null;
+const lists = [["Capabilities", site.capabilities], ["Selected clients", site.clients], ["Approach", site.approach]] as const;
+---
+<Base title="Info">
+  <main class="view" id="info">
+    <div class="split">
+      <div>
+        <h1 class="title">AB<i>O</i>UT</h1>
+        <div class="lists">
+          {lists.filter(([, items]) => items.length).map(([label, items]) => (
+            <ul><li class="label">{label}</li>{items.map((it) => <li>{it}</li>)}</ul>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p>{site.bio}</p>
+        {portrait && <div class="portrait tilt" data-src={portrait} role="img" aria-label={`Portrait, ${site.name}`}></div>}
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { mountLenses } from "../scripts/lens";
+  mountLenses(document.getElementById("info")!);
+</script>

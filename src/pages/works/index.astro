@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getProjects, pad, webp } from "../../lib/content";
+
+const projects = await Promise.all(
+  (await getProjects()).map(async (p) => ({ ...p.data, slug: p.id, peek: await webp(p.data.visual, 600) })),
+);
+---
+<Base title="Works">
+  <main class="view" id="works">
+    <h1 class="works-title"><span class="title">W<i>O</i>RKS</span><span class="title count">{projects.length}</span></h1>
+    <div class="list" id="list">
+      {projects.map((p, i) => (
+        <a href={`/works/${p.slug}/`} data-peek={p.peek}>
+          <span class="num">{pad(i + 1)}</span>
+          <span>{p.title}</span>
+          <span class="client">{p.client}</span>
+          <span class="tags">{p.tags.map((t) => <span>{t}</span>)}</span>
+          <span>{p.year}</span>
+        </a>
+      ))}
+    </div>
+  </main>
+</Base>
+
+<script>
+  import "../../scripts/works";
+</script>

@@ -1,0 +1,48 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { getProjects, webp } from "../../lib/content";
+
+// One page per folder in src/content/projects/
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: projects[(i + 1) % projects.length] } }));
+}
+
+const { entry, next } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+const hasText = Boolean(entry.body?.trim());
+// Every image of the project, in order, each at its own proportions. No gallery yet: show the visual.
+const shots = await Promise.all(
+  (p.images.length ? p.images : [p.visual]).map(async (im) => ({ src: await webp(im, 1800), ratio: `${im.width} / ${im.height}` })),
+);
+const [first, second, ...rest] = shots;
+const facts = [["Deliverable", p.tags.join(", ")], ["Client", p.client], ["Year", p.year]].filter(([, v]) => v);
+const alt = (n: number) => `${p.title}, image ${n}`;
+---
+<Base title={p.title} preload={first.src}>
+  <main class="view" id="project">
+    <div class="proj-side">
+      <h1 class="title">{p.title}</h1>
+      <dl>{facts.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    <div class="track" id="track">
+      <div class="tilt auto" data-src={first.src} style={`aspect-ratio:${first.ratio}`} role="img" aria-label={alt(1)}></div>
+      {(hasText || second) && (
+        <div class="col">
+          {hasText ? <div class="prose"><Content /></div> : <span />}
+          {second && <div class="tilt auto" data-src={second.src} style={`aspect-ratio:${second.ratio}`} role="img" aria-label={alt(2)}></div>}
+        </div>
+      )}
+      {rest.map((s, i) => <div class="tilt auto" data-src={s.src} style={`aspect-ratio:${s.ratio}`} role="img" aria-label={alt(i + 3)}></div>)}
+      {next.id !== entry.id && (
+        <a class="next" href={`/works/${next.id}/`}><span class="label">Next project</span><b>{next.data.title} →</b></a>
+      )}
+    </div>
+  </main>
+</Base>
+
+<script>
+  import "../../scripts/project";
+</script>

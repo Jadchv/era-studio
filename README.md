@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# Era Studio — site
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+Static portfolio built with [Astro](https://docs.astro.build), hosted on Cloudflare (Workers static assets).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command        | What it does                                              |
+| -------------- | --------------------------------------------------------- |
+| `pnpm install` | Install dependencies (once)                               |
+| `pnpm dev`     | Local site with live reload at http://localhost:4321      |
+| `pnpm build`   | Build the final files into `dist/`                        |
+| `pnpm preview` | Serve `dist/` locally, exactly what goes online           |
+| `pnpm exec wrangler dev` | Serve `dist/` like Cloudflare does, with `public/_headers` |
 
-Inside of your Astro project, you'll see the following folders and files:
+Node ≥ 22.23 is required. If your Node is older, pnpm downloads the right one by itself (`devEngines` in package.json).
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Content
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- **Projects**: one folder per project in `src/content/projects/<slug>/`
+  - `index.md`: `title`, `client`, `tags`, `year`, `order` (position in the carousel and list), `visual`, `images`; the text below the `---` is the project description.
+  - `visual.jpg`: the project visual (carousel, home hero, Works hover preview).
+  - `images/`: the gallery, shown in the listed order on the project page.
+- **Studio texts**: `src/content/settings/site.json` (name, contact, socials, bio, lists, portrait).
+- Rules for valid content live in `src/content.config.ts`: an invalid project makes the build fail, so the live site stays unchanged.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Export photos at ~2500 px wide max, JPEG quality 80–85: Astro generates the WebP copies used on the pages.
 
-Any static assets, like images, can be placed in the `public/` directory.
+`scripts/import-portfolio.mjs` was used once to convert the original `portfolio/` + `Visuels/` folders.
 
-## 🧞 Commands
+## Deploy
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Every push to `main` is built and deployed by Cloudflare (`pnpm build`, then `npx wrangler deploy`, see `wrangler.jsonc`).
+Security headers: `public/_headers`. Scripts are never inlined (see `astro.config.mjs`) so the CSP can stay at `script-src 'self'`.

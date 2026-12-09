@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import { getSettings } from "../lib/content";
+
+const site = await getSettings();
+---
+<Base title="Contact">
+  <main class="view" id="contact">
+    <div class="split">
+      <div>
+        <div>
+          <h1 class="title">C<i>O</i>NTACT</h1>
+          <p class="intro">{site.contactIntro}</p>
+        </div>
+        <div class="contact-info">
+          <div><span class="label">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+          {site.phone && <div><span class="label">Phone</span><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></div>}
+          {site.address && <div><span class="label">Studio</span>{site.address}</div>}
+        </div>
+      </div>
+      <div>
+        <div class="socials">{site.socials.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</div>
+        <!-- No server: the form opens the visitor's email app with the message filled in. -->
+        <form id="form" data-email={site.email}>
+          <label>Name<input name="name" placeholder="Your name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" placeholder="you@company.com" autocomplete="email" required></label>
+          <label>Company<input name="company" placeholder="Brand or agency" autocomplete="organization"></label>
+          <label>Project<select name="project"><option>Brand identity</option><option>Packaging</option><option>Website</option><option>Other</option></select></label>
+          <label>Message<textarea name="message" placeholder="What, when and budget" required></textarea></label>
+          <button type="submit">Send inquiry</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  const form = document.getElementById("form") as HTMLFormElement;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const get = (k: string) => String(f.get(k) ?? "").trim();
+    const subject = `${get("project")} — ${get("name")}${get("company") ? ` (${get("company")})` : ""}`;
+    const body = `${get("message")}\n\n${get("name")}\n${get("email")}${get("company") ? `\n${get("company")}` : ""}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

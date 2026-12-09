@@ -1,16 +1,35 @@
 ---
----
+import Base from "../layouts/Base.astro";
+import { getProjects, webp } from "../lib/content";
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const projects = await Promise.all(
+  (await getProjects()).map(async (p) => ({
+    slug: p.id,
+    title: p.data.title,
+    hero: await webp(p.data.visual, 1400),
+    thumb: await webp(p.data.visual, 240),
+  })),
+);
+const data = projects.map(({ slug, title, hero }) => ({ href: `/works/${slug}/`, title, hero }));
+---
+<Base preload={projects[0]?.hero}>
+  <main class="view" id="home">
+    <div class="stage">
+      <span class="counter" id="counter"></span>
+      <div class="hero tilt" id="hero" data-follow-page role="link" tabindex="0" aria-label="Open project"></div>
+      <a class="name" id="heroName" href={data[0]?.href ?? "/works/"}>{projects[0]?.title ?? "—"}</a>
+    </div>
+    <div class="ring-wrap" id="ringWrap" aria-label="Projects carousel: drag, scroll or use the arrow keys">
+      <div class="ring" id="ring">
+        {projects.map((p, i) => (
+          <div class="thumb" data-i={i}><img src={p.thumb} alt="" draggable="false" width="120" height="150" /></div>
+        ))}
+      </div>
+    </div>
+  </main>
+  <script type="application/json" id="projects-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import "../scripts/home";
+</script>
