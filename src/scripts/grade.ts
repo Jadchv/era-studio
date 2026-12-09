@@ -1,7 +1,8 @@
 // Colour grade for photos (Info portrait), after the "colour doubling" look: the whole photo is mapped to
-// cool blue-grey tones, then a faint blue copy of the subject is laid to its left and a thin red cut runs
-// along its right edge (both subtle), plus film grain. Works on any photo whose subject stands out from a
-// light background. Rendered in WebGL over the plain <img> (which stays visible if WebGL is missing).
+// pale cyan / blue tones, then a vivid red copy of the subject, shifted diagonally (down and to the right) and
+// stretched by a motion blur, is laid over it, violet where it fades out, plus film grain. Works on any photo
+// whose subject stands out from a light background. Rendered in WebGL over the plain <img> (which stays
+// visible if WebGL is missing).
 // Usage: <div class="graded"><img src="..." alt="..."></div>, then grade(el).
 
 const VERT = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }";
@@ -13,32 +14,38 @@ float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
 // 1 on the subject, 0 on the light background
 float subject(vec3 c) { return smoothstep(0.78, 0.5, luma(c)); }
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-vec3 coolMap(float l) {   // gradient map: ink blue -> steel blue -> pale blue-grey
-  vec3 a = vec3(0.02, 0.05, 0.11), b = vec3(0.16, 0.30, 0.42), c = vec3(0.60, 0.73, 0.76);
-  return l < 0.55 ? mix(a, b, l / 0.55) : mix(b, c, (l - 0.55) / 0.45);
+vec3 coolMap(float l) {   // gradient map: ink blue -> steel blue -> pale cyan-grey
+  l = clamp((l - 0.04) / 0.76, 0.0, 1.0);   // levels: a white wall (~0.8) becomes the palest tone
+  vec3 a = vec3(0.02, 0.05, 0.12), b = vec3(0.17, 0.33, 0.46), c = vec3(0.68, 0.81, 0.83);
+  return l < 0.5 ? mix(a, b, l / 0.5) : mix(b, c, (l - 0.5) / 0.5);
 }
-const vec2 BLUE_SHIFT = vec2(-0.045, 0.0);  // blue copy: to the left, as a share of the frame
-const float RED_W = 0.012;                 // width of the red cut on the right edge of the subject
-const int TAPS = 12;
+vec3 redMap(float l) {    // gradient map for the copy: saturated red -> bright red-orange
+  return mix(vec3(0.82, 0.04, 0.05), vec3(1.0, 0.36, 0.18), smoothstep(0.1, 0.6, l));
+}
+const vec2 SHIFT = vec2(0.13, 0.19);   // where the red copy goes: diagonally down and to the right, share of the frame
+const int TAPS = 26;
 void main() {
   vec2 uv = vec2(gl_FragCoord.x, res.y * dpr - gl_FragCoord.y) / (res * dpr);
   vec3 base = src(uv);
-  float here = subject(base);
   vec3 col = coolMap(luma(base));
-  // Blue copy: the subject seen from uv - BLUE_SHIFT * k (so it sits to the left), lightly smeared
-  float blue = 0.0, wsum = 0.0;
+  // Red copy: the photo seen from uv - SHIFT * k, k from 0.3 to 1, i.e. smeared along the motion.
+  // It keeps the photo's light and shade (redMap of each sample), only where the subject is.
+  vec3 copy = vec3(0.0); float alpha = 0.0, wsum = 0.0;
   for (int i = 0; i < TAPS; i++) {
-    float k = mix(0.5, 1.0, float(i) / float(TAPS - 1));
-    float w = 1.3 - k;
-    blue += subject(src(uv - BLUE_SHIFT * k)) * w; wsum += w;
+    float k = mix(0.3, 1.0, float(i) / float(TAPS - 1));
+    vec3 s = src(uv - SHIFT * k);
+    float w = 1.0 - 0.45 * k;             // denser near the subject, fainter at the end of the trail
+    float m = subject(s) * w;
+    copy += redMap(luma(s)) * m; alpha += m; wsum += w;
   }
-  blue = smoothstep(0.1, 0.8, blue / wsum) * (1.0 - here);   // only outside the subject, so the face stays clean
-  col = mix(col, vec3(0.30, 0.52, 0.95), blue * 0.35);
-  // Red cut: a thin band just outside the subject's right edge
-  float red = subject(src(uv - vec2(RED_W, 0.0))) * (1.0 - here);
-  col = mix(col, vec3(0.92, 0.16, 0.12), red * 0.55);
+  copy /= max(alpha, 0.001); alpha /= wsum;
+  // Lighter where the copy passes over the subject itself, so the face stays readable
+  float a = smoothstep(0.06, 0.55, alpha) * mix(1.0, 0.6, subject(base));
+  vec3 violet = vec3(0.52, 0.3, 0.88);
+  col = mix(col, violet, smoothstep(0.0, 0.25, a) * (1.0 - smoothstep(0.25, 0.6, a)) * 0.5);  // violet fringe
+  col = mix(col, copy, smoothstep(0.15, 0.75, a) * 0.95);
   // Film grain
-  col += (hash(gl_FragCoord.xy + seed) - 0.5) * 0.1;
+  col += (hash(gl_FragCoord.xy + seed) - 0.5) * 0.08;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
