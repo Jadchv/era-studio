@@ -1,6 +1,8 @@
 // Home: 3D ring (same geometry as rondo.framer.ai) driving the big lens image.
-// Thumbnails sit on a cylinder whose circumference is n x (thumb width + 10px); the front one grows to
-// 1.18x and lifts, linearly with its distance.
+// The ring always has at least 16 slots, like the Rondo template (22.5° apart, circumference
+// 16 x (thumb width + 10px)), so it looks the same with fewer projects: each thumbnail is placed by its
+// distance to the front, wrapped around the project count (the wrap happens behind the ring, out of sight).
+// The front thumbnail grows to 1.18x and lifts, linearly with its distance.
 import { lens, type LensBox } from "./lens";
 
 type P = { href: string; title: string; hero: string };
@@ -10,12 +12,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const home = $("home"), hero = $("hero") as LensBox, ring = $("ring"), ringWrap = $("ringWrap");
 
 if (PROJECTS.length) {
-  const STEP = 360 / PROJECTS.length;
+  const n = PROJECTS.length, SLOTS = Math.max(16, n), STEP = 360 / SLOTS, LOOP = n * STEP;
   const thumbs = [...document.querySelectorAll<HTMLElement>(".thumb")];
   let angle = 0, target = 0, active = -1, R = 0, TH = 0, lastSent: number | null = null;
   const snap = () => (target = Math.round(target / STEP) * STEP);
+  const wrap = (deg: number) => ((deg % LOOP) + LOOP * 1.5) % LOOP - LOOP / 2;  // into [-LOOP/2, LOOP/2)
   const cssPx = (v: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(v));
-  const measure = () => { R = PROJECTS.length * (cssPx("--tw") + 10) / (2 * Math.PI); TH = cssPx("--th"); lastSent = null; };
+  const measure = () => { R = SLOTS * (cssPx("--tw") + 10) / (2 * Math.PI); TH = cssPx("--th"); lastSent = null; };
   measure(); addEventListener("resize", measure);
 
   const swapText = (el: HTMLElement, text: string) => {
@@ -24,17 +27,17 @@ if (PROJECTS.length) {
     el.replaceChildren(clip);
   };
 
-  // Hero box follows the visual's proportions, within 49vw x 53.8vh (phone: full width)
-  let heroRatio = 4 / 3;
+  // Hero: fixed 4:3 frame (as on Rondo), at most 49vw x 53.8vh (phone: full width); visuals are cropped to it
+  const heroRatio = 4 / 3;
   const fitHero = () => {
     const phone = innerWidth <= 809;
-    const maxW = phone ? innerWidth - 32 : innerWidth * 0.49, maxH = phone ? home.clientHeight * 0.55 : innerHeight * 0.538;
+    // Desktop height measured on Rondo: 428px at 800px tall, 485 at 900, 587 at 1080
+    const maxW = phone ? innerWidth - 32 : innerWidth * 0.49, maxH = phone ? home.clientHeight * 0.55 : innerHeight * 0.568 - 26;
     const w = Math.min(maxW, maxH * heroRatio), h = w / heroRatio;
     Object.assign(hero.style, { width: `${w}px`, height: `${h}px` });
     home.style.setProperty("--hero-w", `${w}px`);
   };
   addEventListener("resize", fitHero);
-  hero._onload = (im) => { heroRatio = im.naturalWidth / im.naturalHeight; fitHero(); };
   fitHero();
 
   const heroLens = lens(hero);
@@ -54,16 +57,15 @@ if (PROJECTS.length) {
     if (Math.abs(target - angle) < 0.001) angle = target;
     if (angle !== lastSent) {
       lastSent = angle;
-      ring.style.transform = `translateZ(${-R}px) rotateX(-6deg) rotateY(${-angle}deg)`;
+      ring.style.transform = `translateZ(${-R}px) rotateX(-6deg)`;
       thumbs.forEach((t, i) => {
-        const d = ((i * STEP - angle) % 360 + 540) % 360 - 180;   // signed distance to the front, in degrees
+        const d = wrap(i * STEP - angle);                         // signed distance to the front, in degrees
         const e = Math.max(0, 1 - Math.abs(d) / STEP);            // 1 at the front, 0 one step away
         const o = Math.min(1, Math.max(0, Math.cos(d * Math.PI / 180) / 0.52));
         t.style.opacity = String(o); t.style.visibility = o ? "visible" : "hidden";
-        t.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px) translateY(${-0.18 * TH * e}px) scale(${1 + 0.18 * e})`;
+        t.style.transform = `rotateY(${d}deg) translateZ(${R}px) translateY(${-0.18 * TH * e}px) scale(${1 + 0.18 * e})`;
       });
     }
-    const n = PROJECTS.length;
     setActive(((Math.round(angle / STEP) % n) + n) % n);
     requestAnimationFrame(frame);
   };
@@ -93,7 +95,7 @@ if (PROJECTS.length) {
     if (moved) { target += vel * 8; snap(); return; }
     const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>(".thumb");
     if (!el) return;
-    target += ((+el.dataset.i! * STEP - target) % 360 + 540) % 360 - 180;
+    target += wrap(+el.dataset.i! * STEP - target);
   });
   addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") { target += STEP; snap(); }

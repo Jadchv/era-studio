@@ -1,7 +1,7 @@
 // WebGL lens, same recipe as the Rondo template: "pillow" distortion (centre magnified, edge middles bowed
 // out, corners kept close = rounded look), RGB channels pulled apart toward the rim (the blue/cyan line),
 // rim defocused, and a soft glow around the frame made from a blurred copy of the image itself.
-// Usage: <div class="tilt" data-src="/_astro/x.webp"></div>, then mountLenses(root) or lazyLenses(root).
+// Usage: <div class="tilt" data-src="/_astro/x.webp"></div>, then mountLenses(root). Hover-only lenses: see scripts/project.ts.
 
 export interface LensBox extends HTMLElement {
   _lens?: Lens | null;
@@ -9,10 +9,22 @@ export interface LensBox extends HTMLElement {
   _tilted?: boolean;
   _onload?: (im: HTMLImageElement) => void;
 }
-interface Lens { set: (src: string) => void; gl?: WebGLRenderingContext; draw?: () => void }
+interface Lens {
+  set: (src: string) => void; gl?: WebGLRenderingContext; draw?: () => void; c?: HTMLCanvasElement;
+  /** Effect strength, 0 = flat sharp image, 1 = full lens (default 1). */
+  strength?: (k: number) => void;
+}
+/**
+ * tilt: 3D tilt on hover (default true). fallback: show a plain <img> if WebGL fails (default true).
+ * dist / chrom / glow: distortion, colour fringes and rim softness (defaults = the strong home/info look).
+ */
+export interface LensOptions { tilt?: boolean; fallback?: boolean; dist?: number; chrom?: number; glow?: number }
 
 const LENS = { dist: 0.15, chrom: 1.1, glow: 32 };
-const PAD = 105;  // canvas overflow around the box (px) so the glow can spread; matches .tilt canvas in CSS
+/** Soft look of the Rondo project pages on hover: slight magnification, thin fringes, nearly sharp rim. */
+export const SOFT_LENS: LensOptions = { dist: 0.06, chrom: 0.45, glow: 10 };
+// Canvas overflow around the box so the glow can spread; grows with the box like on Rondo (105px for a 368px tall box)
+const padFor = (h: number) => Math.round(80 + 0.0685 * h);
 const VERT = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }";
 const FRAG = `precision highp float;
 uniform vec2 res, halfBox, uvs0, uvs1, tiltv; uniform float dpr, a0, a1, dist, chrom, glow, bias0, bias1;
@@ -64,13 +76,15 @@ const fitAuto = (box: LensBox, im: HTMLImageElement) => {
   box._onload?.(im);
 };
 
-export function lens(box: LensBox): Lens {
+export function lens(box: LensBox, { tilt: withTilt = true, fallback = true, ...look }: LensOptions = {}): Lens {
+  const P = { ...LENS, ...look };
   const c = document.createElement("canvas"), gl = c.getContext("webgl", { premultipliedAlpha: true });
   box.appendChild(c);
-  tilt(box);
+  if (withTilt) tilt(box);
   const alt = box.getAttribute("aria-label") ?? "";
   // No WebGL, or image unreadable by WebGL: show a plain <img>, tilt still works
   const plain = (src: string) => {
+    if (!fallback) { c.remove(); return; }
     c.remove(); box.querySelector("img")?.remove();
     const im = new Image(); im.alt = alt;
     im.onload = () => fitAuto(box, im);
@@ -87,17 +101,23 @@ export function lens(box: LensBox): Lens {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const U = (n: string) => gl.getUniformLocation(prog, n);
-  gl.uniform1f(U("dist"), LENS.dist); gl.uniform1f(U("chrom"), LENS.chrom); gl.uniform1f(U("glow"), LENS.glow);
+  
   gl.uniform1i(U("t0"), 0); gl.uniform1i(U("t1"), 1);
   const texs = [0, 1].map((i) => { gl.activeTexture(gl.TEXTURE0 + i); const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); return tx; });
   const ratios = [1, 1], biases = [5.5, 5.5];   // per texture slot: image ratio, blur level
-  let loaded = false, front = 0, mix = 0, last = 0;
+  let loaded = false, front = 0, mix = 0, last = 0, k = 1;
   let fade: { raf?: number } | null = null;
 
   const draw = () => {
     const w = box.clientWidth, h = box.clientHeight;
     if (!w || !h) return;
-    const cw = w + PAD * 2, ch = h + PAD * 2, dpr = Math.min(devicePixelRatio, 2);
+    const pad = padFor(h), cw = w + pad * 2, ch = h + pad * 2, dpr = Math.min(devicePixelRatio, 2);
+    if (c.dataset.pad !== String(pad)) {
+      c.dataset.pad = String(pad);
+      Object.assign(c.style, { left: `${-pad}px`, top: `${-pad}px`, width: `calc(100% + ${pad * 2}px)`, height: `calc(100% + ${pad * 2}px)` });
+    }
+    gl.uniform1f(U("dist"), P.dist * k); gl.uniform1f(U("chrom"), P.chrom * k);
+    gl.uniform1f(U("glow"), Math.max(0.5, P.glow * k * pad / 105));
     if (c.width !== Math.round(cw * dpr) || c.height !== Math.round(ch * dpr)) { c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); }
     gl.viewport(0, 0, c.width, c.height);
     gl.uniform2f(U("res"), cw, ch); gl.uniform1f(U("dpr"), dpr); gl.uniform2f(U("halfBox"), w / 2, h / 2);
@@ -147,26 +167,12 @@ export function lens(box: LensBox): Lens {
     im.onerror = () => plain(src);
     im.src = src;
   };
-  return (box._lens = { set, gl, draw });
+  const strength = (v: number) => { k = v; draw(); };
+  return (box._lens = { set, gl, draw, c, strength });
 }
 
 export function mountLenses(root: ParentNode) {
   root.querySelectorAll<LensBox>("[data-src]").forEach((el) => { lens(el).set(el.dataset.src!); el.removeAttribute("data-src"); });
-}
-
-// A project can hold dozens of images, but browsers cap live WebGL contexts (~16):
-// only images near the viewport get a lens, the others release theirs.
-export function lazyLenses(root: ParentNode, scroller: Element | null) {
-  const unmount = (el: LensBox) => {
-    el._lens?.gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    el.querySelectorAll("canvas, img").forEach((n) => n.remove()); el._lens = null;
-  };
-  const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
-    const el = target as LensBox;
-    if (isIntersecting && !el._lens) lens(el).set(el.dataset.src!);
-    else if (!isIntersecting && el._lens) unmount(el);
-  }), { root: scroller, rootMargin: "600px" });
-  root.querySelectorAll("[data-src]").forEach((el) => io.observe(el));
 }
 
 // 3D tilt following the cursor, only while the cursor is over the image itself

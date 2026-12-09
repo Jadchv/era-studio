@@ -82,7 +82,10 @@ header > a { white-space: nowrap; }
 .track .big { aspect-ratio: 692 / 786; }
 .track .col { width: 400px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
 .track .col .tilt { aspect-ratio: 4 / 5; height: auto; }
-.track .auto { aspect-ratio: 4 / 5; }  /* replaced by the image's real proportions */
+/* Project images: sharp, square corners; the lens canvas fades in only on hover (scripts/project.ts) */
+.track .shot > img { border-radius: 0; box-shadow: none; }
+.track .shot { transition: none; will-change: auto; overflow: hidden; }  /* lens stays inside the frame, no halo */
+.track .shot canvas { transition: none; }  /* the strength animates instead (scripts/project.ts) */
 @media (min-width: 810px) { .proj-side .title { white-space: normal; overflow-wrap: anywhere; font-size: min(var(--title), 5.2vw); } }
 .track .next { width: 360px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
 .track .next b { font-size: 48px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; transition: opacity .2s; }
