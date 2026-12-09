@@ -1,8 +1,8 @@
 ---
 title: "IMA"
-client: ""
-tags: []
-# year: 2025
+client: "Institut du monde arabe"
+tags: ["Direction artistique"]
+year: 2023
 order: 8
 visual: ./visual.jpg
 images:

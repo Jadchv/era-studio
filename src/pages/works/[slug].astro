@@ -13,10 +13,17 @@ export async function getStaticPaths() {
 const { entry, next } = Astro.props;
 const p = entry.data;
 const { Content } = await render(entry);
-const hasText = Boolean(entry.body?.trim());
+const text = entry.body?.trim() ?? "";
+const hasText = text.length > 0;
+// Long texts get a wider column (~85 characters a line at most) and the second image moves out of it,
+// so the text always fits the screen height
+const long = text.length > 450;
+const colStyle = long ? `--col-w:${Math.max(400, Math.min(820, Math.round(text.length * 0.5)))}px` : undefined;
 // Every image of the project, in order, each at its own proportions. No gallery yet: show the visual.
 const shots = p.images.length ? p.images : [p.visual];
-const [first, second, ...rest] = shots;
+const [first, ...others] = shots;
+const second = long ? undefined : others[0];
+const rest = long ? others : others.slice(1);
 const facts = [["Deliverable", p.tags.join(", ")], ["Client", p.client], ["Year", p.year]].filter(([, v]) => v);
 ---
 <Base title={p.title}>
@@ -28,7 +35,7 @@ const facts = [["Deliverable", p.tags.join(", ")], ["Client", p.client], ["Year"
     <div class="track" id="track">
       <Shot im={first} alt={`${p.title}, image 1`} eager />
       {(hasText || second) && (
-        <div class="col">
+        <div class="col" style={colStyle}>
           {hasText ? <div class="prose"><Content /></div> : <span />}
           {second && <Shot im={second} alt={`${p.title}, image 2`} eager />}
         </div>

@@ -2,22 +2,21 @@
   {
     "id": "site",
     "name": "Era Studio®",
-    "role": "Branding designer",
+    "role": "Graphiste & directeur artistique",
     "city": "Paris",
     "timezone": "Europe/Paris",
-    "email": "hello@example.com",
-    "phone": "+33 6 00 00 00 00",
+    "email": "leeroy.eleonore10@gmail.com",
+    "phone": "",
     "address": "Paris, France",
     "socials": [
-      { "label": "Instagram", "url": "https://www.instagram.com/" },
-      { "label": "LinkedIn", "url": "https://www.linkedin.com/" },
-      { "label": "Behance", "url": "https://www.behance.net/" }
+      { "label": "CV", "url": "https://www.dropbox.com/scl/fi/4kaudqofhbx7e10itpbvh/CV-LEEROY-ELEONORE-GRAPHISTE-INTERACTIF.pdf?rlkey=86dqp7vio5dc3xilablxi7p0z&st=ktagkx24&dl=0" },
+      { "label": "Lettre de recommandation", "url": "https://www.dropbox.com/scl/fi/6n53su9baubyljssw237u/Lettre-de-recommandation-Leeroy-Eleonore.pdf?rlkey=ywnmf6ej1huui9trrymr7cmlz&st=54bqrizy&dl=0" }
     ],
-    "bio": "Designer indépendant basé à Paris. Il construit des identités, du packaging et des sites pour des fondateurs et de petits studios attentifs aux détails.",
-    "contactIntro": "Parle-moi de ta marque, de ton calendrier et de ce dont tu as besoin. Je réponds à chaque message sous deux jours ouvrés.",
+    "bio": "Influencé par la musique, la réalisation, la mode et la création graphique, mon parcours m'a permis de m'adresser à différentes audiences, à travers des expérimentations en freelance mais aussi dans un cadre plus structuré, au sein d'un environnement corporate.",
+    "contactIntro": "Branding ? Rebranding ? Montage photo ou vidéo ? Je suis disponible pour tous vos projets. Discutons ensemble de vos futurs projets.",
     "portrait": "./portrait.jpg",
-    "capabilities": ["Brand Identity", "Art Direction", "Packaging", "Editorial Design", "Web Design", "Motion & 3D"],
-    "clients": ["Durex", "IMA", "Babolat", "Moko Coffee Shop", "Parc Floral"],
-    "approach": ["Listen", "Research", "Sketch", "Refine", "Launch"]
+    "capabilities": ["Direction artistique", "Graphisme", "Branding", "Print & digital", "Motion design", "Montage vidéo"],
+    "experience": ["Green On — 2024", "Kids Productions — 2023", "Agence Yota — 2022", "Transdev Normandie — 2021"],
+    "education": ["Master Direction artistique — Cifacom", "Bachelor Chef de projet digital — Normandie Web School", "BTS Digitalisation relation client — Val de Seine"]
   }
 ]

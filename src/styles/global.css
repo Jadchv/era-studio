@@ -80,7 +80,8 @@ header > a { white-space: nowrap; }
 .track::-webkit-scrollbar { display: none; }
 .track > * { flex: none; height: 100%; }
 .track .big { aspect-ratio: 692 / 786; }
-.track .col { width: 400px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.track .col { width: var(--col-w, 400px);  /* wider for long texts, set by works/[slug].astro */
+   display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
 .track .col .tilt { aspect-ratio: 4 / 5; height: auto; }
 /* Project images: sharp, square corners; the lens canvas fades in only on hover (scripts/project.ts) */
 .track .shot > img { border-radius: 0; box-shadow: none; }

@@ -35,8 +35,8 @@ const settings = defineCollection({
       contactIntro: z.string(),
       portrait: image().optional(),
       capabilities: z.array(z.string()).default([]),
-      clients: z.array(z.string()).default([]),
-      approach: z.array(z.string()).default([]),
+      experience: z.array(z.string()).default([]),
+      education: z.array(z.string()).default([]),
     }),
 });
 

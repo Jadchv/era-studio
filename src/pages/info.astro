@@ -4,7 +4,7 @@ import { getSettings, webp } from "../lib/content";
 
 const site = await getSettings();
 const portrait = site.portrait ? await webp(site.portrait, 1000) : null;
-const lists = [["Capabilities", site.capabilities], ["Selected clients", site.clients], ["Approach", site.approach]] as const;
+const lists = [["Capabilities", site.capabilities], ["Experience", site.experience], ["Education", site.education]] as const;
 ---
 <Base title="Info">
   <main class="view" id="info">

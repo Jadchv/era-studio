@@ -1,8 +1,8 @@
 ---
 title: "DAUDSILVER"
 client: ""
-tags: []
-# year: 2025
+tags: ["Graphisme"]
+year: 2025
 order: 2
 visual: ./visual.jpg
 images:
