@@ -1,7 +1,7 @@
 // WebGL lens, same recipe as the Rondo template: "pillow" distortion (centre magnified, edge middles bowed
 // out, corners kept close = rounded look), RGB channels pulled apart toward the rim (the blue/cyan line),
 // rim defocused, and a soft glow around the frame made from a blurred copy of the image itself.
-// Usage: <div class="tilt" data-src="/_astro/x.webp"></div>, then mountLenses(root). Hover-only lenses: see scripts/project.ts.
+// Usage: lens(box).set(url) — home hero (scripts/home.ts), hover lens on project images (scripts/project.ts).
 
 export interface LensBox extends HTMLElement {
   _lens?: Lens | null;
@@ -169,10 +169,6 @@ export function lens(box: LensBox, { tilt: withTilt = true, fallback = true, ...
   };
   const strength = (v: number) => { k = v; draw(); };
   return (box._lens = { set, gl, draw, c, strength });
-}
-
-export function mountLenses(root: ParentNode) {
-  root.querySelectorAll<LensBox>("[data-src]").forEach((el) => { lens(el).set(el.dataset.src!); el.removeAttribute("data-src"); });
 }
 
 // 3D tilt following the cursor, only while the cursor is over the image itself

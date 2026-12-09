@@ -1,9 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import { getSettings, webp } from "../lib/content";
+import { Image } from "astro:assets";
+import { getSettings } from "../lib/content";
 
 const site = await getSettings();
-const portrait = site.portrait ? await webp(site.portrait, 1000) : null;
 const lists = [["Capabilities", site.capabilities], ["Experience", site.experience], ["Education", site.education]] as const;
 ---
 <Base title="Info">
@@ -19,13 +19,17 @@ const lists = [["Capabilities", site.capabilities], ["Experience", site.experien
       </div>
       <div>
         <p>{site.bio}</p>
-        {portrait && <div class="portrait tilt" data-src={portrait} role="img" aria-label={`Portrait, ${site.name}`}></div>}
+        {site.portrait && (
+          <div class="portrait graded">
+            <Image src={site.portrait} alt={`Portrait, ${site.name}`} widths={[500, 800, 1100]} sizes="(max-width: 809px) 100vw, 440px" format="webp" quality={85} crossorigin="anonymous" />
+          </div>
+        )}
       </div>
     </div>
   </main>
 </Base>
 
 <script>
-  import { mountLenses } from "../scripts/lens";
-  mountLenses(document.getElementById("info")!);
+  import { grade } from "../scripts/grade";
+  document.querySelectorAll<HTMLElement>(".graded").forEach(grade);
 </script>
