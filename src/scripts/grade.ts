@@ -1,6 +1,7 @@
-// Colour grade for photos (Info portrait): cool blue-grey shadows and background, warm tones (skin, warm
-// light) pushed to red-orange, a soft red motion trail and film grain. Works on any photo, rendered in WebGL
-// over the plain <img> (which stays visible if WebGL is missing).
+// Colour grade for photos (Info portrait), after the "colour doubling" look: the whole photo is mapped to
+// cool blue-grey tones, then a faint blue copy of the subject is laid to its left and a thin red cut runs
+// along its right edge (both subtle), plus film grain. Works on any photo whose subject stands out from a
+// light background. Rendered in WebGL over the plain <img> (which stays visible if WebGL is missing).
 // Usage: <div class="graded"><img src="..." alt="..."></div>, then grade(el).
 
 const VERT = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }";
@@ -8,34 +9,36 @@ const FRAG = `precision highp float;
 uniform sampler2D t; uniform vec2 res, uvScale, uvOff, focus; uniform float dpr, seed, zoom;
 // box uv -> zoomed around the focus point (CSS transform: scale) -> image uv (object-fit: cover)
 vec3 src(vec2 uv) { uv = focus + (uv - focus) / zoom; return texture2D(t, uvOff + clamp(uv, 0.0, 1.0) * uvScale).rgb; }
-// How "warm" a colour is: skin, orange light, reds. 0 for greys and blues.
-float warmth(vec3 c) { return clamp((c.r - c.b) * 2.6 + (c.r - c.g) * 1.2 - 0.05, 0.0, 1.0); }
+float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+// 1 on the subject, 0 on the light background
+float subject(vec3 c) { return smoothstep(0.78, 0.5, luma(c)); }
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 vec3 coolMap(float l) {   // gradient map: ink blue -> steel blue -> pale blue-grey
-  vec3 a = vec3(0.03, 0.06, 0.12), b = vec3(0.19, 0.33, 0.45), c = vec3(0.62, 0.74, 0.77);
-  return l < 0.5 ? mix(a, b, l * 2.0) : mix(b, c, (l - 0.5) * 2.0);
+  vec3 a = vec3(0.02, 0.05, 0.11), b = vec3(0.16, 0.30, 0.42), c = vec3(0.60, 0.73, 0.76);
+  return l < 0.55 ? mix(a, b, l / 0.55) : mix(b, c, (l - 0.55) / 0.45);
 }
-vec3 hotMap(float l) {    // gradient map: deep red -> vivid red-orange
-  return mix(vec3(0.38, 0.03, 0.06), vec3(1.0, 0.29, 0.13), smoothstep(0.08, 0.65, l));
-}
+const vec2 BLUE_SHIFT = vec2(-0.045, 0.0);  // blue copy: to the left, as a share of the frame
+const float RED_W = 0.012;                 // width of the red cut on the right edge of the subject
+const int TAPS = 12;
 void main() {
   vec2 uv = vec2(gl_FragCoord.x, res.y * dpr - gl_FragCoord.y) / (res * dpr);
-  vec3 c = src(uv);
-  float l = dot(c, vec3(0.299, 0.587, 0.114));
-  float w = warmth(c);
-  vec3 col = mix(coolMap(l), hotMap(l), w);
-  // Motion trail: warm areas smeared toward the right and slightly down, fading out
-  float trail = 0.0;
-  for (int i = 1; i <= 14; i++) {
-    float k = float(i) / 14.0;
-    vec3 s = src(uv - vec2(0.16, 0.035) * k);
-    trail += warmth(s) * (1.0 - k);
+  vec3 base = src(uv);
+  float here = subject(base);
+  vec3 col = coolMap(luma(base));
+  // Blue copy: the subject seen from uv - BLUE_SHIFT * k (so it sits to the left), lightly smeared
+  float blue = 0.0, wsum = 0.0;
+  for (int i = 0; i < TAPS; i++) {
+    float k = mix(0.5, 1.0, float(i) / float(TAPS - 1));
+    float w = 1.3 - k;
+    blue += subject(src(uv - BLUE_SHIFT * k)) * w; wsum += w;
   }
-  trail = clamp(trail / 5.0, 0.0, 1.0) * (1.0 - w);
-  vec3 smear = mix(vec3(0.93, 0.16, 0.14), vec3(0.55, 0.27, 0.85), smoothstep(0.35, 0.0, trail));  // red, violet at the tail
-  col = mix(col, smear, trail * 0.55);
+  blue = smoothstep(0.1, 0.8, blue / wsum) * (1.0 - here);   // only outside the subject, so the face stays clean
+  col = mix(col, vec3(0.30, 0.52, 0.95), blue * 0.35);
+  // Red cut: a thin band just outside the subject's right edge
+  float red = subject(src(uv - vec2(RED_W, 0.0))) * (1.0 - here);
+  col = mix(col, vec3(0.92, 0.16, 0.12), red * 0.55);
   // Film grain
-  col += (hash(gl_FragCoord.xy + seed) - 0.5) * 0.09;
+  col += (hash(gl_FragCoord.xy + seed) - 0.5) * 0.1;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
