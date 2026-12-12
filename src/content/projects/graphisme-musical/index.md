@@ -3,7 +3,6 @@ title: "GRAPHISME MUSICAL"
 client: ""
 tags: ["Direction artistique"]
 year: 2024
-order: 7
 visual: ./visual.jpg
 images:
   - ./images/01.jpg

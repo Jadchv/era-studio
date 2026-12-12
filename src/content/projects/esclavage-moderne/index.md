@@ -3,7 +3,6 @@ title: "ESCLAVAGE MODERNE"
 client: ""
 tags: ["Direction artistique"]
 year: 2024
-order: 4
 visual: ./visual.jpg
 images:
   - ./images/01.jpg

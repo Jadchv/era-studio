@@ -1,9 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import { getProjects, webp } from "../lib/content";
+import { getCarousel, webp } from "../lib/content";
 
 const projects = await Promise.all(
-  (await getProjects()).map(async (p) => ({
+  (await getCarousel()).map(async (p) => ({
     slug: p.id,
     title: p.data.title,
     hero: await webp(p.data.visual, 1400),

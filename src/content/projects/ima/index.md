@@ -3,7 +3,6 @@ title: "IMA"
 client: "Institut du monde arabe"
 tags: ["Direction artistique"]
 year: 2023
-order: 8
 visual: ./visual.jpg
 images:
   - ./images/01.jpg

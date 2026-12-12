@@ -3,7 +3,6 @@ title: "DAUDSILVER"
 client: ""
 tags: ["Graphisme"]
 year: 2025
-order: 2
 visual: ./visual.jpg
 images:
   - ./images/01.jpg

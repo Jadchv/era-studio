@@ -3,7 +3,6 @@ title: "GISÈLE"
 client: ""
 tags: ["Direction artistique"]
 year: 2024
-order: 5
 visual: ./visual.jpg
 images:
   - ./images/01.jpg

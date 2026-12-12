@@ -3,7 +3,6 @@ title: "GRANN"
 client: ""
 tags: ["Vidéo"]
 year: 2026
-order: 6
 visual: ./visual.jpg
 images:
   - ./images/01.jpg

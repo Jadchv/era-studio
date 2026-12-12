@@ -3,7 +3,6 @@ title: "DUREX"
 client: "Durex"
 tags: ["Graphisme"]
 year: 2024
-order: 3
 visual: ./visual.jpg
 images:
   - ./images/01.jpg

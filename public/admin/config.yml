@@ -1,0 +1,147 @@
+# Sveltia CMS (https://sveltiacms.app/docs): the owner's admin at /admin/.
+# Every field here mirrors src/content.config.ts: keep both in step. A save is a Git commit on main,
+# which Cloudflare rebuilds; if the content is invalid the build fails and the live site stays as it was.
+
+backend:
+  name: github
+  repo: Jadchv/era-studio
+  branch: main
+  # TODO: URL of the GitHub sign-in worker (sveltia-cms-auth) on the client's Cloudflare account
+  # base_url: https://sveltia-cms-auth.<account>.workers.dev
+  commit_messages:
+    create: "Contenu : ajout de « {{slug}} » ({{collection}})"
+    update: "Contenu : modification de « {{slug}} » ({{collection}})"
+    delete: "Contenu : suppression de « {{slug}} » ({{collection}})"
+    uploadMedia: "Contenu : ajout de l'image {{path}}"
+    deleteMedia: "Contenu : suppression de l'image {{path}}"
+
+app_title: Administration du site
+logo: { src: /admin/logo.svg }
+# No preview pane: the editor gets the full width (the preview would show unstyled text, not the real site)
+editor: { preview: false }
+# Project folder names from titles: "Gisèle Café" -> gisele-cafe
+slug: { encoding: ascii, clean_accents: true, sanitize_replacement: "-" }
+site_url: https://leeroyeleonore.com
+
+# Images go next to the content that uses them (see each collection); this folder is only the fallback
+media_folder: src/content/media
+media_libraries:
+  default:
+    config:
+      max_file_size: 30000000   # 30 MB
+      slugify_filename: true
+      # Every photo sent is resized (2400 px max) and converted to WebP before it reaches the repository
+      transformations:
+        raster_image: { format: webp, quality: 85, width: 2400, height: 2400 }
+
+collections:
+  - name: projects
+    label: Projets
+    label_singular: Projet
+    icon: photo_library
+    description: Un projet = une page du site. L'ordre d'affichage se règle dans « Ordre des projets ».
+    thumbnail: visual
+    sortable_fields: [title, year]
+    folder: src/content/projects
+    path: "{{slug}}/index"          # one folder per project: <nom>/index.md
+    extension: md
+    format: frontmatter
+    slug: "{{title}}"
+    identifier_field: title
+    summary: "{{title}} — {{year}}"
+    create: true
+    delete: true
+    media_folder: images            # relative to the project folder
+    public_folder: ./images
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: client, label: Client, widget: string, required: false, default: "" }
+      - name: tags
+        label: Catégories
+        label_singular: catégorie
+        hint: "Ex. : Direction artistique, Branding…"
+        widget: list
+        required: false
+        field: { name: tag, label: Catégorie, widget: string }
+      - { name: year, label: Année, widget: number, value_type: int, required: false }
+      - name: visual
+        label: Visuel principal
+        hint: Image du carrousel de l'accueil et de l'aperçu dans Works.
+        widget: image
+      - name: images
+        label: Images du projet
+        label_singular: image
+        hint: Glisser les images pour changer leur ordre sur la page du projet.
+        widget: list
+        required: false
+        field: { name: image, label: Image, widget: image }
+      - { name: body, label: Texte, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list, numbered-list] }
+
+# Direct links in the menu, one page each
+singletons:
+  - name: order
+    label: Ordre des projets
+    icon: swap_vert
+    file: src/content/settings/order.json
+    format: json
+    fields:
+      - name: carousel
+        label: Carrousel de l'accueil
+        label_singular: projet
+        hint: Les projets du carrousel, dans l'ordre. Glisser pour réordonner. Vide = tous les projets.
+        widget: list
+        required: false
+        field: { name: project, label: Projet, widget: relation, collection: projects, value_field: "{{slug}}", display_fields: [title], search_fields: [title] }
+      - name: works
+        label: Page Works
+        label_singular: projet
+        hint: Glisser pour réordonner. Un projet absent de la liste s'affiche à la fin.
+        widget: list
+        required: false
+        field: { name: project, label: Projet, widget: relation, collection: projects, value_field: "{{slug}}", display_fields: [title], search_fields: [title] }
+
+  - name: site
+    label: Textes et contact
+    icon: edit_note
+    file: src/content/settings/site.json
+    format: json
+    media_folder: images            # relative to site.json
+    public_folder: ./images
+    fields:
+      - { name: name, label: Nom du studio, widget: string }
+      - { name: role, label: Métier, widget: string }
+      - { name: city, label: Ville, widget: string }
+      - { name: timezone, label: Fuseau horaire, widget: string, hint: "Ne pas modifier sauf déménagement (ex. : Europe/Paris)." }
+      - { name: email, label: Email, widget: string }
+      - { name: phone, label: Téléphone, widget: string, required: false, default: "" }
+      - { name: address, label: Adresse, widget: string, required: false, default: "" }
+      - name: socials
+        label: Liens
+        label_singular: lien
+        hint: CV, réseaux sociaux…
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Texte du lien, widget: string }
+          - { name: url, label: Adresse (https://…), widget: string }
+      - { name: bio, label: Bio (page Info), widget: text }
+      - { name: contactIntro, label: Texte de la page Contact, widget: text }
+      - { name: portrait, label: Portrait (page Info), widget: image }
+      - name: capabilities
+        label: Compétences
+        label_singular: compétence
+        widget: list
+        required: false
+        field: { name: item, label: Compétence, widget: string }
+      - name: experience
+        label: Expériences
+        label_singular: expérience
+        widget: list
+        required: false
+        field: { name: item, label: Expérience, widget: string }
+      - name: education
+        label: Formation
+        label_singular: formation
+        widget: list
+        required: false
+        field: { name: item, label: Formation, widget: string }

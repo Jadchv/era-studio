@@ -3,7 +3,6 @@ title: "CAVALER"
 client: "Razalghul"
 tags: ["Direction artistique"]
 year: 2026
-order: 1
 visual: ./visual.jpg
 images:
   - ./images/01.png

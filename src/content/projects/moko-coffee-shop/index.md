@@ -3,7 +3,6 @@ title: "MOKO COFFEE SHOP"
 client: ""
 tags: []
 # year: 2025
-order: 10
 visual: ./visual.jpg
 images:
   - ./images/01.jpg
