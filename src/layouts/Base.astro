@@ -17,7 +17,8 @@ const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Portfo
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description ?? `${site.name}, ${site.role.toLowerCase()} — ${site.city}.`}>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" crossorigin="anonymous">}
 </head>
 <body>
