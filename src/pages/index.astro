@@ -7,10 +7,11 @@ const projects = await Promise.all(
     slug: p.id,
     title: p.data.title,
     hero: await webp(p.data.visual, 1400),
+    ratio: +(p.data.visual.width / p.data.visual.height).toFixed(4),
     thumb: await webp(p.data.visual, 240),
   })),
 );
-const data = projects.map(({ slug, title, hero }) => ({ href: `/works/${slug}/`, title, hero }));
+const data = projects.map(({ slug, title, hero, ratio }) => ({ href: `/works/${slug}/`, title, hero, ratio }));
 ---
 <Base preload={projects[0]?.hero}>
   <main class="view" id="home">

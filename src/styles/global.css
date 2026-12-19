@@ -33,7 +33,7 @@ header > a { white-space: nowrap; }
 .label { color: var(--muted); display: block; }
 
 /* Lens media: WebGL barrel distortion + chromatic fringes + soft edges (constant); 3D tilt follows the cursor */
-.tilt { position: relative; transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+.tilt { position: relative; will-change: transform; }
 .tilt img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tilt canvas { position: absolute; left: -105px; top: -105px; width: calc(100% + 210px); height: calc(100% + 210px); transition: opacity .35s; pointer-events: none; }
 .tilt > img { border-radius: 8px; box-shadow: 0 0 40px #8fa8ff40; }  /* fallback without WebGL */
@@ -48,8 +48,8 @@ header > a { white-space: nowrap; }
 .clip { display: block; overflow: hidden; }
 .clip > span { display: block; animation: swap .55s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes swap { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
-/* Hero takes the proportions of each cover (max 49vw x 53.8vh), resizing smoothly */
-.hero { flex: none; width: 49vw; height: 36.75vw; cursor: pointer; transition: width .9s cubic-bezier(.7,0,.2,1), height .9s cubic-bezier(.7,0,.2,1), transform .5s cubic-bezier(.2,.7,.2,1); }
+/* Hero takes the proportions of each cover (size set by scripts/home.ts), resizing in 0.9s like on Rondo; the tilt is a spring in scripts/lens.ts */
+.hero { flex: none; width: 49vw; height: 36.75vw; cursor: pointer; transition: width .9s cubic-bezier(.7,0,.2,1), height .9s cubic-bezier(.7,0,.2,1); }
 /* Ring: cylinder pushed back by its radius so the front thumbnail sits on the screen plane */
 .ring-wrap { position: relative; z-index: 1; height: calc(var(--th) + 88px); perspective: 1400px; cursor: grab; touch-action: pan-y; user-select: none; }
 .ring-wrap:active { cursor: grabbing; }

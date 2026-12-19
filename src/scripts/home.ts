@@ -5,7 +5,7 @@
 // The front thumbnail grows to 1.18x and lifts, linearly with its distance.
 import { lens, type LensBox } from "./lens";
 
-type P = { href: string; title: string; hero: string };
+type P = { href: string; title: string; hero: string; ratio: number };
 const PROJECTS: P[] = JSON.parse(document.getElementById("projects-data")!.textContent || "[]");
 const $ = (id: string) => document.getElementById(id)!;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -27,12 +27,16 @@ if (PROJECTS.length) {
     el.replaceChildren(clip);
   };
 
-  // Hero: fixed 4:3 frame (as on Rondo), at most 49vw x 53.8vh (phone: full width); visuals are cropped to it
-  const heroRatio = 4 / 3;
+  // Hero: Rondo's sizing. Width at most 49% of the gallery (84% on phones), height at most 70% (Rondo: 57%, raised for our square visuals; 78% on phones)
+  // and clear of the ring; the frame takes the proportions of each visual, known before it loads, and the
+  // size animates in CSS (.hero transition, 0.9s) while the lens dissolves to the new image.
+  let heroRatio = 4 / 3;
   const fitHero = () => {
-    const phone = innerWidth <= 809;
-    // Desktop height measured on Rondo: 428px at 800px tall, 485 at 900, 587 at 1080
-    const maxW = phone ? innerWidth - 32 : innerWidth * 0.49, maxH = phone ? home.clientHeight * 0.55 : innerHeight * 0.568 - 26;
+    const phone = innerWidth <= 809, W = home.clientWidth, H = innerHeight - cssPx("--head-h");
+    const maxW = W * (phone ? 0.84 : 0.49);
+    // ...and the bulge (about 7% past each edge) stays clear of the header and the ring
+    const room = (hero.parentElement?.clientHeight ?? H) / 1.15;
+    const maxH = Math.max(120, Math.min(H * (phone ? 0.78 : 0.7), H - (TH * 1.5 + 50) - (phone ? 60 : 24), phone ? Infinity : room));
     const w = Math.min(maxW, maxH * heroRatio), h = w / heroRatio;
     Object.assign(hero.style, { width: `${w}px`, height: `${h}px` });
     home.style.setProperty("--hero-w", `${w}px`);
@@ -49,6 +53,7 @@ if (PROJECTS.length) {
     swapText($("heroName"), p.title);
     ($("heroName") as HTMLAnchorElement).href = hero.dataset.href = p.href;
     hero.setAttribute("aria-label", `Open ${p.title}`);
+    heroRatio = p.ratio || 4 / 3; fitHero();
     heroLens.set(p.hero);
   };
 
