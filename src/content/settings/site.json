@@ -37,5 +37,31 @@
     "Master Direction artistique — Cifacom",
     "Bachelor Chef de projet digital — Normandie Web School",
     "BTS Digitalisation relation client — Val de Seine"
+  ],
+  "clients": [
+    {
+      "name": "Fitness Park",
+      "logo": "./images/clients/fitness-park.png"
+    },
+    {
+      "name": "Babolat",
+      "logo": "./images/clients/babolat.png"
+    },
+    {
+      "name": "Green On",
+      "logo": "./images/clients/green-on.png"
+    },
+    {
+      "name": "Yota",
+      "logo": "./images/clients/yota.png"
+    },
+    {
+      "name": "Kids",
+      "logo": "./images/clients/kids.png"
+    },
+    {
+      "name": "Transdev",
+      "logo": "./images/clients/transdev.png"
+    }
   ]
 }

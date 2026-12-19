@@ -38,6 +38,8 @@ const settings = defineCollection({
       capabilities: z.array(z.string()).default([]),
       experience: z.array(z.string()).default([]),
       education: z.array(z.string()).default([]),
+      // Logo carousel on the Info page; logos are dark on a light or transparent background, shown in white
+      clients: z.array(z.object({ name: z.string(), logo: image() })).default([]),
     }),
 });
 

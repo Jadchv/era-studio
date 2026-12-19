@@ -145,3 +145,12 @@ singletons:
         widget: list
         required: false
         field: { name: item, label: Formation, widget: string }
+      - name: clients
+        label: Clients (carrousel de logos, page Info)
+        label_singular: client
+        hint: Logo foncé sur fond blanc ou transparent (PNG de préférence), il s'affiche en blanc sur le site.
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Nom, widget: string }
+          - { name: logo, label: Logo, widget: image }

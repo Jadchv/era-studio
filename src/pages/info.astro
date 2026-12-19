@@ -11,10 +11,28 @@ const lists = [["Capabilities", site.capabilities], ["Experience", site.experien
     <div class="split">
       <div>
         <h1 class="title">AB<i>O</i>UT</h1>
-        <div class="lists">
-          {lists.filter(([, items]) => items.length).map(([label, items]) => (
-            <ul><li class="label">{label}</li>{items.map((it) => <li>{it}</li>)}</ul>
-          ))}
+        <div>
+          <div class="lists">
+            {lists.filter(([, items]) => items.length).map(([label, items]) => (
+              <ul><li class="label">{label}</li>{items.map((it) => <li>{it}</li>)}</ul>
+            ))}
+          </div>
+          {site.clients.length > 0 && (
+            <section class="clients" aria-label="Clients">
+              <span class="label">J'ai travaillé avec eux</span>
+              {/* Two identical rows sliding right in a loop (as on leeroyeleonore.webflow.io), faded at both ends */}
+              <div class="logo-loop">
+                {[0, 1].map((copy) => (
+                  <div class="logo-loop-wrap" aria-hidden={copy ? "true" : undefined}>
+                    {site.clients.map((c) => (
+                      <Image src={c.logo} alt={copy ? "" : c.name} height={96} format="webp" quality={90} loading="eager" />
+                    ))}
+                  </div>
+                ))}
+                <div class="logo-carousel-gradient-cover"></div>
+              </div>
+            </section>
+          )}
         </div>
       </div>
       <div>
