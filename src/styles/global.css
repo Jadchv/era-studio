@@ -74,15 +74,16 @@ header > a { white-space: nowrap; }
 /* Project: fixed left column, horizontal track on the right */
 #project { display: grid; height: 100vh; grid-template-columns: 420px 1fr; gap: var(--pad); padding-right: 0; overflow: hidden; }
 .proj-side .title { white-space: nowrap; }
-.proj-side { display: flex; flex-direction: column; justify-content: space-between; }
+.proj-side { display: flex; flex-direction: column; min-height: 0; }
+/* Project text sits under the title; it scrolls on its own if it outgrows the column */
+.proj-side .prose { margin-top: 32px; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.proj-side .prose::-webkit-scrollbar { display: none; }
+.proj-side dl { margin-top: auto; }
 .proj-side dl > div { margin-top: 40px; }
 .track { display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-right: var(--pad); }
 .track::-webkit-scrollbar { display: none; }
 .track > * { flex: none; height: 100%; }
 .track .big { aspect-ratio: 692 / 786; }
-.track .col { width: var(--col-w, 400px);  /* wider for long texts, set by works/[slug].astro */
-   display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
-.track .col .tilt { aspect-ratio: 4 / 5; height: auto; }
 /* Project images: sharp, square corners; the lens canvas fades in only on hover (scripts/project.ts) */
 .track .shot > img { border-radius: 0; box-shadow: none; }
 .track .shot { transition: none; will-change: auto; overflow: hidden; }  /* lens stays inside the frame, no halo */
@@ -94,7 +95,8 @@ header > a { white-space: nowrap; }
 @media (max-width: 809px) {
   #project { height: auto; grid-template-columns: 1fr; padding-right: var(--pad); overflow: visible; }
   .track { flex-direction: column; overflow: visible; padding-right: 0; }
-  .track > *, .track .col { width: 100%; height: auto; }
+  .track > * { width: 100%; height: auto; }
+  .proj-side .prose { overflow: visible; }
 }
 
 /* Info */
