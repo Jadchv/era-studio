@@ -27,7 +27,7 @@ if (PROJECTS.length) {
     el.replaceChildren(clip);
   };
 
-  // Hero: Rondo's sizing. Width at most 49% of the gallery (84% on phones), height at most 70% (Rondo: 57%, raised for our square visuals; 78% on phones)
+  // Hero: Rondo's sizing. Width at most 49% of the gallery (84% on phones), height at most 64% (Rondo: 57%, raised for our square visuals; 78% on phones)
   // and clear of the ring; the frame takes the proportions of each visual, known before it loads, and the
   // size animates in CSS (.hero transition, 0.9s) while the lens dissolves to the new image.
   let heroRatio = 4 / 3;
@@ -36,7 +36,7 @@ if (PROJECTS.length) {
     const maxW = W * (phone ? 0.84 : 0.49);
     // ...and the bulge (about 7% past each edge) stays clear of the header and the ring
     const room = (hero.parentElement?.clientHeight ?? H) / 1.15;
-    const maxH = Math.max(120, Math.min(H * (phone ? 0.78 : 0.7), H - (TH * 1.5 + 50) - (phone ? 60 : 24), phone ? Infinity : room));
+    const maxH = Math.max(120, Math.min(H * (phone ? 0.78 : 0.64), H - (TH * 1.5 + 50) - (phone ? 60 : 24), phone ? Infinity : room));
     const w = Math.min(maxW, maxH * heroRatio), h = w / heroRatio;
     Object.assign(hero.style, { width: `${w}px`, height: `${h}px` });
     home.style.setProperty("--hero-w", `${w}px`);
