@@ -41,7 +41,7 @@ i18n:
   structure: multiple_files
   locales: [fr, en]
   default_locale: fr
-  omit_default_locale_from_filename: true
+  omit_default_locale_from_file_path: true   # French files keep their plain name: index.md, site.json
 
 collections:
   - name: projects
@@ -114,7 +114,7 @@ singletons:
   - name: site
     label: Textes et contact
     icon: edit_note
-    file: src/content/settings/site.json
+    file: src/content/settings/site.{{locale}}.json   # site.json (fr, locale omitted) + site.en.json
     format: json
     media_folder: images            # relative to site.json
     public_folder: ./images
