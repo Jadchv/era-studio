@@ -34,6 +34,15 @@ media_libraries:
       transformations:
         raster_image: { format: webp, quality: 85, width: 2400, height: 2400 }
 
+# French and English: every text field has an English version, edited with the French one (language
+# switch at the top of the editor). French stays in index.md / site.json; English goes to index.en.md /
+# site.en.json (texts only). An English text left empty shows the French one on the English site.
+i18n:
+  structure: multiple_files
+  locales: [fr, en]
+  default_locale: fr
+  omit_default_locale_from_filename: true
+
 collections:
   - name: projects
     label: Projets
@@ -53,10 +62,12 @@ collections:
     delete: true
     media_folder: images            # relative to the project folder
     public_folder: ./images
+    i18n: true
     fields:
-      - { name: title, label: Titre, widget: string }
-      - { name: client, label: Client, widget: string, required: false, default: "" }
+      - { name: title, label: Titre, widget: string, i18n: true }
+      - { name: client, label: Client, widget: string, required: false, default: "", i18n: true }
       - name: tags
+        i18n: true
         label: Catégories
         label_singular: catégorie
         hint: "Ex. : Direction artistique, Branding…"
@@ -75,7 +86,7 @@ collections:
         widget: list
         required: false
         field: { name: image, label: Image, widget: image }
-      - { name: body, label: Texte, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list, numbered-list] }
+      - { name: body, label: Texte, widget: markdown, required: false, i18n: true, buttons: [bold, italic, link, bulleted-list, numbered-list] }
 
 # Direct links in the menu, one page each
 singletons:
@@ -107,15 +118,17 @@ singletons:
     format: json
     media_folder: images            # relative to site.json
     public_folder: ./images
+    i18n: true
     fields:
       - { name: name, label: Nom du studio, widget: string }
-      - { name: role, label: Métier, widget: string }
-      - { name: city, label: Ville, widget: string }
+      - { i18n: true, name: role, label: Métier, widget: string }
+      - { i18n: true, name: city, label: Ville, widget: string }
       - { name: timezone, label: Fuseau horaire, widget: string, hint: "Ne pas modifier sauf déménagement (ex. : Europe/Paris)." }
       - { name: email, label: Email, widget: string }
       - { name: phone, label: Téléphone, widget: string, required: false, default: "" }
-      - { name: address, label: Adresse, widget: string, required: false, default: "" }
+      - { name: address, label: Adresse, widget: string, required: false, default: "", i18n: true }
       - name: socials
+        i18n: true
         label: Liens
         label_singular: lien
         hint: CV, réseaux sociaux…
@@ -123,23 +136,26 @@ singletons:
         required: false
         fields:
           - { name: label, label: Texte du lien, widget: string }
-          - { name: url, label: Adresse (https://…), widget: string }
-      - { name: bio, label: Bio (page Info), widget: text }
-      - { name: contactIntro, label: Texte de la page Contact, widget: text }
+          - { name: url, label: "Adresse (https://…)", widget: string }
+      - { name: bio, label: Bio (page Info), widget: text, i18n: true }
+      - { name: contactIntro, label: Texte de la page Contact, widget: text, i18n: true }
       - { name: portrait, label: Portrait (page Info), widget: image }
       - name: capabilities
+        i18n: true
         label: Compétences
         label_singular: compétence
         widget: list
         required: false
         field: { name: item, label: Compétence, widget: string }
       - name: experience
+        i18n: true
         label: Expériences
         label_singular: expérience
         widget: list
         required: false
         field: { name: item, label: Expérience, widget: string }
       - name: education
+        i18n: true
         label: Formation
         label_singular: formation
         widget: list

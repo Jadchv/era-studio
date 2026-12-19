@@ -1,11 +1,20 @@
 import { getCollection, getEntry } from "astro:content";
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import type { Lang } from "../i18n";
 
-export async function getSettings() {
+// English values override the French ones only when they are filled in (an empty text or list keeps the French)
+const filled = (v: unknown) => (Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim() !== "" : v != null);
+function overlay<T extends object>(base: T, extra: object | undefined): T {
+  return { ...base, ...Object.fromEntries(Object.entries(extra ?? {}).filter(([, v]) => filled(v))) };
+}
+
+export async function getSettings(lang: Lang = "fr") {
   const entry = await getEntry("settings", "site");
   if (!entry) throw new Error("src/content/settings/site.json: entry with id \"site\" is missing");
-  return entry.data;
+  if (lang === "fr") return entry.data;
+  const { id: _, ...en } = ((await getEntry("settingsEn", "site"))?.data ?? {}) as Record<string, unknown>;
+  return overlay(entry.data, en);
 }
 
 async function getOrder() {
@@ -14,15 +23,20 @@ async function getOrder() {
 }
 
 /** Every project, in the Works order: order.json's `works` list first, then any project missing from it, by title. */
-export async function getProjects() {
-  const [all, { works }] = await Promise.all([getCollection("projects"), getOrder()]);
+export async function getProjects(lang: Lang = "fr") {
+  const [all, { works }, en] = await Promise.all([getCollection("projects"), getOrder(), lang === "fr" ? [] : getCollection("projectsEn")]);
   const rank = (id: string) => (works.includes(id) ? works.indexOf(id) : Infinity);
-  return all.sort((a, b) => rank(a.id) - rank(b.id) || a.data.title.localeCompare(b.data.title));
+  const sorted = all.sort((a, b) => rank(a.id) - rank(b.id) || a.data.title.localeCompare(b.data.title));
+  // `text` is the entry whose body is the page text: the English one when it has a text, else the French one
+  return sorted.map((p) => {
+    const tr = en.find((e) => e.id === p.id);
+    return { ...p, data: overlay(p.data, tr?.data), text: tr?.body?.trim() ? tr : p };
+  });
 }
 
 /** Projects of the home carousel, in order.json's `carousel` order (unknown names skipped); all projects if it is empty. */
-export async function getCarousel() {
-  const [all, { carousel }] = await Promise.all([getProjects(), getOrder()]);
+export async function getCarousel(lang: Lang = "fr") {
+  const [all, { carousel }] = await Promise.all([getProjects(lang), getOrder()]);
   const picked = carousel.flatMap((id) => all.find((p) => p.id === id) ?? []);
   return picked.length ? picked : all;
 }

@@ -1,9 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
+import { t } from "../i18n";
+
+// One 404 page for both languages
+const fr = t("fr").notFound, en = t("en").notFound;
 ---
-<Base title="Page introuvable">
+<Base title={`${fr.title} / ${en.title}`}>
   <main class="view notfound">
     <h1 class="title">4<i>0</i>4</h1>
-    <p>Cette page n'existe pas. <a href="/works/">Voir les projets</a></p>
+    <p>{fr.text} <a href="/works/">{fr.link}</a></p>
+    <p lang="en">{en.text} <a href="/en/works/">{en.link}</a></p>
   </main>
 </Base>

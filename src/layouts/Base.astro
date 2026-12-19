@@ -5,19 +5,22 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Intro from "../components/Intro.astro";
 import { getSettings } from "../lib/content";
+import { LANGS, langOf, switchLang, t } from "../i18n";
 
 interface Props { title?: string; description?: string; preload?: string }
 const { title, description, preload } = Astro.props;
-const site = await getSettings();
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Portfolio`;
+const lang = langOf(Astro.url);
+const site = await getSettings(lang);
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${t(lang).portfolio}`;
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description ?? `${site.name}, ${site.role.toLowerCase()} — ${site.city}.`}>
+  {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(switchLang(Astro.url, l), Astro.site)} />)}
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" crossorigin="anonymous">}

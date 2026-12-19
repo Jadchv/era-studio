@@ -45,6 +45,16 @@ if (PROJECTS.length) {
   fitHero();
 
   const heroLens = lens(hero);
+  // Entrance after the entry screen: the bulge and fringes ease in from a flat image while the frame grows
+  document.addEventListener("site:enter", () => {
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const x = Math.min(1, (now - t0) / 1400);
+      heroLens.strength?.(1 - (1 - x) ** 3);
+      if (x < 1) requestAnimationFrame(step);
+    };
+    heroLens.strength?.(0); requestAnimationFrame(step);
+  });
   const setActive = (i: number) => {
     if (i === active) return;
     active = i;
@@ -52,7 +62,7 @@ if (PROJECTS.length) {
     swapText($("counter"), `${pad(i + 1)} / ${PROJECTS.length}`);
     swapText($("heroName"), p.title);
     ($("heroName") as HTMLAnchorElement).href = hero.dataset.href = p.href;
-    hero.setAttribute("aria-label", `Open ${p.title}`);
+    hero.setAttribute("aria-label", `${hero.dataset.open ?? "Open"} ${p.title}`);
     heroRatio = p.ratio || 4 / 3; fitHero();
     heroLens.set(p.hero);
   };

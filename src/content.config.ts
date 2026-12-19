@@ -18,6 +18,17 @@ const projects = defineCollection({
     }),
 });
 
+// English version of a project: index.en.md next to index.md, written by the CMS (i18n). Only the texts;
+// anything missing or empty falls back to the French version (src/lib/content.ts).
+const projectsEn = defineCollection({
+  loader: glob({ pattern: "*/index.en.md", base: "./src/content/projects", generateId: ({ entry }) => entry.split("/")[0] }),
+  schema: z.object({
+    title: z.string().optional(),
+    client: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+  }),
+});
+
 // Editable studio texts: site.json is one plain object (the shape the CMS edits), loaded as the entry "site".
 // Paths in it are relative to the JSON file.
 const settings = defineCollection({
@@ -43,6 +54,22 @@ const settings = defineCollection({
     }),
 });
 
+// English studio texts (site.en.json, written by the CMS): same fields as site.json, texts only, all optional
+const settingsEn = defineCollection({
+  loader: file("./src/content/settings/site.en.json", { parser: (text) => [{ id: "site", ...JSON.parse(text) }] }),
+  schema: z.object({
+    role: z.string().optional(),
+    city: z.string().optional(),
+    address: z.string().optional(),
+    socials: z.array(z.object({ label: z.string(), url: z.url() })).optional(),
+    bio: z.string().optional(),
+    contactIntro: z.string().optional(),
+    capabilities: z.array(z.string()).optional(),
+    experience: z.array(z.string()).optional(),
+    education: z.array(z.string()).optional(),
+  }),
+});
+
 // Display order (order.json, entry "order"): project folder names for the home carousel and the Works
 // list (projects missing from `works` come after the listed ones, by title)
 const order = defineCollection({
@@ -53,4 +80,4 @@ const order = defineCollection({
   }),
 });
 
-export const collections = { projects, settings, order };
+export const collections = { projects, projectsEn, settings, settingsEn, order };

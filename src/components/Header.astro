@@ -1,20 +1,45 @@
 ---
 import { getSettings } from "../lib/content";
+import { LANGS, langOf, localize, switchLang, t } from "../i18n";
 
-const site = await getSettings();
-const path = Astro.url.pathname;
+const lang = langOf(Astro.url), T = t(lang);
+const site = await getSettings(lang);
+// Path without the language prefix, to know which menu entry is current
+const path = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 const nav = [
-  { href: "/", label: "Gallery", on: path === "/" },
-  { href: "/works/", label: "Works", on: path.startsWith("/works") },
-  { href: "/info/", label: "Info", on: path.startsWith("/info") },
-  { href: "/contact/", label: "Contact", on: path.startsWith("/contact") },
+  { href: "/", label: T.nav.gallery, on: path === "/" },
+  { href: "/works/", label: T.nav.works, on: path.startsWith("/works") },
+  { href: "/info/", label: T.nav.info, on: path.startsWith("/info") },
+  { href: "/contact/", label: T.nav.contact, on: path.startsWith("/contact") },
 ];
 ---
 <header>
-  <a href="/">{site.name}</a>
+  <a href={localize("/", lang)}>{site.name}</a>
   <span class="role">{site.role}</span>
   <span class="loc">{site.city} <span id="clock" data-tz={site.timezone}>--:--</span></span>
-  <nav>{nav.map((l) => <a href={l.href} class:list={{ active: l.on }} aria-current={l.on ? "page" : undefined}>{l.label}</a>)}</nav>
+  <nav>
+    {nav.map((l) => <a href={localize(l.href, lang)} class:list={{ active: l.on }} aria-current={l.on ? "page" : undefined}>{l.label}</a>)}
+    <!-- Language switch: the same page in the other language -->
+    <span class="langs">
+      {LANGS.map((l) => (
+        <a href={switchLang(Astro.url, l)} hreflang={l} lang={l} class:list={["lang", { on: l === lang }]} aria-current={l === lang ? "true" : undefined} title={t(l).langName}>
+          {l === "fr" ? (
+            <svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#ce1126" /></svg>
+          ) : (
+            <svg viewBox="0 0 60 30" aria-hidden="true">
+              <clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z" /></clipPath>
+              <path d="M0 0v30h60V0z" fill="#012169" />
+              <path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6" />
+              <path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#c8102e" stroke-width="4" />
+              <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10" />
+              <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6" />
+            </svg>
+          )}
+          <span>{l.toUpperCase()}</span>
+        </a>
+      ))}
+    </span>
+  </nav>
 </header>
 
 <script>

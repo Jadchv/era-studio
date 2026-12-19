@@ -1,0 +1,47 @@
+---
+import { render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import Shot from "../../../components/Shot.astro";
+import { getProjects } from "../../../lib/content";
+import { LANGS, DEFAULT_LANG, langOf, localize, t } from "../../../i18n";
+
+// One page per folder in src/content/projects/, in each language
+export async function getStaticPaths() {
+  const pages = await Promise.all(LANGS.map(async (lang) => {
+    const projects = await getProjects(lang);
+    return projects.map((entry, i) => ({
+      params: { lang: lang === DEFAULT_LANG ? undefined : lang, slug: entry.id },
+      props: { entry, next: projects[(i + 1) % projects.length] },
+    }));
+  }));
+  return pages.flat();
+}
+
+const { entry, next } = Astro.props;
+const lang = langOf(Astro.url), T = t(lang);
+const p = entry.data;
+const { Content } = await render(entry.text);
+const hasText = (entry.text.body?.trim() ?? "").length > 0;
+// Every image of the project, in order, each at its own proportions. No gallery yet: show the visual.
+const shots = p.images.length ? p.images : [p.visual];
+const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year, p.year]].filter(([, v]) => v);
+---
+<Base title={p.title}>
+  <main class="view" id="project">
+    <div class="proj-side">
+      <h1 class="title">{p.title}</h1>
+      {hasText && <div class="prose"><Content /></div>}
+      <dl>{facts.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    <div class="track" id="track">
+      {shots.map((im, i) => <Shot im={im} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} />)}
+      {next.id !== entry.id && (
+        <a class="next" href={localize(`/works/${next.id}/`, lang)}><span class="label">{T.nextProject}</span><b>{next.data.title} →</b></a>
+      )}
+    </div>
+  </main>
+</Base>
+
+<script>
+  import "../../../scripts/project";
+</script>

@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCarousel, webp } from "../../lib/content";
+import { langOf, langPaths, localize, t } from "../../i18n";
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url), T = t(lang);
+const projects = await Promise.all(
+  (await getCarousel(lang)).map(async (p) => ({
+    slug: p.id,
+    title: p.data.title,
+    hero: await webp(p.data.visual, 1400),
+    ratio: +(p.data.visual.width / p.data.visual.height).toFixed(4),
+    thumb: await webp(p.data.visual, 240),
+  })),
+);
+const data = projects.map(({ slug, title, hero, ratio }) => ({ href: localize(`/works/${slug}/`, lang), title, hero, ratio }));
+---
+<Base preload={projects[0]?.hero}>
+  <main class="view" id="home">
+    <div class="stage">
+      <span class="counter" id="counter"></span>
+      <div class="hero tilt" id="hero" data-follow-page role="link" tabindex="0" aria-label={T.openProject} data-open={T.openProject}></div>
+      <a class="name" id="heroName" href={data[0]?.href ?? localize("/works/", lang)}>{projects[0]?.title ?? "—"}</a>
+    </div>
+    <div class="ring-wrap" id="ringWrap" aria-label={T.carousel}>
+      <div class="ring" id="ring">
+        {projects.map((p, i) => (
+          <div class="thumb" data-i={i}><img src={p.thumb} alt="" draggable="false" width="120" height="150" /></div>
+        ))}
+      </div>
+    </div>
+  </main>
+  <script type="application/json" id="projects-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import "../../scripts/home";
+</script>

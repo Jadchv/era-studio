@@ -1,0 +1,36 @@
+{
+  "role": "Graphic designer & art director",
+  "city": "Paris",
+  "address": "Paris, France",
+  "socials": [
+    {
+      "label": "Resume",
+      "url": "https://www.dropbox.com/scl/fi/4kaudqofhbx7e10itpbvh/CV-LEEROY-ELEONORE-GRAPHISTE-INTERACTIF.pdf?rlkey=86dqp7vio5dc3xilablxi7p0z&st=ktagkx24&dl=0"
+    },
+    {
+      "label": "Recommendation letter",
+      "url": "https://www.dropbox.com/scl/fi/6n53su9baubyljssw237u/Lettre-de-recommandation-Leeroy-Eleonore.pdf?rlkey=ywnmf6ej1huui9trrymr7cmlz&st=54bqrizy&dl=0"
+    }
+  ],
+  "bio": "Influenced by music, filmmaking, fashion and graphic design, my path has led me to speak to many different audiences, through freelance experiments as well as in a more structured, corporate environment.",
+  "contactIntro": "Branding? Rebranding? Photo or video editing? I'm available for all your projects. Let's talk about what you have in mind.",
+  "capabilities": [
+    "Art direction",
+    "Graphic design",
+    "Branding",
+    "Print & digital",
+    "Motion design",
+    "Video editing"
+  ],
+  "experience": [
+    "Green On — 2024",
+    "Kids Productions — 2023",
+    "Agence Yota — 2022",
+    "Transdev Normandie — 2021"
+  ],
+  "education": [
+    "Master's in Art Direction — Cifacom",
+    "Bachelor's in Digital Project Management — Normandie Web School",
+    "BTS in Digital Customer Relations — Val de Seine"
+  ]
+}

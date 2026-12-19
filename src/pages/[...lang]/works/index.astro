@@ -1,17 +1,20 @@
 ---
-import Base from "../../layouts/Base.astro";
-import { getProjects, pad, webp } from "../../lib/content";
+import Base from "../../../layouts/Base.astro";
+import { getProjects, pad, webp } from "../../../lib/content";
+import { langOf, langPaths, localize, t } from "../../../i18n";
 
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url);
 const projects = await Promise.all(
-  (await getProjects()).map(async (p) => ({ ...p.data, slug: p.id, peek: await webp(p.data.visual, 600) })),
+  (await getProjects(lang)).map(async (p) => ({ ...p.data, slug: p.id, peek: await webp(p.data.visual, 600) })),
 );
 ---
-<Base title="Works">
+<Base title={t(lang).nav.works}>
   <main class="view" id="works">
     <h1 class="works-title"><span class="title">W<i>O</i>RKS</span><span class="title count">{projects.length}</span></h1>
     <div class="list" id="list">
       {projects.map((p, i) => (
-        <a href={`/works/${p.slug}/`} data-peek={p.peek}>
+        <a href={localize(`/works/${p.slug}/`, lang)} data-peek={p.peek}>
           <span class="num">{pad(i + 1)}</span>
           <span>{p.title}</span>
           <span class="client">{p.client}</span>
@@ -24,5 +27,5 @@ const projects = await Promise.all(
 </Base>
 
 <script>
-  import "../../scripts/works";
+  import "../../../scripts/works";
 </script>

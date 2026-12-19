@@ -8,12 +8,15 @@
 // there (the build's dist/index.html holds the new script; hash it with: openssl dgst -sha256 -binary | base64).
 import { Image } from "astro:assets";
 import head from "../assets/intro-head.png";
+import { langOf, t } from "../i18n";
+
+const T = t(langOf(Astro.url));
 ---
 <script is:inline>
   // Every arrival from outside the site (another site, typed address, bookmark); not when moving between its pages
   try { const r = document.referrer; if (!r || new URL(r).origin !== location.origin) document.documentElement.classList.add("intro-on"); } catch {}
 </script>
-<div class="entry" id="intro" role="button" tabindex="0" aria-label="Entrer sur le site">
+<div class="entry" id="intro" role="button" tabindex="0" aria-label={T.enter}>
   <div class="dvd" id="dvd" aria-hidden="true">
     <Image src={head} alt="" width={240} class="dvd-head" loading="eager" />
     <div class="dvd-logo">
@@ -63,6 +66,9 @@ import head from "../assets/intro-head.png";
     on = false;
     intro.classList.add("entry-out");
     root.classList.remove("intro-on");   // the page can scroll again, and shows through the fade
+    // The page plays its entrance (home: lens and carousel texts, styles/global.css and scripts/home.ts)
+    root.classList.add("site-enter"); document.dispatchEvent(new Event("site:enter"));
+    setTimeout(() => root.classList.remove("site-enter"), 2000);
     hide = window.setTimeout(() => { cancelAnimationFrame(raf); intro.classList.remove("entry-out"); }, 600);
     wake();
   };

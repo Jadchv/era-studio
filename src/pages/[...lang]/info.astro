@@ -1,12 +1,15 @@
 ---
-import Base from "../layouts/Base.astro";
+import Base from "../../layouts/Base.astro";
 import { Image } from "astro:assets";
-import { getSettings } from "../lib/content";
+import { getSettings } from "../../lib/content";
+import { langOf, langPaths, t } from "../../i18n";
 
-const site = await getSettings();
-const lists = [["Capabilities", site.capabilities], ["Experience", site.experience], ["Education", site.education]] as const;
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url), T = t(lang);
+const site = await getSettings(lang);
+const lists = [[T.capabilities, site.capabilities], [T.experience, site.experience], [T.education, site.education]] as const;
 ---
-<Base title="Info">
+<Base title={T.nav.info}>
   <main class="view" id="info">
     <div class="split">
       <div>
@@ -19,7 +22,7 @@ const lists = [["Capabilities", site.capabilities], ["Experience", site.experien
           </div>
           {site.clients.length > 0 && (
             <section class="clients" aria-label="Clients">
-              <span class="label">J'ai travaillé avec eux</span>
+              <span class="label">{T.workedWith}</span>
               {/* Two identical rows sliding right in a loop (as on leeroyeleonore.webflow.io), faded at both ends */}
               <div class="logo-loop">
                 {[0, 1].map((copy) => (
@@ -39,7 +42,7 @@ const lists = [["Capabilities", site.capabilities], ["Experience", site.experien
         <p>{site.bio}</p>
         {site.portrait && (
           <div class="portrait graded">
-            <Image src={site.portrait} alt={`Portrait, ${site.name}`} widths={[500, 800, 1100]} sizes="(max-width: 809px) 100vw, 440px" format="webp" quality={85} crossorigin="anonymous" />
+            <Image src={site.portrait} alt={`${T.portrait}, ${site.name}`} widths={[500, 800, 1100]} sizes="(max-width: 809px) 100vw, 440px" format="webp" quality={85} crossorigin="anonymous" />
           </div>
         )}
       </div>
@@ -48,6 +51,6 @@ const lists = [["Capabilities", site.capabilities], ["Experience", site.experien
 </Base>
 
 <script>
-  import { grade } from "../scripts/grade";
+  import { grade } from "../../scripts/grade";
   document.querySelectorAll<HTMLElement>(".graded").forEach(grade);
 </script>

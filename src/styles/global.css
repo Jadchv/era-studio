@@ -15,12 +15,20 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Header */
 header { position: fixed; inset: 0 0 auto 0; z-index: 10; height: var(--head-h); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 0 var(--pad); background: var(--head); border-bottom: 1px solid var(--line); }
 header .loc { color: var(--muted); }
-header nav { display: flex; gap: 32px; justify-content: flex-end; }
+header nav { display: flex; align-items: center; gap: 32px; justify-content: flex-end; }
 header nav a { color: var(--muted); transition: color .2s; }
 header nav a:hover, header nav a.active { color: var(--fg); }
 header > a { white-space: nowrap; }
+/* Language switch: two small pills with a flag, the current language lit */
+header .langs { display: flex; gap: 6px; margin-left: 8px; }
+header nav a.lang { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px 0 5px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; line-height: 1; color: var(--muted); transition: color .2s, border-color .2s, background-color .2s; }
+header nav a.lang svg { width: 18px; height: 12px; border-radius: 2px; flex: none; filter: grayscale(.85) opacity(.6); transition: filter .2s; }
+header nav a.lang:hover { color: var(--fg); border-color: #ffffff4d; }
+header nav a.lang:hover svg, header nav a.lang.on svg { filter: none; }
+header nav a.lang.on { color: var(--fg); border-color: #ffffff59; background: #ffffff14; }
 @media (max-width: 809px) { header { grid-template-columns: auto 1fr; gap: 12px; } header .role, header .loc { display: none; } header nav { gap: 14px; } }
 @media (max-width: 400px) { header nav { gap: 10px; font-size: 13px; } }
+@media (max-width: 809px) { header .langs { margin-left: 0; gap: 4px; } header nav a.lang { padding: 0 5px; } header nav a.lang span { display: none; } }
 
 /* Views */
 .view { display: block; padding: calc(var(--head-h) + var(--pad)) var(--pad) var(--pad); animation: fade .6s ease; }
@@ -50,6 +58,14 @@ header > a { white-space: nowrap; }
 @keyframes swap { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
 /* Hero takes the proportions of each cover (size set by scripts/home.ts), resizing in 0.9s like on Rondo; the tilt is a spring in scripts/lens.ts */
 .hero { flex: none; width: 49vw; height: 36.75vw; cursor: pointer; transition: width .9s cubic-bezier(.7,0,.2,1), height .9s cubic-bezier(.7,0,.2,1); }
+/* Entrance after the entry screen (components/Intro.astro): hidden behind it, then the lens grows out of a
+   blur (its bulge eases in too, scripts/home.ts), the counter and the name rise, then the ring */
+html.intro-on #home .hero, html.intro-on #home .counter, html.intro-on #home .name, html.intro-on #home .ring-wrap { opacity: 0; }
+html.site-enter #home .hero { animation: enter-hero 1.3s cubic-bezier(.2,.7,.2,1) both; }
+html.site-enter #home .counter, html.site-enter #home .name { animation: enter-rise .9s .35s cubic-bezier(.2,.7,.2,1) both; }
+html.site-enter #home .ring-wrap { animation: enter-rise 1s .55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes enter-hero { from { opacity: 0; scale: .8; filter: blur(16px); } to { opacity: 1; scale: 1; filter: blur(0); } }
+@keyframes enter-rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
 /* Ring: cylinder pushed back by its radius so the front thumbnail sits on the screen plane */
 .ring-wrap { position: relative; z-index: 1; height: calc(var(--th) + 88px); perspective: 1400px; cursor: grab; touch-action: pan-y; user-select: none; }
 .ring-wrap:active { cursor: grabbing; }
