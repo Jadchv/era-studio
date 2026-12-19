@@ -6,8 +6,8 @@ backend:
   name: github
   repo: Jadchv/era-studio
   branch: main
-  # TODO: URL of the GitHub sign-in worker (sveltia-cms-auth) on the client's Cloudflare account
-  # base_url: https://sveltia-cms-auth.<account>.workers.dev
+  # GitHub sign-in worker (sveltia-cms-auth, on the client's Cloudflare account): keeps the OAuth App secret
+  base_url: https://sveltia-cms-auth.leeroyeleonore10.workers.dev
   commit_messages:
     create: "Contenu : ajout de « {{slug}} » ({{collection}})"
     update: "Contenu : modification de « {{slug}} » ({{collection}})"
