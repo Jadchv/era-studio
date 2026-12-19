@@ -3,6 +3,7 @@ import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/inter/opsz-italic.css";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import Intro from "../components/Intro.astro";
 import { getSettings } from "../lib/content";
 
 interface Props { title?: string; description?: string; preload?: string }
@@ -22,6 +23,7 @@ const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Portfo
   {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" crossorigin="anonymous">}
 </head>
 <body>
+  <Intro />
   <Header />
   <slot />
 </body>

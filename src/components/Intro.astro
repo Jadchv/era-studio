@@ -1,0 +1,101 @@
+---
+// Entry screen, after the old DVD screensaver: Leeroy's head behind an "ERA STUDIO" logo bouncing off
+// the edges of a blue screen. A click anywhere (or Enter / Escape) opens the site. Shown on every arrival on the
+// site (not between its own pages), and again after 5 minutes without any action, like a screensaver.
+// Only with JavaScript on, since JavaScript is what closes it.
+// The small inline script below runs before the page shows (no flash of the site). The Content-Security-Policy
+// in public/_headers allows it by its SHA-256 hash: if you change that script, even a space, update the hash
+// there (the build's dist/index.html holds the new script; hash it with: openssl dgst -sha256 -binary | base64).
+import { Image } from "astro:assets";
+import head from "../assets/intro-head.png";
+---
+<script is:inline>
+  // Every arrival from outside the site (another site, typed address, bookmark); not when moving between its pages
+  try { const r = document.referrer; if (!r || new URL(r).origin !== location.origin) document.documentElement.classList.add("intro-on"); } catch {}
+</script>
+<div class="entry" id="intro" role="button" tabindex="0" aria-label="Entrer sur le site">
+  <div class="dvd" id="dvd" aria-hidden="true">
+    <Image src={head} alt="" width={240} class="dvd-head" loading="eager" />
+    <div class="dvd-logo">
+      <span class="dvd-word">ERA</span>
+      <span class="dvd-disc"></span>
+      <span class="dvd-sub">STUDIO</span>
+    </div>
+  </div>
+  <!-- the invitation alternates between French and English -->
+  <span class="entry-hint"><span lang="fr">Cliquez n'importe où pour entrer</span><span lang="en">Click anywhere to enter</span></span>
+</div>
+
+<script>
+  const root = document.documentElement, intro = document.getElementById("intro")!, dvd = document.getElementById("dvd")!;
+  const IDLE = 5 * 60 * 1000;   // the screen comes back after 5 minutes without any action, like a screensaver
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Speeds from the reference video: 30% of the screen width and 19% of its height per second
+  let x = 0, y = 0, dx = 1, dy = 1, prev = 0, raf = 0, on = false, idle = 0, hide = 0;
+
+  const place = () => {
+    const maxX = innerWidth - dvd.offsetWidth, maxY = innerHeight - dvd.offsetHeight;
+    x = Math.min(Math.max(0, x), maxX); y = Math.min(Math.max(0, y), maxY);
+    dvd.style.transform = `translate(${x}px, ${y}px)`;
+    return [maxX, maxY];
+  };
+  const step = (now: number) => {
+    const dt = Math.min(0.05, (now - (prev || now)) / 1000); prev = now;
+    x += dx * innerWidth * 0.3 * dt; y += dy * innerHeight * 0.19 * dt;
+    const [maxX, maxY] = place();
+    if (x <= 0 || x >= maxX) dx = x <= 0 ? 1 : -1;
+    if (y <= 0 || y >= maxY) dy = y <= 0 ? 1 : -1;
+    raf = requestAnimationFrame(step);
+  };
+
+  const show = () => {
+    if (on) return;
+    on = true; clearTimeout(hide); clearTimeout(idle);
+    intro.classList.remove("entry-out"); root.classList.add("intro-on");
+    intro.focus({ preventScroll: true });
+    if (still) { x = (innerWidth - dvd.offsetWidth) / 2; y = (innerHeight - dvd.offsetHeight) / 2; place(); return; }
+    x = Math.random() * (innerWidth - dvd.offsetWidth); y = Math.random() * (innerHeight - dvd.offsetHeight);
+    dx = Math.random() < 0.5 ? 1 : -1; dy = Math.random() < 0.5 ? 1 : -1;
+    place(); prev = 0; raf = requestAnimationFrame(step);
+  };
+  const enter = () => {
+    if (!on) return;
+    on = false;
+    intro.classList.add("entry-out");
+    root.classList.remove("intro-on");   // the page can scroll again, and shows through the fade
+    hide = window.setTimeout(() => { cancelAnimationFrame(raf); intro.classList.remove("entry-out"); }, 600);
+    wake();
+  };
+  // Any action on the site restarts the 5 minute countdown
+  const wake = () => { if (on) return; clearTimeout(idle); idle = window.setTimeout(show, IDLE); };
+  ["pointermove", "pointerdown", "keydown", "wheel", "scroll", "touchstart"].forEach((ev) => addEventListener(ev, wake, { passive: true, capture: true }));
+
+  intro.addEventListener("click", enter);
+  intro.addEventListener("keydown", (e) => { if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); enter(); } });
+  if (root.classList.contains("intro-on")) { root.classList.remove("intro-on"); show(); } else wake();
+</script>
+
+<style>
+  .entry { display: none; }
+  :global(html.intro-on) { overflow: hidden; }
+  :global(html.intro-on) .entry, .entry.entry-out { display: block; }
+  .entry { position: fixed; inset: 0; z-index: 100; background: #0414f2; cursor: pointer; overflow: hidden; outline: none; transition: opacity .55s ease; }
+  .entry.entry-out { opacity: 0; pointer-events: none; }
+  .dvd { position: absolute; left: 0; top: 0; width: clamp(150px, 15vw, 260px); will-change: transform; }
+  /* the head sits behind the logo, which overlaps its chin */
+  .dvd-head { display: block; width: 62%; height: auto; margin: 0 auto -14%; position: relative; z-index: 0; }
+  .dvd-logo { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-transform: none; }
+  /* pale metallic green-gold, slightly soft like an old CRT */
+  .dvd-word, .dvd-disc { background: linear-gradient(180deg, #eef3cf 0%, #b9c58f 45%, #7f8a5a 55%, #d6dfae 100%); }
+  .dvd-word { font-size: calc(clamp(150px, 15vw, 260px) * .3); font-weight: 900; font-style: italic; letter-spacing: -0.02em; line-height: .9;
+    transform: scaleX(1.35); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 1px #0a1a0a) drop-shadow(0 0 3px #e6f0b880); }
+  .dvd-disc { width: 92%; aspect-ratio: 7 / 1; border-radius: 50%; margin-top: 2%; position: relative; filter: drop-shadow(0 0 3px #e6f0b880); }
+  .dvd-disc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16%; height: 48%; border-radius: 50%; background: #0414f2; transform: translate(-50%, -50%); }
+  .dvd-sub { margin-top: 4%; font-size: calc(clamp(150px, 15vw, 260px) * .085); letter-spacing: .5em; padding-left: .5em; color: #d3dcab; font-weight: 500; text-shadow: 0 0 3px #e6f0b880; }
+  .entry-hint { position: absolute; left: 0; right: 0; bottom: 28px; height: 1.6em; font-size: 13px; color: #ffffffcc; letter-spacing: .02em; }
+  .entry-hint > span { position: absolute; inset: 0; text-align: center; animation: hint 6s ease-in-out infinite; }
+  .entry-hint > span + span { animation-delay: -3s; }
+  /* each line: rises in, stays ~2s, fades out upward; the two lines are half a cycle apart */
+  @keyframes hint { 0% { opacity: 0; transform: translateY(40%); } 10%, 45% { opacity: 1; transform: none; } 55%, 100% { opacity: 0; transform: translateY(-40%); } }
+</style>
