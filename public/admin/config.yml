@@ -17,8 +17,9 @@ backend:
 
 app_title: Administration du site
 logo: { src: /admin/logo.svg }
-# No preview pane: the editor gets the full width (the preview would show unstyled text, not the real site)
-editor: { preview: false }
+# No preview pane (it would show unstyled text, not the real site). The second pane shows the other
+# language instead: French on the left, English on the right, scrolled together.
+editor: { preview: false, second_pane: true }
 # Project folder names from titles: "Gisèle Café" -> gisele-cafe
 slug: { encoding: ascii, clean_accents: true, sanitize_replacement: "-" }
 site_url: https://leeroyeleonore.com
@@ -42,6 +43,7 @@ i18n:
   locales: [fr, en]
   default_locale: fr
   omit_default_locale_from_file_path: true   # French files keep their plain name: index.md, site.json
+  initial_locales: all                       # a new project starts with its English version enabled
 
 collections:
   - name: projects
@@ -64,6 +66,7 @@ collections:
     public_folder: ./images
     i18n: true
     fields:
+      # Translated fields first, so French and English line up side by side
       - { name: title, label: Titre, widget: string, i18n: true }
       - { name: client, label: Client, widget: string, required: false, default: "", i18n: true }
       - name: tags
@@ -74,6 +77,8 @@ collections:
         widget: list
         required: false
         field: { name: tag, label: Catégorie, widget: string }
+      - { name: body, label: Texte, widget: markdown, required: false, i18n: true, buttons: [bold, italic, link, bulleted-list, numbered-list] }
+      # Same in both languages (English column hides them)
       - { name: year, label: Année, widget: number, value_type: int, required: false }
       - name: visual
         label: Visuel principal
@@ -86,7 +91,6 @@ collections:
         widget: list
         required: false
         field: { name: image, label: Image, widget: image }
-      - { name: body, label: Texte, widget: markdown, required: false, i18n: true, buttons: [bold, italic, link, bulleted-list, numbered-list] }
 
 # Direct links in the menu, one page each
 singletons:
@@ -120,12 +124,9 @@ singletons:
     public_folder: ./images
     i18n: true
     fields:
-      - { name: name, label: Nom du studio, widget: string }
+      # Translated fields first, so French and English line up side by side
       - { i18n: true, name: role, label: Métier, widget: string }
       - { i18n: true, name: city, label: Ville, widget: string }
-      - { name: timezone, label: Fuseau horaire, widget: string, hint: "Ne pas modifier sauf déménagement (ex. : Europe/Paris)." }
-      - { name: email, label: Email, widget: string }
-      - { name: phone, label: Téléphone, widget: string, required: false, default: "" }
       - { name: address, label: Adresse, widget: string, required: false, default: "", i18n: true }
       - name: socials
         i18n: true
@@ -139,7 +140,6 @@ singletons:
           - { name: url, label: "Adresse (https://…)", widget: string }
       - { name: bio, label: Bio (page Info), widget: text, i18n: true }
       - { name: contactIntro, label: Texte de la page Contact, widget: text, i18n: true }
-      - { name: portrait, label: Portrait (page Info), widget: image }
       - name: capabilities
         i18n: true
         label: Compétences
@@ -161,6 +161,13 @@ singletons:
         widget: list
         required: false
         field: { name: item, label: Formation, widget: string }
+      - { name: introHint, label: "Écran d'entrée : phrase d'invitation", widget: string, i18n: true, hint: "Le site alterne la version française et la version anglaise." }
+      # Same in both languages (English column hides them)
+      - { name: name, label: Nom du studio, widget: string }
+      - { name: timezone, label: Fuseau horaire, widget: string, hint: "Ne pas modifier sauf déménagement (ex. : Europe/Paris)." }
+      - { name: email, label: Email, widget: string }
+      - { name: phone, label: Téléphone, widget: string, required: false, default: "" }
+      - { name: portrait, label: Portrait (page Info), widget: image }
       - name: clients
         label: Clients (carrousel de logos, page Info)
         label_singular: client
@@ -170,3 +177,12 @@ singletons:
         fields:
           - { name: name, label: Nom, widget: string }
           - { name: logo, label: Logo, widget: image }
+      - name: introTitle
+        label: "Écran d'entrée : texte du logo"
+        hint: Le grand mot qui rebondit (court, 3 à 6 lettres).
+        widget: string
+      - { name: introSubtitle, label: "Écran d'entrée : sous-titre du logo", widget: string, required: false, hint: "Le petit texte sous le disque. Vide = pas de sous-titre." }
+      - name: introImage
+        label: "Écran d'entrée : image au-dessus du logo"
+        hint: PNG sur fond transparent de préférence (la tête de Leeroy aujourd'hui).
+        widget: image

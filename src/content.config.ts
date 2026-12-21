@@ -51,6 +51,11 @@ const settings = defineCollection({
       education: z.array(z.string()).default([]),
       // Logo carousel on the Info page; logos are dark on a light or transparent background, shown in white
       clients: z.array(z.object({ name: z.string(), logo: image() })).default([]),
+      // Entry screen (components/Intro.astro): bouncing logo text, the picture above it, the invitation line
+      introTitle: z.string().default("ERA"),
+      introSubtitle: z.string().default(""),
+      introImage: image().optional(),
+      introHint: z.string().default("Cliquez n'importe où pour entrer"),
     }),
 });
 
@@ -67,6 +72,7 @@ const settingsEn = defineCollection({
     capabilities: z.array(z.string()).optional(),
     experience: z.array(z.string()).optional(),
     education: z.array(z.string()).optional(),
+    introHint: z.string().optional(),
   }),
 });
 

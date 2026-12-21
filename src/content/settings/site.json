@@ -1,10 +1,6 @@
 {
-  "name": "Era Studio®",
   "role": "Graphiste & directeur artistique",
   "city": "Paris",
-  "timezone": "Europe/Paris",
-  "email": "leeroy.eleonore10@gmail.com",
-  "phone": "",
   "address": "Paris, France",
   "socials": [
     {
@@ -18,7 +14,6 @@
   ],
   "bio": "Influencé par la musique, la réalisation, la mode et la création graphique, mon parcours m'a permis de m'adresser à différentes audiences, à travers des expérimentations en freelance mais aussi dans un cadre plus structuré, au sein d'un environnement corporate.",
   "contactIntro": "Branding ? Rebranding ? Montage photo ou vidéo ? Je suis disponible pour tous vos projets. Discutons ensemble de vos futurs projets.",
-  "portrait": "./images/portrait.webp",
   "capabilities": [
     "Direction artistique",
     "Graphisme",
@@ -38,6 +33,12 @@
     "Bachelor Chef de projet digital — Normandie Web School",
     "BTS Digitalisation relation client — Val de Seine"
   ],
+  "introHint": "Cliquez n'importe où pour entrer",
+  "name": "Era Studio®",
+  "timezone": "Europe/Paris",
+  "email": "leeroy.eleonore10@gmail.com",
+  "phone": "",
+  "portrait": "./images/portrait.webp",
   "clients": [
     {
       "name": "Fitness Park",
@@ -63,5 +64,8 @@
       "name": "Transdev",
       "logo": "./images/clients/transdev.png"
     }
-  ]
+  ],
+  "introTitle": "ERA",
+  "introSubtitle": "STUDIO",
+  "introImage": "./images/intro-head.png"
 }

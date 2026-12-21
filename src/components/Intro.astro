@@ -7,10 +7,17 @@
 // in public/_headers allows it by its SHA-256 hash: if you change that script, even a space, update the hash
 // there (the build's dist/index.html holds the new script; hash it with: openssl dgst -sha256 -binary | base64).
 import { Image } from "astro:assets";
-import head from "../assets/intro-head.png";
+import { getEntry } from "astro:content";
+import fallbackHead from "../assets/intro-head.png";
+import { getSettings } from "../lib/content";
 import { langOf, t } from "../i18n";
 
 const T = t(langOf(Astro.url));
+// Texts and picture are edited in the CMS (Textes et contact > Écran d'entrée). The invitation line shows
+// both languages in turn, so it takes the French one and the English one (site.en.json) whatever the page language.
+const site = await getSettings("fr");
+const hintEn = (await getEntry("settingsEn", "site"))?.data.introHint || "Click anywhere to enter";
+const head = site.introImage ?? fallbackHead;
 ---
 <script is:inline>
   // Every arrival from outside the site (another site, typed address, bookmark); not when moving between its pages
@@ -20,13 +27,13 @@ const T = t(langOf(Astro.url));
   <div class="dvd" id="dvd" aria-hidden="true">
     <Image src={head} alt="" width={240} class="dvd-head" loading="eager" />
     <div class="dvd-logo">
-      <span class="dvd-word">ERA</span>
+      <span class="dvd-word">{site.introTitle}</span>
       <span class="dvd-disc"></span>
-      <span class="dvd-sub">STUDIO</span>
+      {site.introSubtitle && <span class="dvd-sub">{site.introSubtitle}</span>}
     </div>
   </div>
   <!-- the invitation alternates between French and English -->
-  <span class="entry-hint"><span lang="fr">Cliquez n'importe où pour entrer</span><span lang="en">Click anywhere to enter</span></span>
+  <span class="entry-hint"><span lang="fr">{site.introHint}</span><span lang="en">{hintEn}</span></span>
 </div>
 
 <script>
@@ -93,7 +100,7 @@ const T = t(langOf(Astro.url));
   .dvd-logo { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-transform: none; }
   /* pale metallic green-gold, slightly soft like an old CRT */
   .dvd-word, .dvd-disc { background: linear-gradient(180deg, #eef3cf 0%, #b9c58f 45%, #7f8a5a 55%, #d6dfae 100%); }
-  .dvd-word { font-size: calc(clamp(150px, 15vw, 260px) * .3); font-weight: 900; font-style: italic; letter-spacing: -0.02em; line-height: .9;
+  .dvd-word { white-space: nowrap; font-size: calc(clamp(150px, 15vw, 260px) * .3); font-weight: 900; font-style: italic; letter-spacing: -0.02em; line-height: .9;
     transform: scaleX(1.35); -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(0 0 1px #0a1a0a) drop-shadow(0 0 3px #e6f0b880); }
   .dvd-disc { width: 92%; aspect-ratio: 7 / 1; border-radius: 50%; margin-top: 2%; position: relative; filter: drop-shadow(0 0 3px #e6f0b880); }
