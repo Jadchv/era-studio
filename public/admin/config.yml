@@ -77,7 +77,7 @@ collections:
         widget: list
         required: false
         field: { name: tag, label: Catégorie, widget: string }
-      - { name: body, label: Texte, widget: markdown, required: false, i18n: true, buttons: [bold, italic, link, bulleted-list, numbered-list] }
+      - { name: body, label: Texte, widget: markdown, required: false, i18n: true, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
       # Same in both languages (English column hides them)
       - { name: year, label: Année, widget: number, value_type: int, required: false }
       - name: visual
@@ -87,7 +87,7 @@ collections:
       - name: media
         label: Médias du projet
         label_singular: média
-        hint: Images et vidéos de la page du projet, dans l'ordre. Glisser pour réordonner.
+        hint: Images, vidéos et liens de la page du projet, dans l'ordre. Glisser pour réordonner.
         widget: list
         required: false
         types:
@@ -117,6 +117,14 @@ collections:
             fields:
               - { name: url, label: Lien de la vidéo, widget: string, hint: "Copier l'adresse de la vidéo (youtube.com/watch?v=…, youtu.be/…, vimeo.com/…)." }
               - { name: format, label: Format, widget: select, default: "16:9", options: ["16:9", "4:3", "1:1", "4:5", "9:16"], hint: "Proportions de la vidéo (16:9 = paysage, 9:16 = vertical, comme une story)." }
+          - name: link
+            label: Lien vers une présentation
+            widget: object
+            summary: "Lien : {{label}} {{url}}"
+            fields:
+              - { name: url, label: Adresse, widget: string, hint: "Lien public de la présentation : Canva, Google Slides, Figma, Behance, PDF… (https://…)." }
+              - { name: label, label: Texte du bouton (FR), widget: string, required: false, default: "", hint: "Vide = « Voir la présentation »." }
+              - { name: labelEn, label: Texte du bouton (EN), widget: string, required: false, default: "", hint: "Vide = « See the presentation »." }
 
 # Direct links in the menu, one page each
 singletons:

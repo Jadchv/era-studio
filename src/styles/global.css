@@ -111,6 +111,10 @@ html.site-enter #home .ring-wrap { animation: enter-rise 1s .55s cubic-bezier(.2
 .track .next { width: 360px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
 .track .next b { font-size: 48px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; transition: opacity .2s; }
 .track .next:hover b { opacity: .6; }
+/* Link to an online presentation (CMS "Médias" > Lien): a tinted block between the images */
+.track .linkout { width: 360px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 24px; background: #0000000a; transition: background .2s; }
+.track .linkout b { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+.track .linkout:hover { background: #00000014; }
 @media (max-width: 809px) {
   #project { height: auto; grid-template-columns: 1fr; padding-right: var(--pad); overflow: visible; }
   .track { flex-direction: column; overflow: visible; padding-right: 0; }

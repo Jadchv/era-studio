@@ -26,9 +26,6 @@ media:
     src: ./images/09.jpg
   - type: image
     src: ./images/10.jpg
-  - type: embed
-    format: '16:9'
-    url: https://www.youtube.com/shorts/2aocPLOTP1s
 ---
 
 **Cavaler jusqu'à ce que j'attrape — Razalghul**

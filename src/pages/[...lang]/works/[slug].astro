@@ -40,6 +40,8 @@ const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year
         m.type === "image" ? <Shot im={m.src} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} />
         // Video file: plays muted in a loop, like an animated image
         : m.type === "video" ? <div class="clip" style={`aspect-ratio:${FORMATS[m.format]}`}><video src={m.src} autoplay muted loop playsinline preload="metadata" aria-label={`${p.title}, ${T.video} ${i + 1}`}></video></div>
+        // Link to an online presentation: a block of the track, opened in a new tab
+        : m.type === "link" ? <a class="linkout" href={m.url} target="_blank" rel="noopener noreferrer"><span class="label">{new URL(m.url).hostname.replace(/^www\./, "")}</span><b>{(lang === "en" ? m.labelEn : m.label) || T.seeLink} ↗</b><span class="sr-only"> ({T.newTab})</span></a>
         // YouTube / Vimeo player, started by a click
         : <div class="clip" style={`aspect-ratio:${FORMATS[m.format]}`}><iframe src={embedSrc(m.url)} title={`${p.title}, ${T.video} ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       )}
