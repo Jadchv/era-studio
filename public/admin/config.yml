@@ -84,13 +84,39 @@ collections:
         label: Visuel principal
         hint: Image du carrousel de l'accueil et de l'aperçu dans Works.
         widget: image
-      - name: images
-        label: Images du projet
-        label_singular: image
-        hint: Glisser les images pour changer leur ordre sur la page du projet.
+      - name: media
+        label: Médias du projet
+        label_singular: média
+        hint: Images et vidéos de la page du projet, dans l'ordre. Glisser pour réordonner.
         widget: list
         required: false
-        field: { name: image, label: Image, widget: image }
+        types:
+          - name: image
+            label: Image
+            widget: object
+            summary: "Image"
+            fields:
+              - { name: src, label: Image, widget: image }
+          - name: video
+            label: Vidéo (fichier)
+            widget: object
+            summary: "Vidéo : {{src}}"
+            fields:
+              - name: src
+                label: Fichier vidéo (MP4)
+                hint: "Lue en boucle, sans son, comme un GIF. 25 Mo maximum : exporter en MP4 (H.264), 1080p au plus."
+                widget: file
+                media_folder: /public/videos
+                public_folder: /videos
+                media_libraries: { default: { config: { max_file_size: 25000000 } } }
+              - { name: format, label: Format, widget: select, default: "16:9", options: ["16:9", "4:3", "1:1", "4:5", "9:16"], hint: "Proportions de la vidéo (16:9 = paysage, 9:16 = vertical, comme une story)." }
+          - name: embed
+            label: Vidéo YouTube ou Vimeo
+            widget: object
+            summary: "Lien : {{url}}"
+            fields:
+              - { name: url, label: Lien de la vidéo, widget: string, hint: "Copier l'adresse de la vidéo (youtube.com/watch?v=…, youtu.be/…, vimeo.com/…)." }
+              - { name: format, label: Format, widget: select, default: "16:9", options: ["16:9", "4:3", "1:1", "4:5", "9:16"], hint: "Proportions de la vidéo (16:9 = paysage, 9:16 = vertical, comme une story)." }
 
 # Direct links in the menu, one page each
 singletons:

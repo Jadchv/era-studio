@@ -5,17 +5,30 @@ tags:
   - Direction artistique
 year: 2026
 visual: ./visual.jpg
-images:
-  - ./images/01.png
-  - ./images/02.png
-  - ./images/03.jpg
-  - ./images/04.jpg
-  - ./images/05.jpg
-  - ./images/06.jpg
-  - ./images/07.jpg
-  - ./images/08.jpg
-  - ./images/09.jpg
-  - ./images/10.jpg
+media:
+  - type: image
+    src: ./images/01.png
+  - type: image
+    src: ./images/02.png
+  - type: image
+    src: ./images/03.jpg
+  - type: image
+    src: ./images/04.jpg
+  - type: image
+    src: ./images/05.jpg
+  - type: image
+    src: ./images/06.jpg
+  - type: image
+    src: ./images/07.jpg
+  - type: image
+    src: ./images/08.jpg
+  - type: image
+    src: ./images/09.jpg
+  - type: image
+    src: ./images/10.jpg
+  - type: embed
+    format: '16:9'
+    url: https://www.youtube.com/shorts/2aocPLOTP1s
 ---
 
 **Cavaler jusqu'à ce que j'attrape — Razalghul**

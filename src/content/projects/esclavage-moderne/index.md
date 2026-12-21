@@ -1,20 +1,30 @@
 ---
 title: "ESCLAVAGE MODERNE"
 client: ""
-tags: ["Direction artistique"]
+tags: [ "Direction artistique" ]
 year: 2024
 visual: ./visual.jpg
-images:
-  - ./images/01.jpg
-  - ./images/02.jpg
-  - ./images/03.jpg
-  - ./images/04.jpg
-  - ./images/05.jpg
-  - ./images/06.jpg
-  - ./images/07.png
-  - ./images/08.png
-  - ./images/09.png
-  - ./images/10.png
+media:
+  - type: image
+    src: ./images/01.jpg
+  - type: image
+    src: ./images/02.jpg
+  - type: image
+    src: ./images/03.jpg
+  - type: image
+    src: ./images/04.jpg
+  - type: image
+    src: ./images/05.jpg
+  - type: image
+    src: ./images/06.jpg
+  - type: image
+    src: ./images/07.png
+  - type: image
+    src: ./images/08.png
+  - type: image
+    src: ./images/09.png
+  - type: image
+    src: ./images/10.png
 ---
 **Mettre en lumière l'esclavage moderne**
 

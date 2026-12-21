@@ -1,14 +1,20 @@
 ---
 title: "DAUDSILVER"
 client: ""
-tags: ["Graphisme"]
+tags: [ "Graphisme" ]
 year: 2025
 visual: ./visual.jpg
-images:
-  - ./images/01.jpg
-  - ./images/02.jpg
-  - ./images/03.jpg
-  - ./images/04.jpg
-  - ./images/05.jpg
-  - ./images/06.jpg
+media:
+  - type: image
+    src: ./images/01.jpg
+  - type: image
+    src: ./images/02.jpg
+  - type: image
+    src: ./images/03.jpg
+  - type: image
+    src: ./images/04.jpg
+  - type: image
+    src: ./images/05.jpg
+  - type: image
+    src: ./images/06.jpg
 ---

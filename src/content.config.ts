@@ -1,6 +1,9 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { embedSrc, FORMATS, type Format } from "./lib/media";
+
+const formatField = z.enum(Object.keys(FORMATS) as [Format, ...Format[]]).default("16:9");
 
 // One folder per project: src/content/projects/<slug>/index.md + visual + images/
 // Edited by the owner in the CMS (public/admin/config.yml): keep both files in step.
@@ -14,7 +17,12 @@ const projects = defineCollection({
       tags: z.array(z.string()).default([]),
       year: z.number().int().nullish(),   // the CMS may save an empty year as null
       visual: image(),
-      images: z.array(image()).default([]),
+      // Project page, in order (CMS "Médias"): images, video files (public/videos/) and YouTube/Vimeo links
+      media: z.array(z.discriminatedUnion("type", [
+        z.object({ type: z.literal("image"), src: image() }),
+        z.object({ type: z.literal("video"), src: z.string().regex(/^\/videos\/[^/]+\.(mp4|webm)$/i, "fichier vidéo MP4 ou WebM attendu"), format: formatField }),
+        z.object({ type: z.literal("embed"), url: z.string().refine((u) => embedSrc(u) !== null, "lien YouTube ou Vimeo attendu"), format: formatField }),
+      ])).default([]),
     }),
 });
 

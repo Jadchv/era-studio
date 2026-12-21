@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import Shot from "../../../components/Shot.astro";
 import { getProjects } from "../../../lib/content";
+import { embedSrc, FORMATS } from "../../../lib/media";
 import { LANGS, DEFAULT_LANG, langOf, localize, t } from "../../../i18n";
 
 // One page per folder in src/content/projects/, in each language
@@ -22,8 +23,9 @@ const lang = langOf(Astro.url), T = t(lang);
 const p = entry.data;
 const { Content } = await render(entry.text);
 const hasText = (entry.text.body?.trim() ?? "").length > 0;
-// Every image of the project, in order, each at its own proportions. No gallery yet: show the visual.
-const shots = p.images.length ? p.images : [p.visual];
+// Every media of the project, in order (images at their own proportions, videos in the chosen format).
+// No media yet: show the visual.
+const media = p.media.length ? p.media : [{ type: "image" as const, src: p.visual }];
 const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year, p.year]].filter(([, v]) => v);
 ---
 <Base title={p.title}>
@@ -34,7 +36,13 @@ const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year
       <dl>{facts.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}</dl>
     </div>
     <div class="track" id="track">
-      {shots.map((im, i) => <Shot im={im} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} />)}
+      {media.map((m, i) =>
+        m.type === "image" ? <Shot im={m.src} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} />
+        // Video file: plays muted in a loop, like an animated image
+        : m.type === "video" ? <div class="clip" style={`aspect-ratio:${FORMATS[m.format]}`}><video src={m.src} autoplay muted loop playsinline preload="metadata" aria-label={`${p.title}, ${T.video} ${i + 1}`}></video></div>
+        // YouTube / Vimeo player, started by a click
+        : <div class="clip" style={`aspect-ratio:${FORMATS[m.format]}`}><iframe src={embedSrc(m.url)} title={`${p.title}, ${T.video} ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      )}
       {next.id !== entry.id && (
         <a class="next" href={localize(`/works/${next.id}/`, lang)}><span class="label">{T.nextProject}</span><b>{next.data.title} →</b></a>
       )}

@@ -4,15 +4,23 @@ client: ''
 tags: []
 year: 2025
 visual: ./images/tote-bag.webp
-images:
-  - ./images/tote-bag.webp
-  - ./images/boite.webp
-  - ./images/cafe.webp
-  - ./images/panneau.webp
-  - ./images/tee-shirt.webp
-  - ./images/fenetre.webp
-  - ./images/tetes.webp
-  - ./images/perso-16-9-100.webp
+media:
+  - type: image
+    src: ./images/tote-bag.webp
+  - type: image
+    src: ./images/boite.webp
+  - type: image
+    src: ./images/cafe.webp
+  - type: image
+    src: ./images/panneau.webp
+  - type: image
+    src: ./images/tee-shirt.webp
+  - type: image
+    src: ./images/fenetre.webp
+  - type: image
+    src: ./images/tetes.webp
+  - type: image
+    src: ./images/perso-16-9-100.webp
 ---
 
 Le Matinal Café est un espace hybride entre café et coworking, pensé pour les lève-tôt et les esprits créatifs. Il allie convivialité, énergie matinale et productivité dans un cadre inspirant.
