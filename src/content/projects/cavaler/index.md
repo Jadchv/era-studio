@@ -8,27 +8,59 @@ visual: images/09.jpg
 media:
   - type: image
     src: ./images/01.png
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/02.png
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/03.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/04.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/05.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/06.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/07.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/08.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/09.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/10.jpg
+    width: null
+    height: null
+    fit: fill
   - type: embed
-    format: '4:3'
-    width: full
+    width: 960
+    height: 540
+    fit: fill
+    format: '16:9'
     url: https://vimeo.com/reviews/4eca5def-96cc-46ea-8387-b7ff8f313eac/videos/1257275300
 ---
 
