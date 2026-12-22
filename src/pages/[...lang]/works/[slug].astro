@@ -31,10 +31,19 @@ const media = p.media.length ? p.media : [{ type: "image" as const, src: p.visua
 // Links: a preview of the page (Adobe publication cover or og:image), downloaded and resized at build time
 const previews = await Promise.all(media.map(async (m) => {
   const src = m.type !== "link" ? null : m.image ?? await linkPreview(m.url);
-  return src ? getImage({ src, inferSize: typeof src === "string", width: 1280, format: "webp" }).then((im) => im.src, (e) => (console.warn(`[preview] ${src}: image not downloaded (${e.message})`), null)) : null;
+  return src ? getImage({ src, inferSize: typeof src === "string", width: 1280, format: "webp" })
+    .then((im) => ({ src: im.src, ratio: Number(im.attributes.width) / Number(im.attributes.height) || 16 / 9 }),
+      (e) => (console.warn(`[preview] ${src}: image not downloaded (${e.message})`), null)) : null;
 }));
-// A video's box: its format, and the same ratio as a number for the CSS (--ar caps its width, see global.css)
-const box = (f: keyof typeof FORMATS) => { const [w, h] = FORMATS[f].split("/").map(Number); return `aspect-ratio:${FORMATS[f]};--ar:${w / h}`; };
+// Desktop size and fit of a media (CMS), as a class and CSS variables read by global.css:
+// --ar = the frame's normal proportions, --car = the content's own proportions, --w / --h = size in px (1440×900 screen)
+type Sized = { width?: number; height?: number; fit: string };
+const sized = (m: Sized, ar: number, car = ar) => ({
+  cls: `m fit-${m.fit}`,
+  vars: [`--ar:${ar}`, `--car:${car}`, m.width && `--w:${m.width}`, m.height && `--h:${m.height}`].filter(Boolean).join(";"),
+});
+const ratio = (f: keyof typeof FORMATS) => { const [w, h] = FORMATS[f].split("/").map(Number); return w / h; };
+const clip = (m: Sized & { format: keyof typeof FORMATS }) => { const s = sized(m, ratio(m.format)); return { class: `clip ${s.cls}`, style: `aspect-ratio:${FORMATS[m.format]};${s.vars}` }; };
 const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year, p.year]].filter(([, v]) => v);
 ---
 <Base title={p.title}>
@@ -46,13 +55,13 @@ const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year
     </div>
     <div class="track" id="track">
       {media.map((m, i) =>
-        m.type === "image" ? <Shot im={m.src} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} />
+        m.type === "image" ? <Shot im={m.src} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} fit={m.fit} {...sized(m, m.src.width / m.src.height)} />
         // Video file: plays muted in a loop, like an animated image
-        : m.type === "video" ? <div class:list={["clip", m.width === "square" && "narrow"]} style={box(m.format)}><video src={m.src} autoplay muted loop playsinline preload="metadata" aria-label={`${p.title}, ${T.video} ${i + 1}`}></video></div>
+        : m.type === "video" ? <div {...clip(m)}><video src={m.src} autoplay muted loop playsinline preload="metadata" aria-label={`${p.title}, ${T.video} ${i + 1}`}></video></div>
         // Link to an online presentation: a block of the track, opened in a new tab
-        : m.type === "link" ? <a class:list={["linkout", previews[i] && "has-preview", m.width === "square" && "narrow"]} href={m.url} target="_blank" rel="noopener noreferrer">{previews[i] && <img src={previews[i]} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" />}<span class="label">{new URL(m.url).hostname.replace(/^www\./, "")}</span><b>{(lang === "en" ? m.labelEn : m.label) || T.seeLink} ↗</b><span class="sr-only"> ({T.newTab})</span></a>
+        : m.type === "link" ? <a class:list={["linkout", previews[i] && ["has-preview", sized(m, 16 / 9, previews[i].ratio).cls]]} style={previews[i] && sized(m, 16 / 9, previews[i].ratio).vars} href={m.url} target="_blank" rel="noopener noreferrer">{previews[i] && <img src={previews[i].src} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" />}<span class="label">{new URL(m.url).hostname.replace(/^www\./, "")}</span><b>{(lang === "en" ? m.labelEn : m.label) || T.seeLink} ↗</b><span class="sr-only"> ({T.newTab})</span></a>
         // YouTube / Vimeo player, started by a click
-        : <div class:list={["clip", m.width === "square" && "narrow"]} style={box(m.format)}><iframe src={embedSrc(m.url)} title={`${p.title}, ${T.video} ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        : <div {...clip(m)}><iframe src={embedSrc(m.url)} title={`${p.title}, ${T.video} ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       )}
       {next.id !== entry.id && (
         <a class="next" href={localize(`/works/${next.id}/`, lang)}><span class="label">{T.nextProject}</span><b>{next.data.title} →</b></a>

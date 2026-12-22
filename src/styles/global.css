@@ -121,12 +121,31 @@ html.site-enter #home .ring-wrap { animation: enter-rise 1s .55s cubic-bezier(.2
 .track .linkout.has-preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000a, #0000 55%); }
 .track .linkout.has-preview > :not(img) { position: relative; z-index: 1; }
 .track .linkout.has-preview:hover > img { transform: scale(1.03); }
-/* Desktop, CMS "Largeur" = "Pas plus large qu'une image carrée" (.narrow): a landscape video or link preview keeps the
-   width of a square image (the track's height) and gets shorter, centred; a portrait one keeps the full height. */
+/* Images keep their proportions inside their frame (never stretched) */
+.track .shot > img { object-fit: cover; }
+/* Desktop: size and fit of each media, from the CMS (.m, set in works/[slug].astro).
+   --w / --h: size in px measured on a 1440×900 screen, where the track is 787 px high; they scale with the track's height.
+   No --w: the width follows the frame's normal proportions (--ar). No --h: full height.
+   Fit: crop = fills the frame (edges cut) / fit = all visible, no cut / original = keeps its full-height size, the frame cuts it.
+   --car is the content's own proportions; nothing is ever stretched. */
+@property --th { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @media (min-width: 810px) {
   .track { container-type: size; }
-  .track .clip.narrow { height: auto; width: min(100cqh, 100cqh * var(--ar, 1)); align-self: center; }
-  .track .linkout.has-preview.narrow { height: auto; width: 100cqh; align-self: center; }
+  .track > .m {
+    --th: 100cqh;  /* the track's height, for "original" */
+    position: relative; overflow: hidden; container-type: size; align-self: center;
+    aspect-ratio: var(--ar); height: calc(var(--h, 787) * 100cqh / 787); width: calc(var(--w) * 100cqh / 787);
+  }
+  .track > .m.fit-fit { background: none; }
+  .track > .m.fit-fit > img { object-fit: contain; }
+  .track > .m > :is(video, iframe), .track > .m.fit-original > img {
+    position: absolute; left: 50%; top: 50%; inset-inline-end: auto; inset-block-end: auto; max-width: none; object-fit: fill;
+    transform: translate(-50%, -50%);
+  }
+  .track > .m.fit-crop > :is(video, iframe) { width: max(100cqw, 100cqh * var(--car)); height: max(100cqh, 100cqw / var(--car)); }
+  .track > .m.fit-fit > :is(video, iframe) { width: min(100cqw, 100cqh * var(--car)); height: min(100cqh, 100cqw / var(--car)); }
+  .track > .m.fit-original > :is(video, iframe, img) { width: calc(var(--th) * var(--car)); height: var(--th); }
+  .track .linkout.m.fit-original:hover > img { transform: translate(-50%, -50%) scale(1.03); }
 }
 @media (max-width: 809px) {
   #project { height: auto; grid-template-columns: 1fr; padding-right: var(--pad); overflow: visible; }

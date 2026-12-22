@@ -8,7 +8,10 @@ const formatField = z.enum(Object.keys(FORMATS) as [Format, ...Format[]]).defaul
 // One folder per project: src/content/projects/<slug>/index.md + visual + images/
 // Edited by the owner in the CMS (public/admin/config.yml): keep both files in step.
 // If something invalid gets saved, the build fails and the live site stays as it was.
-const widthField = z.enum(["full", "square"]).default("full");
+// Size and fit of a media on desktop (CMS "Largeur", "Hauteur", "Affichage"), see works/[slug].astro and global.css.
+// Pixels are measured on a 1440×900 screen (a full-height media is 787 px high there) and scale with the screen.
+const px = z.preprocess((v) => (v === "" || v === null || typeof v === "string" && !/^\d+$/.test(v) ? undefined : Number(v)), z.number().int().positive().optional());
+const sizeFields = { width: px, height: px, fit: z.enum(["crop", "fit", "original"]).default("crop") };
 
 const projects = defineCollection({
   loader: glob({ pattern: "*/index.md", base: "./src/content/projects", generateId: ({ entry }) => entry.split("/")[0] }),
@@ -19,15 +22,15 @@ const projects = defineCollection({
       tags: z.array(z.string()).default([]),
       year: z.number().int().nullish(),   // the CMS may save an empty year as null
       visual: image(),
-      // Project page, in order (CMS "Médias"): images, video files (public/videos/) and YouTube/Vimeo links.
-      // `width` (videos and links): "full" = full height in its own format; "square" = no wider than a square image
+      // Project page, in order (CMS "Médias"): images, video files (public/videos/) and YouTube/Vimeo links,
+      // each with an optional size and fit (sizeFields)
       media: z.array(z.discriminatedUnion("type", [
-        z.object({ type: z.literal("image"), src: image() }),
-        z.object({ type: z.literal("video"), src: z.string().regex(/^\/videos\/[^/]+\.(mp4|webm)$/i, "fichier vidéo MP4 ou WebM attendu"), format: formatField, width: widthField }),
-        z.object({ type: z.literal("embed"), url: z.string().refine((u) => embedSrc(u) !== null, "lien YouTube ou Vimeo attendu"), format: formatField, width: widthField }),
+        z.object({ type: z.literal("image"), src: image(), ...sizeFields }),
+        z.object({ type: z.literal("video"), src: z.string().regex(/^\/videos\/[^/]+\.(mp4|webm)$/i, "fichier vidéo MP4 ou WebM attendu"), format: formatField, ...sizeFields }),
+        z.object({ type: z.literal("embed"), url: z.string().refine((u) => embedSrc(u) !== null, "lien YouTube ou Vimeo attendu"), format: formatField, ...sizeFields }),
         // Link to an online presentation (Canva, Google Slides, Figma, Behance, PDF…), opened in a new tab
         // `image`: its preview; without one, the preview is looked up on the linked page at build time (src/lib/preview.ts)
-        z.object({ type: z.literal("link"), url: z.url({ protocol: /^https?$/, error: "adresse web attendue (https://…)" }), label: z.string().default(""), labelEn: z.string().default(""), image: image().optional(), width: widthField }),
+        z.object({ type: z.literal("link"), url: z.url({ protocol: /^https?$/, error: "adresse web attendue (https://…)" }), label: z.string().default(""), labelEn: z.string().default(""), image: image().optional(), ...sizeFields }),
       ])).default([]),
     }),
 });
