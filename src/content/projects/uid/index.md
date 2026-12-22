@@ -7,13 +7,13 @@ year: 2024
 visual: ./visual.jpg
 media:
   - type: link
-    width: null
+    width: 350
     height: null
     fit: fill
     url: https://indd.adobe.com/view/76be1a4e-8a7b-4e86-83c2-91307d77eeae
     label: Présentation Projet
     labelEn: Director's Treatment
-    image: ''
+    image: ./images/minia-minia-uid-prez.webp
   - type: embed
     width: 960
     height: 540
