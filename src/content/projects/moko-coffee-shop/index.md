@@ -2,7 +2,7 @@
 title: MOKO COFFEE SHOP
 client: ''
 tags:
-  - BRANDING
+  - BRANDING, VISUAL IDENTITY
 year: null
 visual: ./visual.jpg
 media:
