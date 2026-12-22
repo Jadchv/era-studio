@@ -4,32 +4,64 @@ client: ''
 tags:
   - ART DIRECTION, VISUAL IDENTITY, MOTION DESIGN
 year: 2024
-visual: ./visual.jpg
+visual: images/04.jpg
 media:
   - type: image
     src: ./images/04.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/05.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/01.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/02.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/03.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/09.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/06.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/07.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/08.jpg
+    width: null
+    height: null
+    fit: fill
   - type: embed
+    width: null
+    height: null
+    fit: fill
     format: '16:9'
-    width: full
     url: https://vimeo.com/1053731787?fl=ip&fe=ec
   - type: image
     src: ./images/69d51c0148612a36557236d1_affiche-mk_optimized_cmjn.webp
+    width: null
+    height: null
+    fit: fill
 ---
 
 **Gisèle : les histoires s'écrivent avec vous**
