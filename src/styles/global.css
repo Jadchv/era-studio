@@ -121,6 +121,13 @@ html.site-enter #home .ring-wrap { animation: enter-rise 1s .55s cubic-bezier(.2
 .track .linkout.has-preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000a, #0000 55%); }
 .track .linkout.has-preview > :not(img) { position: relative; z-index: 1; }
 .track .linkout.has-preview:hover > img { transform: scale(1.03); }
+/* Desktop: a video or a link preview is never wider than a square image of the track (the usual project image).
+   A landscape one keeps that width and gets shorter, centred in the track's height; a portrait one keeps the full height. */
+@media (min-width: 810px) {
+  .track { container-type: size; }
+  .track .clip { height: auto; width: min(100cqh, 100cqh * var(--ar, 1)); align-self: center; }
+  .track .linkout.has-preview { height: auto; width: 100cqh; align-self: center; }
+}
 @media (max-width: 809px) {
   #project { height: auto; grid-template-columns: 1fr; padding-right: var(--pad); overflow: visible; }
   .track { flex-direction: column; overflow: visible; padding-right: 0; }
