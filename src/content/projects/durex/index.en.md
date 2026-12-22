@@ -1,8 +1,10 @@
 ---
-title: "DUREX"
-client: "Durex"
-tags: ["Graphic design"]
+title: DUREX
+client: Durex
+tags:
+  - Graphic design
 ---
+
 **Durex: reaching men**
 
 Create an engaging, impactful campaign aimed at a male audience, for a new range of Durex products.

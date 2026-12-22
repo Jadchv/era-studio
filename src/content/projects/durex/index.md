@@ -1,7 +1,8 @@
 ---
-title: "DUREX"
-client: "Durex"
-tags: [ "Graphisme" ]
+title: DUREX
+client: Durex
+tags:
+  - BRANDING
 year: 2024
 visual: ./visual.jpg
 media:
@@ -26,6 +27,7 @@ media:
   - type: image
     src: ./images/10.jpg
 ---
+
 **Durex : sensibilisation masculine**
 
 Créer une campagne engageante et impactante auprès d'une audience masculine, pour une nouvelle gamme de produits Durex.
