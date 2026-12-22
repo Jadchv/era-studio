@@ -1,6 +1,6 @@
 ---
 title: MUSICAL GRAPHIC DESIGN
-client: ''
+client: CIFACOM
 tags:
   - Art direction
 ---
