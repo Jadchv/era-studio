@@ -4,7 +4,7 @@ client: Razalghul
 tags:
   - MUSIC ART DIRECTION, MUSIC BRANDING, COVER ART
 year: 2026
-visual: ./visual.jpg
+visual: images/09.jpg
 media:
   - type: image
     src: ./images/01.png
