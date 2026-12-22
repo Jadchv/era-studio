@@ -38,7 +38,7 @@ media:
     url: https://indd.adobe.com/view/1a0d294d-77a5-4771-86f3-7b1defb07798
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
-    image: images/capture-d-ecran-2023-09-06-150112.webp
+    image: ./images/minia-video-adidas-rugby.webp
   - type: link
     width: 500
     height: null
