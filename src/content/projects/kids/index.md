@@ -70,7 +70,7 @@ media:
     url: https://vimeo.com/849158349
     label: FITNESS PARK
     labelEn: FITNESS PARK
-    image: ./images/capture-d-ecran-2026-12-22-150410.webp
+    image: ./images/minia-video.webp
 ---
 
 Au sein de **Kids Productions**, j'ai eu l'opportunité d'intervenir en tant que directeur artistique dans la conception et le développement d'univers visuels dédiés à la communication événementielle et digitale.
