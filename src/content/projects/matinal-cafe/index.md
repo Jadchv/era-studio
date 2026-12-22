@@ -1,7 +1,8 @@
 ---
 title: MATINAL CAFÉ
 client: ''
-tags: []
+tags:
+  - Direction Artistique
 year: 2025
 visual: ./images/tote-bag.webp
 media:
