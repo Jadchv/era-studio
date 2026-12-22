@@ -1,7 +1,8 @@
 ---
 title: UID
 client: ''
-tags: []
+tags:
+  - Vidéo
 year: 2024
 visual: ./visual.jpg
 media:
