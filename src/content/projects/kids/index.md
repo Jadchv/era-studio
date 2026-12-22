@@ -43,14 +43,14 @@ media:
     url: https://vimeo.com/1026463099
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
-    image: ./images/capture-d-ecran-2023-09-06-150112.webp
+    image: ''
     fit: original
   - type: link
     width: square
     url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
     label: BABOLAT STRIKE
     labelEn: BABOLAT STRIKE
-    image: ./images/1710338462102.webp
+    image: ''
     fit: original
   - type: link
     width: 500
