@@ -2,7 +2,7 @@
 title: GRAPHISME MUSICAL
 client: ''
 tags:
-  - DIRECTION ARTISTIQUE
+  - ART DIRECTION, BRANDING
 year: 2024
 visual: ./visual.jpg
 media:
