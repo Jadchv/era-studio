@@ -4,28 +4,58 @@ client: Durex
 tags:
   - BRANDING, CREATIVE CAMPAIGN
 year: 2024
-visual: ./visual.jpg
+visual: images/03.jpg
 media:
   - type: image
     src: ./images/01.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/02.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/03.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/04.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/05.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/06.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/07.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/08.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/09.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/10.jpg
+    width: null
+    height: null
+    fit: fill
 ---
 
 **Durex : sensibilisation masculine**
