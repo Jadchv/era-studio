@@ -9,63 +9,68 @@ media:
   - type: image
     src: ./images/01.jpg
     width: null
-    fit: original
     height: null
+    fit: original
   - type: image
     src: ./images/69ca593c1a2aa41cc6bda0fc_v2-p-130x130q80.webp
     width: null
-    fit: original
     height: null
+    fit: original
   - type: image
     src: ./images/69ca593cfbaa4fe97894932b_v3-p-130x130q80.webp
     width: null
-    fit: original
     height: null
+    fit: original
   - type: image
     src: ./images/69ca593c7c4ab46555f96501_v5-p-130x130q80.webp
     width: null
-    fit: original
     height: null
+    fit: original
   - type: image
     src: ./images/69ca593c24ba7e40cdfb9d5d_v1-p-130x130q80.webp
     width: null
-    fit: original
     height: null
+    fit: original
   - type: link
-    width: 500
+    width: 1080
+    height: 1920
+    fit: original
     url: https://indd.adobe.com/view/1a0d294d-77a5-4771-86f3-7b1defb07798
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
-    image: ''
-    fit: original
+    image: images/capture-d-ecran-2023-09-06-150112.webp
   - type: link
     width: 500
+    height: null
+    fit: original
     url: https://vimeo.com/1026463099
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
     image: ''
-    fit: original
   - type: link
-    width: square
+    width: null
+    height: null
+    fit: original
     url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
     label: BABOLAT STRIKE
     labelEn: BABOLAT STRIKE
     image: ''
-    fit: original
   - type: link
     width: 500
+    height: null
+    fit: original
     url: https://indd.adobe.com/view/e379ea2d-2f1b-4ee5-8b45-0bd8269fe8ca
     label: FITNESS PARK
     labelEn: FITNESS PARK
     image: ''
-    fit: original
   - type: link
-    width: full
+    width: null
+    height: null
+    fit: original
     url: https://vimeo.com/849158349
     label: FITNESS PARK
     labelEn: FITNESS PARK
     image: ./images/capture-d-ecran-2026-12-22-150410.webp
-    fit: original
 ---
 
 Au sein de **Kids Productions**, j'ai eu l'opportunité d'intervenir en tant que directeur artistique dans la conception et le développement d'univers visuels dédiés à la communication événementielle et digitale.
