@@ -1,5 +1,5 @@
 ---
-title: Mr.Panino
+title: MR; PANINO
 client: ''
 tags:
   - Direction Artistique
