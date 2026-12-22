@@ -30,7 +30,7 @@ media:
 
 **Durex : sensibilisation masculine**
 
-Créer une campagne engageante et impactante auprès d'une audience masculine, pour une nouvelle gamme de produits Durex.
+Création d'une campagne engageante et impactante auprès d'une audience masculine, pour une nouvelle gamme de produits Durex.
 
 Nous avons imaginé une nouvelle offre de contraception qui s'adresse spécifiquement aux hommes, et pensé cette campagne d'affichage pour faire la promotion de la pilule contraceptive pour homme.
 
