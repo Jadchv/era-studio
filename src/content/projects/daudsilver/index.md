@@ -4,7 +4,7 @@ client: Daudsilver
 tags:
   - MUSIC ART DIRECTION, MUSIC BRANDING, COVER ART
 year: 2025
-visual: ./visual.jpg
+visual: images/06.jpg
 media:
   - type: image
     src: ./images/01.jpg
