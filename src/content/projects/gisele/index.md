@@ -28,6 +28,8 @@ media:
     format: '16:9'
     width: full
     url: https://vimeo.com/1053731787?fl=ip&fe=ec
+  - type: image
+    src: ./images/69d51c0148612a36557236d1_affiche-mk_optimized_cmjn.webp
 ---
 
 **Gisèle : les histoires s'écrivent avec vous**
