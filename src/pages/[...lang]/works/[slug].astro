@@ -56,7 +56,7 @@ const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year
     </div>
     <div class="track" id="track">
       {media.map((m, i) =>
-        m.type === "image" ? <Shot im={m.src} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} fit={m.fit} {...sized(m, m.src.width / m.src.height)} />
+        m.type === "image" ? <Shot im={m.src} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} lens={m.fit === "fill" || !(m.width || m.height)} {...sized(m, m.src.width / m.src.height)} />
         // Video file: plays muted in a loop, like an animated image
         : m.type === "video" ? <div {...clip(m)}><video src={m.src} autoplay muted loop playsinline preload="metadata" aria-label={`${p.title}, ${T.video} ${i + 1}`}></video></div>
         // Link to an online presentation: a block of the track, opened in a new tab

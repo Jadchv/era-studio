@@ -3,12 +3,13 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
-// `cls` / `vars`: size and fit chosen in the CMS (works/[slug].astro); `fit` turns the lens off unless the image fills its frame
-interface Props { im: ImageMetadata; alt: string; eager?: boolean; cls?: string; vars?: string; fit?: string }
-const { im, alt, eager = false, cls = "", vars = "", fit = "crop" } = Astro.props;
+// `cls` / `vars`: size and fit chosen in the CMS (works/[slug].astro); `lens: false` when the image doesn't fill its
+// frame the way the lens draws it (original size in a resized frame)
+interface Props { im: ImageMetadata; alt: string; eager?: boolean; cls?: string; vars?: string; lens?: boolean }
+const { im, alt, eager = false, cls = "", vars = "", lens = true } = Astro.props;
 const widths = [640, 1000, 1400, 1800, 2400].filter((w) => w < im.width).concat(Math.min(im.width, 2400));
 ---
-<div class={`tilt shot ${cls}`} data-fit={fit} style={`aspect-ratio:${im.width} / ${im.height};${vars}`}>
+<div class={`tilt shot ${cls}`} data-lens={lens ? undefined : "off"} style={`aspect-ratio:${im.width} / ${im.height};${vars}`}>
   <Image
     src={im}
     alt={alt}

@@ -99,7 +99,7 @@ collections:
               - { name: src, label: Image, widget: image }
               - { name: width, label: "Largeur (px)", widget: number, value_type: int, min: 40, required: false, hint: "Sur ordinateur, mesurée sur un écran 1440×900 (un média en pleine hauteur y fait 787 px de haut) ; s'adapte aux autres écrans. Vide = largeur normale." }
               - { name: height, label: "Hauteur (px)", widget: number, value_type: int, min: 40, required: false, hint: "Même mesure. Vide = toute la hauteur (787 px). Plus petit : le média est centré verticalement." }
-              - { name: fit, label: Affichage, widget: select, default: crop, options: [{ label: "Recadrer : remplit le cadre, les bords dépassants sont coupés", value: crop }, { label: "Adapter : tout le média est visible, sans recadrage", value: fit }], hint: "Le média n'est jamais étiré ni déformé." }
+              - { name: fit, label: "Si la taille change", widget: select, default: fill, options: [{ label: "Remplir le cadre : le média est agrandi ou réduit pour remplir la nouvelle taille, ce qui dépasse est coupé", value: fill }, { label: "Taille originale : le média garde sa taille, le cadre le coupe (crop)", value: original }], hint: "Sert seulement si une largeur ou une hauteur est remplie. Le média n'est jamais étiré ni déformé." }
           - name: video
             label: Vidéo (fichier)
             widget: object
@@ -115,7 +115,7 @@ collections:
               - { name: format, label: Format, widget: select, default: "16:9", options: ["16:9", "4:3", "1:1", "4:5", "9:16"], hint: "Proportions de la vidéo (16:9 = paysage, 9:16 = vertical, comme une story)." }
               - { name: width, label: "Largeur (px)", widget: number, value_type: int, min: 40, required: false, hint: "Sur ordinateur, mesurée sur un écran 1440×900 (un média en pleine hauteur y fait 787 px de haut) ; s'adapte aux autres écrans. Vide = largeur normale." }
               - { name: height, label: "Hauteur (px)", widget: number, value_type: int, min: 40, required: false, hint: "Même mesure. Vide = toute la hauteur (787 px). Plus petit : le média est centré verticalement." }
-              - { name: fit, label: Affichage, widget: select, default: crop, options: [{ label: "Recadrer : remplit le cadre, les bords dépassants sont coupés", value: crop }, { label: "Adapter : tout le média est visible, sans recadrage", value: fit }], hint: "Le média n'est jamais étiré ni déformé." }
+              - { name: fit, label: "Si la taille change", widget: select, default: fill, options: [{ label: "Remplir le cadre : le média est agrandi ou réduit pour remplir la nouvelle taille, ce qui dépasse est coupé", value: fill }, { label: "Taille originale : le média garde sa taille, le cadre le coupe (crop)", value: original }], hint: "Sert seulement si une largeur ou une hauteur est remplie. Le média n'est jamais étiré ni déformé." }
           - name: embed
             label: Vidéo YouTube ou Vimeo
             widget: object
@@ -125,7 +125,7 @@ collections:
               - { name: format, label: Format, widget: select, default: "16:9", options: ["16:9", "4:3", "1:1", "4:5", "9:16"], hint: "Proportions de la vidéo (16:9 = paysage, 9:16 = vertical, comme une story)." }
               - { name: width, label: "Largeur (px)", widget: number, value_type: int, min: 40, required: false, hint: "Sur ordinateur, mesurée sur un écran 1440×900 (un média en pleine hauteur y fait 787 px de haut) ; s'adapte aux autres écrans. Vide = largeur normale." }
               - { name: height, label: "Hauteur (px)", widget: number, value_type: int, min: 40, required: false, hint: "Même mesure. Vide = toute la hauteur (787 px). Plus petit : le média est centré verticalement." }
-              - { name: fit, label: Affichage, widget: select, default: crop, options: [{ label: "Recadrer : remplit le cadre, les bords dépassants sont coupés", value: crop }, { label: "Adapter : tout le média est visible, sans recadrage", value: fit }], hint: "Le média n'est jamais étiré ni déformé." }
+              - { name: fit, label: "Si la taille change", widget: select, default: fill, options: [{ label: "Remplir le cadre : le média est agrandi ou réduit pour remplir la nouvelle taille, ce qui dépasse est coupé", value: fill }, { label: "Taille originale : le média garde sa taille, le cadre le coupe (crop)", value: original }], hint: "Sert seulement si une largeur ou une hauteur est remplie. Le média n'est jamais étiré ni déformé." }
           - name: link
             label: Lien vers une présentation
             widget: object
@@ -137,7 +137,7 @@ collections:
               - { name: image, label: Image d'aperçu, widget: image, required: false, hint: "Affichée dans le bloc du lien. Vide = le site essaie de récupérer l'image de la page liée (pas toujours possible)." }
               - { name: width, label: "Largeur (px)", widget: number, value_type: int, min: 40, required: false, hint: "Sur ordinateur, mesurée sur un écran 1440×900 (un média en pleine hauteur y fait 787 px de haut) ; s'adapte aux autres écrans. Vide = largeur normale." }
               - { name: height, label: "Hauteur (px)", widget: number, value_type: int, min: 40, required: false, hint: "Même mesure. Vide = toute la hauteur (787 px). Plus petit : le média est centré verticalement." }
-              - { name: fit, label: Affichage, widget: select, default: crop, options: [{ label: "Recadrer : remplit le cadre, les bords dépassants sont coupés", value: crop }, { label: "Adapter : tout le média est visible, sans recadrage", value: fit }], hint: "Le média n'est jamais étiré ni déformé." }
+              - { name: fit, label: "Si la taille change", widget: select, default: fill, options: [{ label: "Remplir le cadre : le média est agrandi ou réduit pour remplir la nouvelle taille, ce qui dépasse est coupé", value: fill }, { label: "Taille originale : le média garde sa taille, le cadre le coupe (crop)", value: original }], hint: "Sert seulement si une largeur ou une hauteur est remplie. Le média n'est jamais étiré ni déformé." }
 
 # Direct links in the menu, one page each
 singletons:

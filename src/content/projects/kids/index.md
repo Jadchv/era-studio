@@ -10,31 +10,31 @@ media:
     src: ./images/01.jpg
     width: null
     height: null
-    fit: crop
+    fit: original
   - type: image
     src: ./images/69ca593c1a2aa41cc6bda0fc_v2-p-130x130q80.webp
     width: null
     height: null
-    fit: crop
+    fit: original
   - type: image
     src: ./images/69ca593cfbaa4fe97894932b_v3-p-130x130q80.webp
     width: null
     height: null
-    fit: crop
+    fit: original
   - type: image
     src: ./images/69ca593c7c4ab46555f96501_v5-p-130x130q80.webp
     width: null
     height: null
-    fit: crop
+    fit: original
   - type: image
     src: ./images/69ca593c24ba7e40cdfb9d5d_v1-p-130x130q80.webp
     width: null
     height: null
-    fit: crop
+    fit: original
   - type: link
     width: 500
     height: 443
-    fit: fit
+    fit: original
     url: https://indd.adobe.com/view/1a0d294d-77a5-4771-86f3-7b1defb07798
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
@@ -42,7 +42,7 @@ media:
   - type: link
     width: 500
     height: 443
-    fit: crop
+    fit: original
     url: https://vimeo.com/1026463099
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
@@ -50,7 +50,7 @@ media:
   - type: link
     width: 500
     height: 443
-    fit: crop
+    fit: original
     url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
     label: BABOLAT STRIKE
     labelEn: BABOLAT STRIKE
@@ -58,7 +58,7 @@ media:
   - type: link
     width: 500
     height: 443
-    fit: crop
+    fit: original
     url: https://indd.adobe.com/view/e379ea2d-2f1b-4ee5-8b45-0bd8269fe8ca
     label: FITNESS PARK
     labelEn: FITNESS PARK
@@ -66,7 +66,7 @@ media:
   - type: link
     width: 500
     height: 443
-    fit: crop
+    fit: original
     url: https://vimeo.com/849158349
     label: FITNESS PARK
     labelEn: FITNESS PARK
