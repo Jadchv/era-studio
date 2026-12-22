@@ -1,20 +1,24 @@
 ---
 title: UNITY IN DIVERSITY
-client: ''
+client: CIFACOM
 tags:
   - VIDEO, VFX, CREATIVE CAMPAIGN
 year: 2024
 visual: ./visual.jpg
 media:
   - type: link
-    width: full
+    width: null
+    height: null
+    fit: fill
     url: https://indd.adobe.com/view/76be1a4e-8a7b-4e86-83c2-91307d77eeae
     label: Présentation Projet
     labelEn: Director's Treatment
     image: ''
   - type: embed
+    width: null
+    height: null
+    fit: fill
     format: '4:3'
-    width: full
     url: https://vimeo.com/reviews/c3165bcd-dbfe-45a8-8b32-9d3935db0ea2/videos/1053404095
 ---
 
