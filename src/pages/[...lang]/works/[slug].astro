@@ -35,6 +35,8 @@ const previews = await Promise.all(media.map(async (m) => {
 }));
 // A video's box: its format, and the same ratio as a number for the CSS (--ar caps its width, see global.css)
 const box = (f: keyof typeof FORMATS) => { const [w, h] = FORMATS[f].split("/").map(Number); return `aspect-ratio:${FORMATS[f]};--ar:${w / h}`; };
+// Width/height of the project's widest image: videos and link previews are never wider than it (global.css)
+const widest = Math.max(0, ...media.flatMap((m) => (m.type === "image" ? [m.src.width / m.src.height] : []))) || 1;
 const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year, p.year]].filter(([, v]) => v);
 ---
 <Base title={p.title}>
@@ -44,7 +46,7 @@ const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year
       {hasText && <div class="prose"><Content /></div>}
       <dl>{facts.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}</dl>
     </div>
-    <div class="track" id="track">
+    <div class="track" id="track" style={`--img:${widest.toFixed(3)}`}>
       {media.map((m, i) =>
         m.type === "image" ? <Shot im={m.src} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} />
         // Video file: plays muted in a loop, like an animated image
