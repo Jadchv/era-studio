@@ -224,12 +224,20 @@ singletons:
         fields:
           - { name: name, label: Nom, widget: string }
           - { name: logo, label: Logo, widget: image }
-      - name: introTitle
-        label: "Écran d'entrée : texte du logo"
-        hint: Le grand mot qui rebondit (court, 3 à 6 lettres).
-        widget: string
-      - { name: introSubtitle, label: "Écran d'entrée : sous-titre du logo", widget: string, required: false, hint: "Le petit texte sous le disque. Vide = pas de sous-titre." }
       - name: introImage
-        label: "Écran d'entrée : image au-dessus du logo"
-        hint: PNG sur fond transparent de préférence (la tête de Leeroy aujourd'hui).
+        label: "Écran d'entrée : image du logo"
+        hint: "PNG sur fond transparent. Elle peut contenir le texte du logo : dans ce cas, laisser vides le texte et le sous-titre ci-dessous et décocher le disque."
         widget: image
+        required: false
+      - { name: introSize, label: "Écran d'entrée : largeur du logo (px)", widget: number, value_type: int, min: 60, max: 1200, default: 220, hint: "Mesurée sur un écran de 1440 px de large ; s'adapte aux autres écrans." }
+      - name: introColor
+        label: "Écran d'entrée : couleur à chaque rebond"
+        widget: select
+        default: tint
+        options:
+          - { label: "Teinte : l'image change de teinte (garde ses détails)", value: tint }
+          - { label: "Couleur unie : le logo devient une silhouette d'une seule couleur, comme le logo DVD", value: solid }
+          - { label: "Aucune : le logo garde ses couleurs", value: none }
+      - { name: introTitle, label: "Écran d'entrée : texte du logo", widget: string, required: false, default: "", hint: "Le grand mot sous l'image (court). Vide = pas de texte." }
+      - { name: introDisc, label: "Écran d'entrée : disque sous le texte", widget: boolean, default: true, hint: "Le disque ovale du logo DVD." }
+      - { name: introSubtitle, label: "Écran d'entrée : sous-titre du logo", widget: string, required: false, default: "", hint: "Le petit texte tout en bas. Vide = pas de sous-titre." }

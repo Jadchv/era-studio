@@ -68,10 +68,14 @@ const settings = defineCollection({
       education: z.array(z.string()).default([]),
       // Logo carousel on the Info page; logos are dark on a light or transparent background, shown in white
       clients: z.array(z.object({ name: z.string(), logo: image() })).default([]),
-      // Entry screen (components/Intro.astro): bouncing logo text, the picture above it, the invitation line
-      introTitle: z.string().default("ERA"),
-      introSubtitle: z.string().default(""),
-      introImage: image().optional(),
+      // Entry screen (components/Intro.astro): the bouncing logo (picture, optional word, disc and subtitle), its size,
+      // how its colour changes at each bounce, and the invitation line
+      introTitle: z.string().nullish().transform((v) => v ?? ""),
+      introSubtitle: z.string().nullish().transform((v) => v ?? ""),
+      introImage: z.preprocess((v) => v || undefined, image().optional()),
+      introDisc: z.boolean().default(true),
+      introSize: z.preprocess((v) => (v === "" || v === null ? undefined : v), z.number().int().min(60).max(1200).default(220)),
+      introColor: z.enum(["tint", "solid", "none"]).default("tint"),
       introHint: z.string().default("Cliquez n'importe où pour entrer"),
     }),
 });

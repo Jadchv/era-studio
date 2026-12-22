@@ -6,32 +6,43 @@
 // The small inline script below runs before the page shows (no flash of the site). The Content-Security-Policy
 // in public/_headers allows it by its SHA-256 hash: if you change that script, even a space, update the hash
 // there (the build's dist/index.html holds the new script; hash it with: openssl dgst -sha256 -binary | base64).
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { getEntry } from "astro:content";
 import fallbackHead from "../assets/intro-head.png";
 import { getSettings } from "../lib/content";
 import { langOf, t } from "../i18n";
 
 const T = t(langOf(Astro.url));
-// Texts and picture are edited in the CMS (Textes et contact > Écran d'entrée). The invitation line shows
-// both languages in turn, so it takes the French one and the English one (site.en.json) whatever the page language.
+// Edited in the CMS (Textes et contact > Écran d'entrée): the picture, its size, the colour mode, the optional word,
+// disc and subtitle, and the invitation line. The invitation shows both languages in turn, so it takes the French one
+// and the English one (site.en.json) whatever the page language.
 const site = await getSettings("fr");
 const hintEn = (await getEntry("settingsEn", "site"))?.data.introHint || "Click anywhere to enter";
 const head = site.introImage ?? fallbackHead;
+const { introTitle: word, introSubtitle: sub, introDisc: disc, introSize: size, introColor: color } = site;
+const onlyImage = !word && !disc && !sub;   // the picture is the whole logo (its text drawn in it)
+// "Couleur unie": the picture becomes a one-colour silhouette, drawn with the picture as a mask
+const mask = color === "solid" ? (await getImage({ src: head, width: Math.min(head.width, 1200), format: "webp" })).src : null;
 ---
 <script is:inline>
   // Every arrival from outside the site (another site, typed address, bookmark); not when moving between its pages
   try { const r = document.referrer; if (!r || new URL(r).origin !== location.origin) document.documentElement.classList.add("intro-on"); } catch {}
 </script>
-<div class="entry" id="intro" role="button" tabindex="0" aria-label={T.enter}>
-  <div class="dvd" id="dvd" aria-hidden="true">
-    <Image src={head} alt="" width={240} class="dvd-head" loading="eager" />
-    <div class="dvd-logo">
-      <span class="dvd-word">{site.introTitle}</span>
-      <span class="dvd-disc"></span>
-      {site.introSubtitle && <span class="dvd-sub">{site.introSubtitle}</span>}
-    </div>
+<div class:list={["entry", `color-${color}`]} id="intro" role="button" tabindex="0" aria-label={T.enter}>
+  <div class:list={["dvd", onlyImage && "only-image"]} id="dvd" aria-hidden="true" style={`--s:${size}`}>
+    {mask
+      ? <span class="dvd-head dvd-mask" style={`--mask:url("${mask}");aspect-ratio:${head.width} / ${head.height}`}></span>
+      : <Image src={head} alt="" width={Math.min(head.width, 1200)} class="dvd-head" loading="eager" />}
+    {!onlyImage && (
+      <div class="dvd-logo">
+        {word && <span class="dvd-word">{word}</span>}
+        {disc && <span class="dvd-disc"></span>}
+        {sub && <span class="dvd-sub">{sub}</span>}
+      </div>
+    )}
   </div>
+  <!-- old CRT screen: scanlines and phosphor stripes, a slow rolling band, a dark curved edge -->
+  <span class="crt" aria-hidden="true"></span>
   <!-- the invitation alternates between French and English -->
   <span class="entry-hint"><span lang="fr">{site.introHint}</span><span lang="en">{hintEn}</span></span>
 </div>
@@ -40,6 +51,18 @@ const head = site.introImage ?? fallbackHead;
   const root = document.documentElement, intro = document.getElementById("intro")!, dvd = document.getElementById("dvd")!;
   const IDLE = 5 * 60 * 1000;   // the screen comes back after 5 minutes without any action, like a screensaver
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Each time the logo touches an edge it changes colour, like the old DVD screensavers: a new hue ("Teinte") or a
+  // new solid colour ("Couleur unie"), never the same twice in a row. Nothing in "Aucune".
+  // (no blues: they would vanish on the blue screen)
+  const HUES = [0, 40, 80, 120, 160, 290, 330];
+  const COLORS = ["#ff2a2a", "#ffe500", "#2bff5c", "#22e4ff", "#ff3df0", "#ff8a00", "#ffffff"];
+  let tone = 0;
+  const recolor = () => {
+    const n = intro.classList.contains("color-solid") ? COLORS.length : HUES.length;
+    tone = (tone + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    dvd.style.setProperty("--hue", `${HUES[tone % HUES.length]}deg`);
+    dvd.style.setProperty("--c", COLORS[tone % COLORS.length]);
+  };
   // Speeds from the reference video: 30% of the screen width and 19% of its height per second
   let x = 0, y = 0, dx = 1, dy = 1, prev = 0, raf = 0, on = false, idle = 0, hide = 0;
 
@@ -53,8 +76,10 @@ const head = site.introImage ?? fallbackHead;
     const dt = Math.min(0.05, (now - (prev || now)) / 1000); prev = now;
     x += dx * innerWidth * 0.3 * dt; y += dy * innerHeight * 0.19 * dt;
     const [maxX, maxY] = place();
-    if (x <= 0 || x >= maxX) dx = x <= 0 ? 1 : -1;
-    if (y <= 0 || y >= maxY) dy = y <= 0 ? 1 : -1;
+    let hit = false;
+    if ((x <= 0 && dx < 0) || (x >= maxX && dx > 0)) { dx = -dx; hit = true; }
+    if ((y <= 0 && dy < 0) || (y >= maxY && dy > 0)) { dy = -dy; hit = true; }
+    if (hit) recolor();   // a corner counts as one bounce
     raf = requestAnimationFrame(step);
   };
 
@@ -63,6 +88,7 @@ const head = site.introImage ?? fallbackHead;
     on = true; clearTimeout(hide); clearTimeout(idle);
     intro.classList.remove("entry-out"); root.classList.add("intro-on");
     intro.focus({ preventScroll: true });
+    recolor();
     if (still) { x = (innerWidth - dvd.offsetWidth) / 2; y = (innerHeight - dvd.offsetHeight) / 2; place(); return; }
     x = Math.random() * (innerWidth - dvd.offsetWidth); y = Math.random() * (innerHeight - dvd.offsetHeight);
     dx = Math.random() < 0.5 ? 1 : -1; dy = Math.random() < 0.5 ? 1 : -1;
@@ -92,21 +118,51 @@ const head = site.introImage ?? fallbackHead;
   .entry { display: none; }
   :global(html.intro-on) { overflow: hidden; }
   :global(html.intro-on) .entry, .entry.entry-out { display: block; }
-  .entry { position: fixed; inset: 0; z-index: 100; background: #0414f2; cursor: pointer; overflow: hidden; outline: none; transition: opacity .55s ease; }
+  /* CRT screen: the blue glows brighter in the middle and darkens toward the curved edges */
+  .entry { position: fixed; inset: 0; z-index: 100; cursor: pointer; overflow: hidden; outline: none; transition: opacity .55s ease;
+    background: radial-gradient(ellipse 75% 70% at 50% 48%, #2a3dff 0%, #0414f2 55%, #020a9a 100%); }
   .entry.entry-out { opacity: 0; pointer-events: none; }
-  .dvd { position: absolute; left: 0; top: 0; width: clamp(150px, 15vw, 260px); will-change: transform; }
+
+  /* The logo: its width is set in the CMS (px on a 1440 px wide screen, --s) and follows the screen width */
+  .dvd { position: absolute; left: 0; top: 0; will-change: transform; container-type: inline-size;
+    width: min(80vw, clamp(calc(var(--s) * .6px), calc(var(--s) * 100vw / 1440), calc(var(--s) * 1.25px)));
+    /* phosphor glow and a slight red/blue fringe, like a picture on a tube */
+    filter: drop-shadow(1.5px 0 0 #ff304080) drop-shadow(-1.5px 0 0 #30c8ff80) drop-shadow(0 0 6px #ffffff55); }
   /* the head sits behind the logo, which overlaps its chin */
   .dvd-head { display: block; width: 62%; height: auto; margin: 0 auto -14%; position: relative; z-index: 0; }
+  .dvd.only-image .dvd-head { width: 100%; margin: 0; }
   .dvd-logo { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-transform: none; }
-  /* pale metallic green-gold, slightly soft like an old CRT */
+  /* pale metallic green-gold, like the original */
   .dvd-word, .dvd-disc { background: linear-gradient(180deg, #eef3cf 0%, #b9c58f 45%, #7f8a5a 55%, #d6dfae 100%); }
-  .dvd-word { white-space: nowrap; font-size: calc(clamp(150px, 15vw, 260px) * .3); font-weight: 900; font-style: italic; letter-spacing: -0.02em; line-height: .9;
-    transform: scaleX(1.35); -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 1px #0a1a0a) drop-shadow(0 0 3px #e6f0b880); }
-  .dvd-disc { width: 92%; aspect-ratio: 7 / 1; border-radius: 50%; margin-top: 2%; position: relative; filter: drop-shadow(0 0 3px #e6f0b880); }
-  .dvd-disc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16%; height: 48%; border-radius: 50%; background: #0414f2; transform: translate(-50%, -50%); }
-  .dvd-sub { margin-top: 4%; font-size: calc(clamp(150px, 15vw, 260px) * .085); letter-spacing: .5em; padding-left: .5em; color: #d3dcab; font-weight: 500; text-shadow: 0 0 3px #e6f0b880; }
-  .entry-hint { position: absolute; left: 0; right: 0; bottom: 28px; height: 1.6em; font-size: 13px; color: #ffffffcc; letter-spacing: .02em; }
+  .dvd-word { white-space: nowrap; font-size: 30cqi; font-weight: 900; font-style: italic; letter-spacing: -0.02em; line-height: .9;
+    transform: scaleX(1.35); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* the hole in the middle is cut out (mask), so the screen shows through it whatever the colour */
+  .dvd-disc { width: 92%; aspect-ratio: 7 / 1; border-radius: 50%; margin-top: 2%;
+    -webkit-mask: radial-gradient(ellipse 8% 24% at 50% 50%, #0000 96%, #000 100%); mask: radial-gradient(ellipse 8% 24% at 50% 50%, #0000 96%, #000 100%); }
+  .dvd-sub { margin-top: 4%; font-size: 8.5cqi; letter-spacing: .5em; padding-left: .5em; color: #d3dcab; font-weight: 500; }
+
+  /* Colour at each bounce (script above): "Teinte" turns the whole logo's hue */
+  .color-tint .dvd-head, .color-tint .dvd-logo { filter: hue-rotate(var(--hue, 0deg)) saturate(1.4); }
+  /* "Couleur unie": one flat colour, the picture used as a silhouette */
+  .dvd-mask { background: var(--c, #fff); -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; }
+  .color-solid .dvd-word, .color-solid .dvd-disc { background-image: none; background-color: var(--c, #fff); }
+  .color-solid .dvd-sub { color: var(--c, #fff); }
+
+  /* CRT: fine scanlines over red/green/blue phosphor stripes, a slow bright band rolling down, a slight flicker,
+     and dark rounded corners (inner shadow) for the curved glass */
+  .crt { position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background:
+      repeating-linear-gradient(180deg, #0000004d 0 1px, #0000 1px 3px),
+      repeating-linear-gradient(90deg, #ff00000f 0 1px, #00ff000f 1px 2px, #0000ff0f 2px 3px);
+    box-shadow: inset 0 0 18vmin 4vmin #000a, inset 0 0 3px 1px #000;
+    border-radius: 3vmin; animation: crt-flicker 4s steps(1) infinite; }
+  .crt::after { content: ""; position: absolute; left: 0; right: 0; top: -30%; height: 30%;
+    background: linear-gradient(180deg, #fff0, #ffffff12 50%, #fff0); animation: crt-roll 7s linear infinite; }
+  @keyframes crt-roll { to { transform: translateY(430%); } }
+  @keyframes crt-flicker { 0%, 100% { opacity: 1; } 31% { opacity: .92; } 32% { opacity: 1; } 67% { opacity: .95; } 68% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .crt, .crt::after { animation: none; } }
+
+  .entry-hint { position: absolute; left: 0; right: 0; bottom: 28px; height: 1.6em; font-size: 13px; color: #ffffffcc; letter-spacing: .02em; z-index: 3; text-shadow: 0 0 4px #fff8; }
   .entry-hint > span { position: absolute; inset: 0; text-align: center; animation: hint 6s ease-in-out infinite; }
   .entry-hint > span + span { animation-delay: -3s; }
   /* each line: rises in, stays ~2s, fades out upward; the two lines are half a cycle apart */
