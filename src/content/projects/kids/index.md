@@ -32,8 +32,8 @@ media:
     height: null
     fit: original
   - type: link
-    width: 1080
-    height: 1920
+    width: 500
+    height: null
     fit: original
     url: https://indd.adobe.com/view/1a0d294d-77a5-4771-86f3-7b1defb07798
     label: ADIDAS RUGBY
@@ -48,7 +48,7 @@ media:
     labelEn: ADIDAS RUGBY
     image: ''
   - type: link
-    width: null
+    width: 500
     height: null
     fit: original
     url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
@@ -64,8 +64,8 @@ media:
     labelEn: FITNESS PARK
     image: ''
   - type: link
-    width: 1080
-    height: 1920
+    width: 500
+    height: null
     fit: original
     url: https://vimeo.com/849158349
     label: FITNESS PARK
