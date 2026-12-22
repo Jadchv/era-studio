@@ -2,7 +2,7 @@
 title: MOKO COFFEE SHOP
 client: ''
 tags:
-  - Direction Artistique
+  - BRANDING
 year: null
 visual: ./visual.jpg
 media:
