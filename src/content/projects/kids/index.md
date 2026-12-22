@@ -1,9 +1,9 @@
 ---
-title: "KIDS"
-client: ""
+title: KIDS
+client: ''
 tags: []
-# year: 2025
-visual: ./visual.jpg
+year: null
+visual: ./images/adidas-rugby-jupldc-scaled.webp
 media:
   - type: image
     src: ./images/01.jpg
