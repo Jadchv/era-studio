@@ -2,7 +2,7 @@
 title: KIDS
 client: ''
 tags: []
-year: null
+year: 2023
 visual: ./images/adidas-rugby-jupldc-scaled.webp
 media:
   - type: image
