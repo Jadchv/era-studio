@@ -1,7 +1,8 @@
 ---
-title: "GISÈLE"
-client: ""
-tags: [ "Direction artistique" ]
+title: GISÈLE
+client: ''
+tags:
+  - Direction artistique
 year: 2024
 visual: ./visual.jpg
 media:
@@ -23,7 +24,11 @@ media:
     src: ./images/08.jpg
   - type: image
     src: ./images/09.jpg
+  - type: embed
+    format: '16:9'
+    url: https://vimeo.com/1053731787?fl=ip&fe=ec
 ---
+
 **Gisèle : les histoires s'écrivent avec vous**
 
 Créer un outil de partage intergénérationnel qui puisse perdurer à travers le temps et rapprocher les familles.

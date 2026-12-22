@@ -1,8 +1,10 @@
 ---
-title: "GISÈLE"
-client: ""
-tags: ["Art direction"]
+title: GISÈLE
+client: ''
+tags:
+  - Art direction
 ---
+
 **Gisèle: stories are written with you**
 
 Create an intergenerational sharing tool that can last through time and bring families closer together.
