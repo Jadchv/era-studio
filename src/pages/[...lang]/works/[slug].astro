@@ -35,8 +35,6 @@ const previews = await Promise.all(media.map(async (m) => {
 }));
 // A video's box: its format, and the same ratio as a number for the CSS (--ar caps its width, see global.css)
 const box = (f: keyof typeof FORMATS) => { const [w, h] = FORMATS[f].split("/").map(Number); return `aspect-ratio:${FORMATS[f]};--ar:${w / h}`; };
-// Width/height of the project's widest image: videos and link previews are never wider than it (global.css)
-const widest = Math.max(0, ...media.flatMap((m) => (m.type === "image" ? [m.src.width / m.src.height] : []))) || 1;
 const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year, p.year]].filter(([, v]) => v);
 ---
 <Base title={p.title}>
@@ -46,15 +44,15 @@ const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year
       {hasText && <div class="prose"><Content /></div>}
       <dl>{facts.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}</dl>
     </div>
-    <div class="track" id="track" style={`--img:${widest.toFixed(3)}`}>
+    <div class="track" id="track">
       {media.map((m, i) =>
         m.type === "image" ? <Shot im={m.src} alt={`${p.title}, ${T.image} ${i + 1}`} eager={i < 2} />
         // Video file: plays muted in a loop, like an animated image
-        : m.type === "video" ? <div class="clip" style={box(m.format)}><video src={m.src} autoplay muted loop playsinline preload="metadata" aria-label={`${p.title}, ${T.video} ${i + 1}`}></video></div>
+        : m.type === "video" ? <div class:list={["clip", m.width === "square" && "narrow"]} style={box(m.format)}><video src={m.src} autoplay muted loop playsinline preload="metadata" aria-label={`${p.title}, ${T.video} ${i + 1}`}></video></div>
         // Link to an online presentation: a block of the track, opened in a new tab
-        : m.type === "link" ? <a class:list={["linkout", previews[i] && "has-preview"]} href={m.url} target="_blank" rel="noopener noreferrer">{previews[i] && <img src={previews[i]} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" />}<span class="label">{new URL(m.url).hostname.replace(/^www\./, "")}</span><b>{(lang === "en" ? m.labelEn : m.label) || T.seeLink} ↗</b><span class="sr-only"> ({T.newTab})</span></a>
+        : m.type === "link" ? <a class:list={["linkout", previews[i] && "has-preview", m.width === "square" && "narrow"]} href={m.url} target="_blank" rel="noopener noreferrer">{previews[i] && <img src={previews[i]} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" />}<span class="label">{new URL(m.url).hostname.replace(/^www\./, "")}</span><b>{(lang === "en" ? m.labelEn : m.label) || T.seeLink} ↗</b><span class="sr-only"> ({T.newTab})</span></a>
         // YouTube / Vimeo player, started by a click
-        : <div class="clip" style={box(m.format)}><iframe src={embedSrc(m.url)} title={`${p.title}, ${T.video} ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        : <div class:list={["clip", m.width === "square" && "narrow"]} style={box(m.format)}><iframe src={embedSrc(m.url)} title={`${p.title}, ${T.video} ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       )}
       {next.id !== entry.id && (
         <a class="next" href={localize(`/works/${next.id}/`, lang)}><span class="label">{T.nextProject}</span><b>{next.data.title} →</b></a>

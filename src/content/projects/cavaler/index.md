@@ -28,6 +28,7 @@ media:
     src: ./images/10.jpg
   - type: embed
     format: '16:9'
+    width: square
     url: https://vimeo.com/reviews/4eca5def-96cc-46ea-8387-b7ff8f313eac/videos/1257275300
 ---
 

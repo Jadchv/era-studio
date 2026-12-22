@@ -110,6 +110,7 @@ collections:
                 public_folder: /videos
                 media_libraries: { default: { config: { max_file_size: 25000000 } } }
               - { name: format, label: Format, widget: select, default: "16:9", options: ["16:9", "4:3", "1:1", "4:5", "9:16"], hint: "Proportions de la vidéo (16:9 = paysage, 9:16 = vertical, comme une story)." }
+              - { name: width, label: Largeur, widget: select, default: full, options: [{ label: "Taille normale (toute la hauteur)", value: full }, { label: "Pas plus large qu'une image carrée", value: square }], hint: "Sur ordinateur. « Pas plus large qu'une image carrée » : une vidéo en paysage garde la largeur d'une image carrée et devient moins haute." }
           - name: embed
             label: Vidéo YouTube ou Vimeo
             widget: object
@@ -117,6 +118,7 @@ collections:
             fields:
               - { name: url, label: Lien de la vidéo, widget: string, hint: "Copier l'adresse de la vidéo (youtube.com/watch?v=…, youtu.be/…, vimeo.com/…). Sur Vimeo, la vidéo ne doit pas être « Privée » : choisir « Non répertoriée » et coller son lien de partage, ou « Masquer de Vimeo » en autorisant l'intégration sur leeroyeleonore.com." }
               - { name: format, label: Format, widget: select, default: "16:9", options: ["16:9", "4:3", "1:1", "4:5", "9:16"], hint: "Proportions de la vidéo (16:9 = paysage, 9:16 = vertical, comme une story)." }
+              - { name: width, label: Largeur, widget: select, default: full, options: [{ label: "Taille normale (toute la hauteur)", value: full }, { label: "Pas plus large qu'une image carrée", value: square }], hint: "Sur ordinateur. « Pas plus large qu'une image carrée » : une vidéo en paysage garde la largeur d'une image carrée et devient moins haute." }
           - name: link
             label: Lien vers une présentation
             widget: object
@@ -126,6 +128,7 @@ collections:
               - { name: label, label: Texte du bouton (FR), widget: string, required: false, default: "", hint: "Vide = « Voir la présentation »." }
               - { name: labelEn, label: Texte du bouton (EN), widget: string, required: false, default: "", hint: "Vide = « See the presentation »." }
               - { name: image, label: Image d'aperçu, widget: image, required: false, hint: "Affichée dans le bloc du lien. Vide = le site essaie de récupérer l'image de la page liée (pas toujours possible)." }
+              - { name: width, label: Largeur, widget: select, default: full, options: [{ label: "Taille normale (toute la hauteur)", value: full }, { label: "Pas plus large qu'une image carrée", value: square }], hint: "Sur ordinateur. « Pas plus large qu'une image carrée » : une vidéo en paysage garde la largeur d'une image carrée et devient moins haute." }
 
 # Direct links in the menu, one page each
 singletons:

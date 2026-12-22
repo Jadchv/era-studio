@@ -121,12 +121,12 @@ html.site-enter #home .ring-wrap { animation: enter-rise 1s .55s cubic-bezier(.2
 .track .linkout.has-preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000a, #0000 55%); }
 .track .linkout.has-preview > :not(img) { position: relative; z-index: 1; }
 .track .linkout.has-preview:hover > img { transform: scale(1.03); }
-/* Desktop: a video or a link preview is as wide as the widest image of its project (--img, set on the track in
-   works/[slug].astro), never wider. A landscape one wider than that keeps that width and gets shorter, centred. */
+/* Desktop, CMS "Largeur" = "Pas plus large qu'une image carrée" (.narrow): a landscape video or link preview keeps the
+   width of a square image (the track's height) and gets shorter, centred; a portrait one keeps the full height. */
 @media (min-width: 810px) {
   .track { container-type: size; }
-  .track .clip { height: auto; width: min(100cqh * var(--img, 1), 100cqh * var(--ar, 1)); align-self: center; }
-  .track .linkout.has-preview { height: auto; width: min(100cqh * var(--img, 1), 100cqh * 16 / 9); align-self: center; }
+  .track .clip.narrow { height: auto; width: min(100cqh, 100cqh * var(--ar, 1)); align-self: center; }
+  .track .linkout.has-preview.narrow { height: auto; width: 100cqh; align-self: center; }
 }
 @media (max-width: 809px) {
   #project { height: auto; grid-template-columns: 1fr; padding-right: var(--pad); overflow: visible; }

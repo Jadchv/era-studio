@@ -8,6 +8,8 @@ const formatField = z.enum(Object.keys(FORMATS) as [Format, ...Format[]]).defaul
 // One folder per project: src/content/projects/<slug>/index.md + visual + images/
 // Edited by the owner in the CMS (public/admin/config.yml): keep both files in step.
 // If something invalid gets saved, the build fails and the live site stays as it was.
+const widthField = z.enum(["full", "square"]).default("full");
+
 const projects = defineCollection({
   loader: glob({ pattern: "*/index.md", base: "./src/content/projects", generateId: ({ entry }) => entry.split("/")[0] }),
   schema: ({ image }) =>
@@ -17,14 +19,15 @@ const projects = defineCollection({
       tags: z.array(z.string()).default([]),
       year: z.number().int().nullish(),   // the CMS may save an empty year as null
       visual: image(),
-      // Project page, in order (CMS "Médias"): images, video files (public/videos/) and YouTube/Vimeo links
+      // Project page, in order (CMS "Médias"): images, video files (public/videos/) and YouTube/Vimeo links.
+      // `width` (videos and links): "full" = full height in its own format; "square" = no wider than a square image
       media: z.array(z.discriminatedUnion("type", [
         z.object({ type: z.literal("image"), src: image() }),
-        z.object({ type: z.literal("video"), src: z.string().regex(/^\/videos\/[^/]+\.(mp4|webm)$/i, "fichier vidéo MP4 ou WebM attendu"), format: formatField }),
-        z.object({ type: z.literal("embed"), url: z.string().refine((u) => embedSrc(u) !== null, "lien YouTube ou Vimeo attendu"), format: formatField }),
+        z.object({ type: z.literal("video"), src: z.string().regex(/^\/videos\/[^/]+\.(mp4|webm)$/i, "fichier vidéo MP4 ou WebM attendu"), format: formatField, width: widthField }),
+        z.object({ type: z.literal("embed"), url: z.string().refine((u) => embedSrc(u) !== null, "lien YouTube ou Vimeo attendu"), format: formatField, width: widthField }),
         // Link to an online presentation (Canva, Google Slides, Figma, Behance, PDF…), opened in a new tab
         // `image`: its preview; without one, the preview is looked up on the linked page at build time (src/lib/preview.ts)
-        z.object({ type: z.literal("link"), url: z.url({ protocol: /^https?$/, error: "adresse web attendue (https://…)" }), label: z.string().default(""), labelEn: z.string().default(""), image: image().optional() }),
+        z.object({ type: z.literal("link"), url: z.url({ protocol: /^https?$/, error: "adresse web attendue (https://…)" }), label: z.string().default(""), labelEn: z.string().default(""), image: image().optional(), width: widthField }),
       ])).default([]),
     }),
 });
