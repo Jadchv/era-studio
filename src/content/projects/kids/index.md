@@ -54,7 +54,7 @@ media:
     url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
     label: BABOLAT STRIKE
     labelEn: BABOLAT STRIKE
-    image: ''
+    image: ./images/minia-video-babolat.webp
   - type: link
     width: 500
     height: null
