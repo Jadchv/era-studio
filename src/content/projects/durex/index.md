@@ -2,7 +2,7 @@
 title: DUREX
 client: Durex
 tags:
-  - BRANDING
+  - BRANDING, CREATIVE CAMPAIGN
 year: 2024
 visual: ./visual.jpg
 media:
