@@ -1,6 +1,6 @@
 ---
 title: IMA
-client: Institut du monde arabe
+client: Arab World Institute
 tags:
   - Art direction
 ---
