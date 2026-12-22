@@ -2,7 +2,7 @@
 title: UID
 client: ''
 tags:
-  - Vidéo
+  - VIDEO, VFX
 year: 2024
 visual: ./visual.jpg
 media:
