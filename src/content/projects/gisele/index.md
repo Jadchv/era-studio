@@ -2,7 +2,7 @@
 title: GISÈLE
 client: ''
 tags:
-  - Direction artistique
+  - ART DIRECTION, VISUAL IDENTITY
 year: 2024
 visual: ./visual.jpg
 media:
