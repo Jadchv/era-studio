@@ -126,26 +126,22 @@ html.site-enter #home .ring-wrap { animation: enter-rise 1s .55s cubic-bezier(.2
 /* Desktop: size and fit of each media, from the CMS (.m, set in works/[slug].astro).
    --w / --h: size in px measured on a 1440×900 screen, where the track is 787 px high; they scale with the track's height.
    No --w: the width follows the frame's normal proportions (--ar). No --h: full height.
-   Fit: crop = fills the frame (edges cut) / fit = all visible, no cut / original = keeps its full-height size, the frame cuts it.
+   Fit: crop = fills the frame (edges cut) / fit = all visible, no cut.
    --car is the content's own proportions; nothing is ever stretched. */
-@property --th { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @media (min-width: 810px) {
   .track { container-type: size; }
   .track > .m {
-    --th: 100cqh;  /* the track's height, for "original" */
     position: relative; overflow: hidden; container-type: size; align-self: center;
     aspect-ratio: var(--ar); height: calc(var(--h, 787) * 100cqh / 787); width: calc(var(--w) * 100cqh / 787);
   }
   .track > .m.fit-fit { background: none; }
   .track > .m.fit-fit > img { object-fit: contain; }
-  .track > .m > :is(video, iframe), .track > .m.fit-original > img {
+  .track > .m > :is(video, iframe) {
     position: absolute; left: 50%; top: 50%; inset-inline-end: auto; inset-block-end: auto; max-width: none; object-fit: fill;
     transform: translate(-50%, -50%);
   }
   .track > .m.fit-crop > :is(video, iframe) { width: max(100cqw, 100cqh * var(--car)); height: max(100cqh, 100cqw / var(--car)); }
   .track > .m.fit-fit > :is(video, iframe) { width: min(100cqw, 100cqh * var(--car)); height: min(100cqh, 100cqw / var(--car)); }
-  .track > .m.fit-original > :is(video, iframe, img) { width: calc(var(--th) * var(--car)); height: var(--th); }
-  .track .linkout.m.fit-original:hover > img { transform: translate(-50%, -50%) scale(1.03); }
 }
 @media (max-width: 809px) {
   #project { height: auto; grid-template-columns: 1fr; padding-right: var(--pad); overflow: visible; }

@@ -28,7 +28,7 @@ track.querySelectorAll<Box>(".shot").forEach((box) => {
   const img = box.querySelector("img")!;
   box.addEventListener("pointerenter", (e) => {
     if (e.pointerType !== "mouse" || !img.complete || !img.naturalWidth) return;
-    if (box.dataset.fit && box.dataset.fit !== "crop") return; // "fit" / "original": the lens only knows how to fill the frame
+    if (box.dataset.fit && box.dataset.fit !== "crop") return; // "fit": the lens only knows how to fill the frame
     if (!box._lens) {
       const l = lens(box, { ...SOFT_LENS, tilt: false, fallback: false });
       if (!l.c) return; // no WebGL: keep the sharp image

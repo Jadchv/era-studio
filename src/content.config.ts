@@ -11,7 +11,7 @@ const formatField = z.enum(Object.keys(FORMATS) as [Format, ...Format[]]).defaul
 // Size and fit of a media on desktop (CMS "Largeur", "Hauteur", "Affichage"), see works/[slug].astro and global.css.
 // Pixels are measured on a 1440×900 screen (a full-height media is 787 px high there) and scale with the screen.
 const px = z.preprocess((v) => (v === "" || v === null || typeof v === "string" && !/^\d+$/.test(v) ? undefined : Number(v)), z.number().int().positive().optional());
-const sizeFields = { width: px, height: px, fit: z.enum(["crop", "fit", "original"]).default("crop") };
+const sizeFields = { width: px, height: px, fit: z.preprocess((v) => (v === "original" ? "crop" : v), z.enum(["crop", "fit"]).default("crop")) };  // "original" was an older option
 
 const projects = defineCollection({
   loader: glob({ pattern: "*/index.md", base: "./src/content/projects", generateId: ({ entry }) => entry.split("/")[0] }),
