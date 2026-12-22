@@ -1,5 +1,6 @@
 ---
-title: "DAUDSILVER"
-client: ""
-tags: ["Graphic design"]
+title: DAUDSILVER
+client: ''
+tags:
+  - Graphic design
 ---

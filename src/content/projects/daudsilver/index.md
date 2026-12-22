@@ -1,7 +1,8 @@
 ---
-title: "DAUDSILVER"
-client: ""
-tags: [ "Graphisme" ]
+title: DAUDSILVER
+client: Daudsilver
+tags:
+  - Graphisme
 year: 2025
 visual: ./visual.jpg
 media:
