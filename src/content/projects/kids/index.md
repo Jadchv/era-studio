@@ -64,8 +64,8 @@ media:
     labelEn: FITNESS PARK
     image: ''
   - type: link
-    width: null
-    height: null
+    width: 1080
+    height: 1920
     fit: original
     url: https://vimeo.com/849158349
     label: FITNESS PARK
