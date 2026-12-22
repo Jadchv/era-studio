@@ -2,7 +2,7 @@
 title: IMA
 client: Institut du monde arabe
 tags:
-  - Direction artistique
+  - ART DIRECTION, REBRANDING, VISUAL IDENTITY
 year: 2023
 visual: ./visual.jpg
 media:
