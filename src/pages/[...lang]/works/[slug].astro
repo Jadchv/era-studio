@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import Shot from "../../../components/Shot.astro";
 import { getProjects } from "../../../lib/content";
-import { getImage } from "astro:assets";
+import { getImage, inferRemoteSize } from "astro:assets";
 import { embedSrc, FORMATS } from "../../../lib/media";
 import { linkPreview } from "../../../lib/preview";
 import { LANGS, DEFAULT_LANG, langOf, localize, t } from "../../../i18n";
@@ -28,13 +28,21 @@ const hasText = (entry.text.body?.trim() ?? "").length > 0;
 // Every media of the project, in order (images at their own proportions, videos in the chosen format).
 // No media yet: show the visual.
 const media = p.media.length ? p.media : [{ type: "image" as const, src: p.visual }];
-// Links: a preview of the page (Adobe publication cover or og:image), downloaded and resized at build time
+// Links: a preview of the page (Adobe publication cover or og:image, or the CMS "Image d'aperçu"), downloaded and
+// resized at build time, whole: same proportions as the original (its own ratio, --car), up to 2400 px wide
 const previews = await Promise.all(media.map(async (m) => {
   // An empty "Image d'aperçu" in the CMS ('') counts as none
   const src = m.type !== "link" ? null : m.image || await linkPreview(m.url);
-  return src ? getImage({ src, inferSize: typeof src === "string", width: 1280, format: "webp" })
-    .then((im) => ({ src: im.src, ratio: Number(im.attributes.width) / Number(im.attributes.height) || 16 / 9 }),
-      (e) => (console.warn(`[preview] ${src}: image not downloaded (${e.message})`), null)) : null;
+  if (!src) return null;
+  try {
+    const { width: w, height: h } = typeof src === "string" ? await inferRemoteSize(src) : src;
+    const width = Math.min(w, 2400), height = Math.round((h * width) / w);
+    const im = await getImage({ src, width, height, format: "webp" });
+    return { src: im.src, ratio: w / h };
+  } catch (e) {
+    console.warn(`[preview] ${typeof src === "string" ? src : src.src}: image not downloaded (${e instanceof Error ? e.message : e})`);
+    return null;
+  }
 }));
 // Desktop size and fit of a media (CMS), as a class and CSS variables read by global.css:
 // --ar = the frame's normal proportions, --car = the content's own proportions, --w / --h = size in px (1440×900 screen)
