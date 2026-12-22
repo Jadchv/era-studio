@@ -2,7 +2,7 @@
 title: DAUDSILVER
 client: Daudsilver
 tags:
-  - Graphisme
+  - MUSIC ART DIRECTION, MUSIC BRANDING, COVER ART
 year: 2025
 visual: ./visual.jpg
 media:
