@@ -65,7 +65,10 @@
       "logo": "./images/clients/transdev.png"
     }
   ],
+  "introImage": "./images/intro-head.png",
+  "introSize": 180,
+  "introColor": "tint",
   "introTitle": "ERA",
-  "introSubtitle": "STUDIO",
-  "introImage": "./images/intro-head.png"
+  "introDisc": true,
+  "introSubtitle": "STUDIO"
 }
