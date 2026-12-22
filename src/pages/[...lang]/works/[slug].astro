@@ -30,8 +30,8 @@ const hasText = (entry.text.body?.trim() ?? "").length > 0;
 const media = p.media.length ? p.media : [{ type: "image" as const, src: p.visual }];
 // Links: a preview of the page (Adobe publication cover or og:image), downloaded and resized at build time
 const previews = await Promise.all(media.map(async (m) => {
-  const src = m.type === "link" ? await linkPreview(m.url) : null;
-  return src ? getImage({ src, inferSize: true, width: 1280, format: "webp" }).then((im) => im.src, () => null) : null;
+  const src = m.type !== "link" ? null : m.image ?? await linkPreview(m.url);
+  return src ? getImage({ src, inferSize: typeof src === "string", width: 1280, format: "webp" }).then((im) => im.src, (e) => (console.warn(`[preview] ${src}: image not downloaded (${e.message})`), null)) : null;
 }));
 const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year, p.year]].filter(([, v]) => v);
 ---

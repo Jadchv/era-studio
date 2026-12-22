@@ -125,6 +125,7 @@ collections:
               - { name: url, label: Adresse, widget: string, hint: "Lien public de la présentation : Canva, Google Slides, Figma, Behance, PDF… (https://…)." }
               - { name: label, label: Texte du bouton (FR), widget: string, required: false, default: "", hint: "Vide = « Voir la présentation »." }
               - { name: labelEn, label: Texte du bouton (EN), widget: string, required: false, default: "", hint: "Vide = « See the presentation »." }
+              - { name: image, label: Image d'aperçu, widget: image, required: false, hint: "Affichée dans le bloc du lien. Vide = le site essaie de récupérer l'image de la page liée (pas toujours possible)." }
 
 # Direct links in the menu, one page each
 singletons:
