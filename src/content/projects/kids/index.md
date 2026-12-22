@@ -7,11 +7,6 @@ year: 2023
 visual: ./images/adidas-rugby-jupldc-scaled.webp
 media:
   - type: image
-    src: ./images/01.jpg
-    width: null
-    height: null
-    fit: original
-  - type: image
     src: ./images/69ca593c1a2aa41cc6bda0fc_v2-p-130x130q80.webp
     width: null
     height: null
@@ -32,7 +27,7 @@ media:
     height: null
     fit: original
   - type: link
-    width: 500
+    width: 750
     height: null
     fit: original
     url: https://indd.adobe.com/view/1a0d294d-77a5-4771-86f3-7b1defb07798
@@ -40,7 +35,7 @@ media:
     labelEn: ADIDAS RUGBY
     image: ./images/minia-video-adidas-rugby.webp
   - type: link
-    width: 500
+    width: 750
     height: null
     fit: original
     url: https://vimeo.com/1026463099
@@ -48,7 +43,7 @@ media:
     labelEn: ADIDAS RUGBY
     image: ''
   - type: link
-    width: 500
+    width: 750
     height: null
     fit: original
     url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
@@ -56,13 +51,13 @@ media:
     labelEn: BABOLAT STRIKE
     image: ./images/minia-video-babolat.webp
   - type: link
-    width: 500
+    width: 750
     height: null
     fit: original
     url: https://indd.adobe.com/view/e379ea2d-2f1b-4ee5-8b45-0bd8269fe8ca
     label: FITNESS PARK
     labelEn: FITNESS PARK
-    image: ''
+    image: ./images/minia-video-fitness-park.webp
   - type: link
     width: 500
     height: null
