@@ -3,7 +3,9 @@ import { render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import Shot from "../../../components/Shot.astro";
 import { getProjects } from "../../../lib/content";
+import { getImage } from "astro:assets";
 import { embedSrc, FORMATS } from "../../../lib/media";
+import { linkPreview } from "../../../lib/preview";
 import { LANGS, DEFAULT_LANG, langOf, localize, t } from "../../../i18n";
 
 // One page per folder in src/content/projects/, in each language
@@ -26,6 +28,11 @@ const hasText = (entry.text.body?.trim() ?? "").length > 0;
 // Every media of the project, in order (images at their own proportions, videos in the chosen format).
 // No media yet: show the visual.
 const media = p.media.length ? p.media : [{ type: "image" as const, src: p.visual }];
+// Links: a preview of the page (Adobe publication cover or og:image), downloaded and resized at build time
+const previews = await Promise.all(media.map(async (m) => {
+  const src = m.type === "link" ? await linkPreview(m.url) : null;
+  return src ? getImage({ src, inferSize: true, width: 1280, format: "webp" }).then((im) => im.src, () => null) : null;
+}));
 const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year, p.year]].filter(([, v]) => v);
 ---
 <Base title={p.title}>
@@ -41,7 +48,7 @@ const facts = [[T.deliverable, p.tags.join(", ")], [T.client, p.client], [T.year
         // Video file: plays muted in a loop, like an animated image
         : m.type === "video" ? <div class="clip" style={`aspect-ratio:${FORMATS[m.format]}`}><video src={m.src} autoplay muted loop playsinline preload="metadata" aria-label={`${p.title}, ${T.video} ${i + 1}`}></video></div>
         // Link to an online presentation: a block of the track, opened in a new tab
-        : m.type === "link" ? <a class="linkout" href={m.url} target="_blank" rel="noopener noreferrer"><span class="label">{new URL(m.url).hostname.replace(/^www\./, "")}</span><b>{(lang === "en" ? m.labelEn : m.label) || T.seeLink} ↗</b><span class="sr-only"> ({T.newTab})</span></a>
+        : m.type === "link" ? <a class:list={["linkout", previews[i] && "has-preview"]} href={m.url} target="_blank" rel="noopener noreferrer">{previews[i] && <img src={previews[i]} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" />}<span class="label">{new URL(m.url).hostname.replace(/^www\./, "")}</span><b>{(lang === "en" ? m.labelEn : m.label) || T.seeLink} ↗</b><span class="sr-only"> ({T.newTab})</span></a>
         // YouTube / Vimeo player, started by a click
         : <div class="clip" style={`aspect-ratio:${FORMATS[m.format]}`}><iframe src={embedSrc(m.url)} title={`${p.title}, ${T.video} ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       )}

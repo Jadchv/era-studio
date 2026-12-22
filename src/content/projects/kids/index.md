@@ -20,9 +20,10 @@ media:
     url: https://indd.adobe.com/view/1a0d294d-77a5-4771-86f3-7b1defb07798
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
-  - type: embed
-    format: '16:9'
-    url: https://vimeo.com/1026463099?fl=pl&fe=sh
+  - type: link
+    url: https://vimeo.com/1026463099
+    label: ADIDAS RUGBY
+    labelEn: ADIDAS RUGBY
   - type: link
     url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
     label: BABOLAT STRIKE
@@ -31,9 +32,10 @@ media:
     url: https://indd.adobe.com/view/e379ea2d-2f1b-4ee5-8b45-0bd8269fe8ca
     label: FITNESS PARK
     labelEn: FITNESS PARK
-  - type: embed
-    format: '16:9'
-    url: https://vimeo.com/849158349?turnstile=1.tSLo_RlCAf57vOVsyDzJls8bHG95Uu7R2g_J0vjShp_sF-HzTMXrQuCHje-WQJxolja5fakvYs5ndUDNk52mhyUP2HogCzryWENqyDY3DQMwzhI2K_-SKhsPSR4huKniM1cI0Tpw2QjXOcA2pDSVX0XfE-vA_teLgSeQKL515CuW8FJZ8ztaq_PHLutOHFKNiudZX-JJQ0yEIRzIbmNpKo3-lflNmxTxkTQ4dzYg-u-yeT18EgcPEU_3kQlZU7MXh6LY4Ixim3AitBe2KQjUQA2kqwG80cEnOX8u8VtZORdhFRYGYtsIEKdgsumR9vKMzsV09TzP6IH1aSzoW5V4F-BIRVTvChp9XwSnmLPrH3vudHRMD1BeYZpKp7qc6Trbm_oCu8-X0P30vlsV1_LKbp8O5tdaV6XKcj9PyRccCiEuQL3d0na7y2gDmGUinOUr_N0k-kwdrnWKalbxNq_MTaWgB0Se9nTCJa-dc108JUI03AYeMz0qfgSHj8bgNdvPRz8Jd702t2PmHHibQ-1qKRDEh-OO1MegmMZrhvvgA-18hIWMGLd6sJHdYsGsOBn9OExXU9gjVB2MklZBhvb423Fbi2c7tBTtJh7AnivVP-Zle0bfAeWH4rjoiIf1tsfM.HYPw9LZgTi7yFY4-coLKrA.150d8e7134665fa523d37e664b6ff9a9dab0e59bbdbdd2b0780a78a444302578
+  - type: link
+    url: https://vimeo.com/849158349
+    label: FITNESS PARK
+    labelEn: FITNESS PARK
 ---
 
 Au sein de **Kids Productions**, j'ai eu l'opportunité d'intervenir en tant que directeur artistique dans la conception et le développement d'univers visuels dédiés à la communication événementielle et digitale.
