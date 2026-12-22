@@ -1,7 +1,8 @@
 ---
-title: "GRAPHISME MUSICAL"
-client: ""
-tags: [ "Direction artistique" ]
+title: GRAPHISME MUSICAL
+client: ''
+tags:
+  - DIRECTION ARTISTIQUE
 year: 2024
 visual: ./visual.jpg
 media:
@@ -34,6 +35,7 @@ media:
   - type: image
     src: ./images/14.jpg
 ---
+
 **L'évolution du graphisme sur la scène musicale urbaine**
 
 Avec l'évolution constante du graphisme dans la musique, et plus particulièrement dans la musique urbaine, une question se pose : y a-t-il un graphisme musical ?

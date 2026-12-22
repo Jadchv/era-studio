@@ -1,8 +1,10 @@
 ---
-title: "MUSICAL GRAPHIC DESIGN"
-client: ""
-tags: ["Art direction"]
+title: MUSICAL GRAPHIC DESIGN
+client: ''
+tags:
+  - Art direction
 ---
+
 **The evolution of graphic design in urban music**
 
 With graphic design constantly evolving in music, and particularly in urban music, one question arises: is there such a thing as musical graphic design?
