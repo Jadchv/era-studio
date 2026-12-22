@@ -2,7 +2,7 @@
 title: MR. PANINO
 client: ''
 tags:
-  - Direction Artistique
+  - BRANDING
 year: 2026
 visual: ./images/69d40d01fb554fcfd6e7f3c7_1_1_01.webp
 media:
