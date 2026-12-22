@@ -2,7 +2,7 @@
 title: KIDS Productions
 client: Fitness Park, BABOLAT, Adidas, FFF....
 tags:
-  - Direction artistique
+  - ART DIRECTION, CREATIVE CAMPAIGN
 year: 2023
 visual: ./images/adidas-rugby-jupldc-scaled.webp
 media:
@@ -17,30 +17,35 @@ media:
   - type: image
     src: ./images/69ca593c24ba7e40cdfb9d5d_v1-p-130x130q80.webp
   - type: link
+    width: square
     url: https://indd.adobe.com/view/1a0d294d-77a5-4771-86f3-7b1defb07798
-    width: square
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
+    image: ''
   - type: link
+    width: square
     url: https://vimeo.com/1026463099
-    width: square
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
+    image: ''
   - type: link
-    url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
     width: square
+    url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
     label: BABOLAT STRIKE
     labelEn: BABOLAT STRIKE
+    image: ''
   - type: link
+    width: square
     url: https://indd.adobe.com/view/e379ea2d-2f1b-4ee5-8b45-0bd8269fe8ca
-    width: square
     label: FITNESS PARK
     labelEn: FITNESS PARK
+    image: ''
   - type: link
-    url: https://vimeo.com/849158349
     width: square
+    url: https://vimeo.com/849158349
     label: FITNESS PARK
     labelEn: FITNESS PARK
+    image: ''
 ---
 
 Au sein de **Kids Productions**, j'ai eu l'opportunité d'intervenir en tant que directeur artistique dans la conception et le développement d'univers visuels dédiés à la communication événementielle et digitale.
