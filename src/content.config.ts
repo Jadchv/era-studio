@@ -30,7 +30,7 @@ const projects = defineCollection({
         z.object({ type: z.literal("embed"), url: z.string().refine((u) => embedSrc(u) !== null, "lien YouTube ou Vimeo attendu"), format: formatField, ...sizeFields }),
         // Link to an online presentation (Canva, Google Slides, Figma, Behance, PDF…), opened in a new tab
         // `image`: its preview; without one, the preview is looked up on the linked page at build time (src/lib/preview.ts)
-        z.object({ type: z.literal("link"), url: z.url({ protocol: /^https?$/, error: "adresse web attendue (https://…)" }), label: z.string().default(""), labelEn: z.string().default(""), image: image().optional(), ...sizeFields }),
+        z.object({ type: z.literal("link"), url: z.url({ protocol: /^https?$/, error: "adresse web attendue (https://…)" }), label: z.string().default(""), labelEn: z.string().default(""), image: z.preprocess((v) => v || undefined, image().optional()), ...sizeFields }),
       ])).default([]),
     }),
 });
