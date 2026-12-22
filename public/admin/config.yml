@@ -115,7 +115,7 @@ collections:
             widget: object
             summary: "Lien : {{url}}"
             fields:
-              - { name: url, label: Lien de la vidéo, widget: string, hint: "Copier l'adresse de la vidéo (youtube.com/watch?v=…, youtu.be/…, vimeo.com/…)." }
+              - { name: url, label: Lien de la vidéo, widget: string, hint: "Copier l'adresse de la vidéo (youtube.com/watch?v=…, youtu.be/…, vimeo.com/…). Sur Vimeo, la vidéo ne doit pas être « Privée » : choisir « Non répertoriée » et coller son lien de partage, ou « Masquer de Vimeo » en autorisant l'intégration sur leeroyeleonore.com." }
               - { name: format, label: Format, widget: select, default: "16:9", options: ["16:9", "4:3", "1:1", "4:5", "9:16"], hint: "Proportions de la vidéo (16:9 = paysage, 9:16 = vertical, comme une story)." }
           - name: link
             label: Lien vers une présentation
