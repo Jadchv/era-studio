@@ -2,7 +2,7 @@
 title: UNITY IN DIVERSITY
 client: ''
 tags:
-  - VIDEO, VFX
+  - VIDEO, VFX, CREATIVE CAMPAIGN
 year: 2024
 visual: ./visual.jpg
 media:
