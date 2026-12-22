@@ -46,7 +46,7 @@ media:
     image: ./images/capture-d-ecran-2023-09-06-150112.webp
     fit: original
   - type: link
-    width: full
+    width: square
     url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
     label: BABOLAT STRIKE
     labelEn: BABOLAT STRIKE
