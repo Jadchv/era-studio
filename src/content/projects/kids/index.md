@@ -18,22 +18,27 @@ media:
     src: ./images/69ca593c24ba7e40cdfb9d5d_v1-p-130x130q80.webp
   - type: link
     url: https://indd.adobe.com/view/1a0d294d-77a5-4771-86f3-7b1defb07798
+    width: square
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
   - type: link
     url: https://vimeo.com/1026463099
+    width: square
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
   - type: link
     url: https://indd.adobe.com/view/80ee1390-b91a-4c87-b02f-516ef387f82d
+    width: square
     label: BABOLAT STRIKE
     labelEn: BABOLAT STRIKE
   - type: link
     url: https://indd.adobe.com/view/e379ea2d-2f1b-4ee5-8b45-0bd8269fe8ca
+    width: square
     label: FITNESS PARK
     labelEn: FITNESS PARK
   - type: link
     url: https://vimeo.com/849158349
+    width: square
     label: FITNESS PARK
     labelEn: FITNESS PARK
 ---
