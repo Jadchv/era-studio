@@ -1,7 +1,8 @@
 ---
-title: "ESCLAVAGE MODERNE"
-client: ""
-tags: [ "Direction artistique" ]
+title: ESCLAVAGE MODERNE
+client: ''
+tags:
+  - ART DIRECTION, REBRANDING, VISUAL IDENTITY
 year: 2024
 visual: ./visual.jpg
 media:
@@ -26,6 +27,7 @@ media:
   - type: image
     src: ./images/10.png
 ---
+
 **Mettre en lumière l'esclavage moderne**
 
 Le travail forcé, la traite des êtres humains, l'exploitation sexuelle ou encore le travail des enfants sont autant de formes d'esclavage moderne qui existent toujours aujourd'hui. Contrairement à l'image que l'on peut s'en faire, l'esclavage n'a pas disparu : il persiste dans différents secteurs, souvent liés au monde du travail et aux situations de grande précarité. Comment concevoir des campagnes de sensibilisation réellement efficaces, capables de toucher les consciences et de produire un impact durable ?

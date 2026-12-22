@@ -1,8 +1,10 @@
 ---
-title: "MODERN SLAVERY"
-client: ""
-tags: ["Art direction"]
+title: MODERN SLAVERY
+client: ''
+tags:
+  - Art direction
 ---
+
 **Shedding light on modern slavery**
 
 Forced labour, human trafficking, sexual exploitation and child labour are all forms of modern slavery that still exist today. Contrary to what one might think, slavery has not disappeared: it persists in many sectors, often linked to work and to situations of extreme insecurity. How do you design awareness campaigns that truly work, that reach people's consciences and leave a lasting impact?
