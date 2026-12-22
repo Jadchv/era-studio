@@ -7,6 +7,14 @@ visual: ./images/adidas-rugby-jupldc-scaled.webp
 media:
   - type: image
     src: ./images/01.jpg
+  - type: image
+    src: ./images/69ca593c1a2aa41cc6bda0fc_v2-p-130x130q80.webp
+  - type: image
+    src: ./images/69ca593cfbaa4fe97894932b_v3-p-130x130q80.webp
+  - type: image
+    src: ./images/69ca593c7c4ab46555f96501_v5-p-130x130q80.webp
+  - type: image
+    src: ./images/69ca593c24ba7e40cdfb9d5d_v1-p-130x130q80.webp
   - type: link
     url: https://indd.adobe.com/view/e026e585-2b63-4deb-b155-fb7c768f4183
     label: ORAL B
