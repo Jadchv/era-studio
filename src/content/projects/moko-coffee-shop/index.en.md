@@ -1,8 +1,9 @@
 ---
-title: "MOKO COFFEE SHOP"
-client: ""
+title: MOKO COFFEE SHOP
+client: ''
 tags: []
 ---
+
 **Fictional rebranding**
 
 This rebranding project for Moko Coffee Shop comes from a simple wish: to visually translate the warm, sensory experience you feel when you walk into this everyday place. As a regular, I wanted to capture that familiar, almost intimate atmosphere and convey it through a strong, gentle and contemporary graphic identity.

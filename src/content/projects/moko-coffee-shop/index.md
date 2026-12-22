@@ -1,8 +1,9 @@
 ---
-title: "MOKO COFFEE SHOP"
-client: ""
-tags: []
-# year: 2025
+title: MOKO COFFEE SHOP
+client: ''
+tags:
+  - Direction Artistique
+year: null
 visual: ./visual.jpg
 media:
   - type: image
@@ -44,6 +45,7 @@ media:
   - type: image
     src: ./images/19.jpg
 ---
+
 **Rebranding fictif**
 
 Ce projet de rebranding pour Moko Coffee Shop est né d'une volonté simple : traduire visuellement l'expérience sensible et chaleureuse que l'on ressent en entrant dans ce lieu du quotidien. En tant qu'habitué, j'ai voulu capter cette atmosphère familière, presque intime, et la retranscrire à travers une identité graphique forte, douce et contemporaine.
