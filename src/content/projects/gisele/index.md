@@ -7,25 +7,26 @@ year: 2024
 visual: ./visual.jpg
 media:
   - type: image
+    src: ./images/04.jpg
+  - type: image
+    src: ./images/05.jpg
+  - type: image
     src: ./images/01.jpg
   - type: image
     src: ./images/02.jpg
   - type: image
     src: ./images/03.jpg
   - type: image
-    src: ./images/04.jpg
-  - type: image
-    src: ./images/05.jpg
+    src: ./images/09.jpg
   - type: image
     src: ./images/06.jpg
   - type: image
     src: ./images/07.jpg
   - type: image
     src: ./images/08.jpg
-  - type: image
-    src: ./images/09.jpg
   - type: embed
     format: '16:9'
+    width: full
     url: https://vimeo.com/1053731787?fl=ip&fe=ec
 ---
 
