@@ -4,36 +4,78 @@ client: CIFACOM
 tags:
   - ART DIRECTION, BRANDING
 year: 2024
-visual: ./visual.jpg
+visual: images/11.jpg
 media:
   - type: image
     src: ./images/01.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/02.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/03.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/04.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/05.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/06.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/07.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/08.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/09.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/10.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/11.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/12.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/13.jpg
+    width: null
+    height: null
+    fit: fill
   - type: image
     src: ./images/14.jpg
+    width: null
+    height: null
+    fit: fill
 ---
 
 **L'évolution du graphisme sur la scène musicale urbaine**
