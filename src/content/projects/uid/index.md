@@ -15,10 +15,10 @@ media:
     labelEn: Director's Treatment
     image: ''
   - type: embed
-    width: null
-    height: null
+    width: 960
+    height: 540
     fit: fill
-    format: '4:3'
+    format: '16:9'
     url: https://vimeo.com/reviews/c3165bcd-dbfe-45a8-8b32-9d3935db0ea2/videos/1053404095
 ---
 
