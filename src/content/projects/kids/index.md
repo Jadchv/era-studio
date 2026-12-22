@@ -41,7 +41,7 @@ media:
     url: https://vimeo.com/1026463099
     label: ADIDAS RUGBY
     labelEn: ADIDAS RUGBY
-    image: ''
+    image: ./images/minia-video-adidas-rugby-2.webp
   - type: link
     width: 350
     height: null
