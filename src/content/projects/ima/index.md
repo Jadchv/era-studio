@@ -1,10 +1,13 @@
 ---
-title: "IMA"
-client: "Institut du monde arabe"
-tags: [ "Direction artistique" ]
+title: IMA
+client: Institut du monde arabe
+tags:
+  - Direction artistique
 year: 2023
 visual: ./visual.jpg
 media:
+  - type: image
+    src: ./images/69d4128c7c89126f11042b90_animation-logo-compressed.gif
   - type: image
     src: ./images/01.jpg
   - type: image

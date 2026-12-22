@@ -1,5 +1,6 @@
 ---
-title: "IMA"
-client: "Institut du monde arabe"
-tags: ["Art direction"]
+title: IMA
+client: Institut du monde arabe
+tags:
+  - Art direction
 ---
