@@ -146,10 +146,11 @@ export function lens(box: LensBox, { tilt: withTilt = true, fallback = true, ...
   };
   new ResizeObserver(draw).observe(box);
 
-  const upload = (i: number, im: HTMLImageElement) => {
+  const upload = (i: number, im: HTMLImageElement | HTMLCanvasElement) => {
     const tier = tierFor(box.clientWidth, box.clientHeight);
+    const iw = "naturalWidth" in im ? im.naturalWidth : im.width, ih = "naturalHeight" in im ? im.naturalHeight : im.height;
     const cv = document.createElement("canvas");
-    cv.width = pot(Math.min(im.naturalWidth, tier)); cv.height = pot(Math.min(im.naturalHeight, tier));
+    cv.width = pot(Math.min(iw, tier)); cv.height = pot(Math.min(ih, tier));
     cv.getContext("2d")!.drawImage(im, 0, 0, cv.width, cv.height);
     gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, texs[i]);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -158,7 +159,38 @@ export function lens(box: LensBox, { tilt: withTilt = true, fallback = true, ...
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((w) => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE));
-    ratios[i] = im.naturalWidth / im.naturalHeight; sizes[i] = cv.width;
+    ratios[i] = iw / ih; sizes[i] = cv.width;
+  };
+  // An animated GIF: copied to WebGL, a GIF only ever gives its first frame. So its frames are decoded here (gifuct-js,
+  // loaded only for a GIF) and sent to the lens one by one, at the GIF's own pace, while it is shown.
+  let anim = 0, playing = 0;
+  const animate = async (i: number, src: string) => {
+    cancelAnimationFrame(anim); anim = 0;
+    const id = ++playing;
+    if (!/\.gif(\?|$)/i.test(src)) return;
+    try {
+      const [{ parseGIF, decompressFrames }, buf] = await Promise.all([import("gifuct-js"), fetch(src).then((r) => r.arrayBuffer())]);
+      const gif = parseGIF(buf), frames = decompressFrames(gif, true);
+      if (id !== playing || frames.length < 2) return;
+      const full = document.createElement("canvas"), patch = document.createElement("canvas");
+      full.width = gif.lsd.width; full.height = gif.lsd.height;
+      const fx = full.getContext("2d")!, px = patch.getContext("2d")!;
+      let k = 0, next = 0, clear: (typeof frames)[number]["dims"] | null = null;
+      const tick = (now: number) => {
+        if (now >= next) {
+          const f = frames[k];
+          if (clear) fx.clearRect(clear.left, clear.top, clear.width, clear.height);   // "restore to background"
+          patch.width = f.dims.width; patch.height = f.dims.height;
+          const data = px.createImageData(f.dims.width, f.dims.height); data.data.set(f.patch); px.putImageData(data, 0, 0);
+          fx.drawImage(patch, f.dims.left, f.dims.top);
+          clear = f.disposalType === 2 ? f.dims : null;
+          upload(i, full); draw();
+          next = now + Math.max(20, f.delay || 100); k = (k + 1) % frames.length;
+        }
+        anim = requestAnimationFrame(tick);
+      };
+      anim = requestAnimationFrame(tick);
+    } catch { /* stays on its first frame */ }
   };
   const settle = () => { if (!fade) return; cancelAnimationFrame(fade.raf ?? 0); front = 1 - front; mix = 0; fade = null; draw(); };
   const set = (src: string) => {
@@ -167,9 +199,9 @@ export function lens(box: LensBox, { tilt: withTilt = true, fallback = true, ...
       if (n !== last) return;  // a newer image was requested meanwhile
       fitAuto(box, im);
       try {
-        if (!loaded) { upload(front, im); loaded = true; draw(); c.style.opacity = "1"; return; }
+        if (!loaded) { upload(front, im); animate(front, src); loaded = true; draw(); c.style.opacity = "1"; return; }
         settle();
-        upload(1 - front, im);
+        upload(1 - front, im); animate(1 - front, src);
         const t0 = performance.now();
         const f: { raf?: number } = (fade = {});
         const step = (now: number) => {   // dissolve to the next image
