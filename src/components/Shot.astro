@@ -7,10 +7,11 @@ import { Image } from "astro:assets";
 // frame the way the lens draws it (original size in a resized frame)
 interface Props { im: ImageMetadata; alt: string; eager?: boolean; cls?: string; vars?: string; lens?: boolean }
 const { im, alt, eager = false, cls = "", vars = "", lens = true } = Astro.props;
+const gif = im.format === "gif";   // animated: served as is (converting it would keep only its first frame)
 const widths = [640, 1000, 1400, 1800, 2400].filter((w) => w < im.width).concat(Math.min(im.width, 2400));
 ---
 <div class={`tilt shot ${cls}`} data-lens={lens ? undefined : "off"} style={`aspect-ratio:${im.width} / ${im.height};${vars}`}>
-  <Image
+  {gif ? <img src={im.src} alt={alt} width={im.width} height={im.height} loading={eager ? "eager" : "lazy"} crossorigin="anonymous" /> : <Image
     src={im}
     alt={alt}
     widths={[...new Set(widths)]}
@@ -20,5 +21,5 @@ const widths = [640, 1000, 1400, 1800, 2400].filter((w) => w < im.width).concat(
     loading={eager ? "eager" : "lazy"}
     fetchpriority={eager ? "high" : "auto"}
     crossorigin="anonymous"
-  />
+  />}
 </div>

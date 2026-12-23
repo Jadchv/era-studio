@@ -21,8 +21,9 @@ const hintEn = (await getEntry("settingsEn", "site"))?.data.introHint || "Click 
 const head = site.introImage ?? fallbackHead;
 const { introTitle: word, introSubtitle: sub, introDisc: disc, introSize: size, introColor: color } = site;
 const onlyImage = !word && !disc && !sub;   // the picture is the whole logo (its text drawn in it)
-// "Couleur unie": the picture becomes a one-colour silhouette, drawn with the picture as a mask
-const mask = color === "solid" ? (await getImage({ src: head, width: Math.min(head.width, 1200), format: "webp" })).src : null;
+// The picture, used as a mask: "Couleur unie" fills it with one colour (a silhouette); "Teinte" lays the colour over
+// the picture in multiply mode (white becomes the colour, black stays black, the details stay visible)
+const mask = color === "none" ? null : (await getImage({ src: head, width: Math.min(head.width, 1200), format: "webp" })).src;
 ---
 <script is:inline>
   // Every arrival from outside the site (another site, typed address, bookmark); not when moving between its pages
@@ -30,9 +31,9 @@ const mask = color === "solid" ? (await getImage({ src: head, width: Math.min(he
 </script>
 <div class:list={["entry", `color-${color}`]} id="intro" role="button" tabindex="0" aria-label={T.enter}>
   <div class:list={["dvd", onlyImage && "only-image"]} id="dvd" aria-hidden="true" style={`--s:${size}`}>
-    {mask
+    {color === "solid"
       ? <span class="dvd-head dvd-mask" style={`--mask:url("${mask}");aspect-ratio:${head.width} / ${head.height}`}></span>
-      : <Image src={head} alt="" width={Math.min(head.width, 1200)} class="dvd-head" loading="eager" />}
+      : <span class="dvd-head dvd-tinted" style={mask ? `--mask:url("${mask}")` : undefined}><Image src={head} alt="" width={Math.min(head.width, 1200)} loading="eager" /></span>}
     {!onlyImage && (
       <div class="dvd-logo">
         {word && <span class="dvd-word">{word}</span>}
@@ -53,9 +54,8 @@ const mask = color === "solid" ? (await getImage({ src: head, width: Math.min(he
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Each time the logo touches an edge it changes colour, like the old DVD screensavers: a new hue ("Teinte") or a
   // new solid colour ("Couleur unie"), never the same twice in a row. Nothing in "Aucune".
-  // (no blues: they would vanish on the blue screen)
-  const HUES = [0, 40, 80, 120, 160, 290, 330];
-  const COLORS = ["#ff2a2a", "#ffe500", "#2bff5c", "#22e4ff", "#ff3df0", "#ff8a00", "#ffffff"];
+  const HUES = [0, 40, 80, 120, 160, 220, 290, 330];
+  const COLORS = ["#ff2a2a", "#ffe500", "#2bff5c", "#22e4ff", "#4a6bff", "#ff3df0", "#ff8a00", "#ffffff"];
   let tone = 0;
   const recolor = () => {
     const n = intro.classList.contains("color-solid") ? COLORS.length : HUES.length;
@@ -118,9 +118,9 @@ const mask = color === "solid" ? (await getImage({ src: head, width: Math.min(he
   .entry { display: none; }
   :global(html.intro-on) { overflow: hidden; }
   :global(html.intro-on) .entry, .entry.entry-out { display: block; }
-  /* CRT screen: the blue glows brighter in the middle and darkens toward the curved edges */
+  /* CRT screen, switched on but black: a faint grey glow in the middle, darker toward the curved edges */
   .entry { position: fixed; inset: 0; z-index: 100; cursor: pointer; overflow: hidden; outline: none; transition: opacity .55s ease;
-    background: radial-gradient(ellipse 75% 70% at 50% 48%, #2a3dff 0%, #0414f2 55%, #020a9a 100%); }
+    background: radial-gradient(ellipse 75% 70% at 50% 48%, #1c1d22 0%, #0b0b0e 55%, #000 100%); }
   .entry.entry-out { opacity: 0; pointer-events: none; }
 
   /* The logo: its width is set in the CMS (px on a 1440 px wide screen, --s) and follows the screen width */
@@ -142,7 +142,10 @@ const mask = color === "solid" ? (await getImage({ src: head, width: Math.min(he
   .dvd-sub { margin-top: 4%; font-size: 8.5cqi; letter-spacing: .5em; padding-left: .5em; color: #d3dcab; font-weight: 500; }
 
   /* Colour at each bounce (script above): "Teinte" turns the whole logo's hue */
-  .color-tint .dvd-head, .color-tint .dvd-logo { filter: hue-rotate(var(--hue, 0deg)) saturate(1.4); }
+  .dvd-tinted img { display: block; width: 100%; height: auto; }
+  .color-tint .dvd-tinted::after { content: ""; position: absolute; inset: 0; background: var(--c, #fff); mix-blend-mode: multiply;
+    -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; }
+  .color-tint .dvd-logo { filter: hue-rotate(var(--hue, 0deg)) saturate(1.4); }
   /* "Couleur unie": one flat colour, the picture used as a silhouette */
   .dvd-mask { background: var(--c, #fff); -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; }
   .color-solid .dvd-word, .color-solid .dvd-disc { background-image: none; background-color: var(--c, #fff); }
@@ -152,8 +155,8 @@ const mask = color === "solid" ? (await getImage({ src: head, width: Math.min(he
      and dark rounded corners (inner shadow) for the curved glass */
   .crt { position: absolute; inset: 0; pointer-events: none; z-index: 2;
     background:
-      repeating-linear-gradient(180deg, #0000004d 0 1px, #0000 1px 3px),
-      repeating-linear-gradient(90deg, #ff00000f 0 1px, #00ff000f 1px 2px, #0000ff0f 2px 3px);
+      repeating-linear-gradient(180deg, #00000080 0 1px, #ffffff06 1px 3px),
+      repeating-linear-gradient(90deg, #ff000010 0 1px, #00ff0010 1px 2px, #0000ff10 2px 3px);
     box-shadow: inset 0 0 18vmin 4vmin #000a, inset 0 0 3px 1px #000;
     border-radius: 3vmin; animation: crt-flicker 4s steps(1) infinite; }
   .crt::after { content: ""; position: absolute; left: 0; right: 0; top: -30%; height: 30%;

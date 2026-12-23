@@ -43,6 +43,8 @@ export async function getCarousel(lang: Lang = "fr") {
 
 /** Optimised WebP copy of an image, for the scripts that load images themselves (lens, ring, preview). */
 export async function webp(src: ImageMetadata, width: number) {
+  // An animated GIF stays a GIF: the WebP conversion keeps only its first frame (often blank)
+  if (src.format === "gif") return src.src;
   const img = await getImage({ src, width: Math.min(width, src.width), format: "webp", quality: 82 });
   return img.src;
 }

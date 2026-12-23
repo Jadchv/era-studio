@@ -43,9 +43,9 @@ const nav = [
 </header>
 
 <script>
-  // Studio's local time
+  // Studio's local time, written the way the page's language writes it (14:40 in French, 02:40 PM in English)
   const el = document.getElementById("clock")!;
-  const fmt = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", timeZone: el.dataset.tz });
+  const fmt = new Intl.DateTimeFormat(document.documentElement.lang === "fr" ? "fr-FR" : "en-US", { hour: "2-digit", minute: "2-digit", timeZone: el.dataset.tz });
   const tick = () => (el.textContent = fmt.format(new Date()));
   tick(); setInterval(tick, 1000);
 </script>
