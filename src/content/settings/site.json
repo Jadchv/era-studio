@@ -69,6 +69,6 @@
   "introSize": 180,
   "introColor": "tint",
   "introTitle": "",
-  "introDisc": true,
+  "introDisc": false,
   "introSubtitle": ""
 }
