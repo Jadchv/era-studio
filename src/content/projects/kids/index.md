@@ -1,6 +1,6 @@
 ---
 title: KIDS Productions
-client: Fitness Park, BABOLAT, Adidas, Berlutti, PSG, FFF....
+client: Fitness Park, BABOLAT, Adidas, Berluti, Volvic, PSG, FFF....
 tags:
   - ART DIRECTION, CREATIVE CAMPAIGN
 year: 2023
@@ -66,6 +66,36 @@ media:
     label: FITNESS PARK
     labelEn: FITNESS PARK
     image: ./images/minia-video.webp
+  - type: link
+    width: 350
+    height: null
+    fit: fill
+    url: https://indd.adobe.com/view/097356b6-aaaa-47be-a475-3121a75755ae
+    label: BERLUTI
+    labelEn: BERLUTI
+    image: ./images/minia-berluti.webp
+  - type: embed
+    width: null
+    height: null
+    fit: fill
+    format: '16:9'
+    url: https://vimeo.com/817646979?fl=pl&fe=sh
+  - type: link
+    width: null
+    height: null
+    fit: fill
+    url: https://indd.adobe.com/view/3b450664-f086-4c2f-a745-fdb0c778dadd
+    label: VOLVIC
+    labelEn: VOLVIC
+    image: ''
+  - type: link
+    width: null
+    height: null
+    fit: fill
+    url: https://indd.adobe.com/view/5401e816-b63a-4643-bdee-ccb4a0f573be
+    label: PARIS SAINT-GERMAIN
+    labelEn: PARIS SAINT-GERMAIN
+    image: ''
 ---
 
 Au sein de **Kids Productions**, j'ai eu l'opportunité d'intervenir en tant que directeur artistique dans la conception et le développement d'univers visuels dédiés à la communication événementielle et digitale.
