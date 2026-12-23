@@ -67,7 +67,7 @@
   ],
   "introImage": "./images/logo-dvd-01.webp",
   "introSize": 180,
-  "introColor": "tint",
+  "introColor": "solid",
   "introTitle": "",
   "introDisc": false,
   "introSubtitle": ""
