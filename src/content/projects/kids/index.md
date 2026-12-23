@@ -1,6 +1,6 @@
 ---
 title: KIDS Productions
-client: Fitness Park, BABOLAT, Adidas, FFF....
+client: Fitness Park, BABOLAT, Adidas, Berlutti, PSG, FFF....
 tags:
   - ART DIRECTION, CREATIVE CAMPAIGN
 year: 2023
