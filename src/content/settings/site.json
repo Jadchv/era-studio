@@ -63,6 +63,10 @@
     {
       "name": "Transdev",
       "logo": "./images/clients/transdev.png"
+    },
+    {
+      "name": "Fjord King",
+      "logo": "./images/fk-logo-2025.webp"
     }
   ],
   "introImage": "./images/logo-dvd-01.webp",
