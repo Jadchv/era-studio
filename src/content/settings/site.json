@@ -65,10 +65,10 @@
       "logo": "./images/clients/transdev.png"
     }
   ],
-  "introImage": "./images/intro-head.png",
+  "introImage": "./images/logo-dvd-01.webp",
   "introSize": 180,
   "introColor": "tint",
-  "introTitle": "ERA",
+  "introTitle": "",
   "introDisc": true,
-  "introSubtitle": "STUDIO"
+  "introSubtitle": ""
 }
