@@ -4,7 +4,7 @@ client: Fitness Park, BABOLAT, Adidas, Berluti, Volvic, PSG, FFF....
 tags:
   - ART DIRECTION, CREATIVE CAMPAIGN
 year: 2023
-visual: ./images/adidas-rugby-jupldc-scaled.webp
+visual: ./images/minia-kids-prod.webp
 media:
   - type: image
     src: ./images/v2.webp
