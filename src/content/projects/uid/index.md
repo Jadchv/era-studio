@@ -4,7 +4,7 @@ client: CIFACOM
 tags:
   - VIDEO, VFX, CREATIVE CAMPAIGN
 year: 2024
-visual: ./visual.jpg
+visual: ./images/minia-uid.webp
 media:
   - type: link
     width: 350
