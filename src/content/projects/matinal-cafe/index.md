@@ -4,7 +4,7 @@ client: ''
 tags:
   - BRANDING
 year: 2026
-visual: ./images/tote-bag.webp
+visual: ./images/minia-matinal-cafe.webp
 media:
   - type: image
     src: ./images/tote-bag.webp
