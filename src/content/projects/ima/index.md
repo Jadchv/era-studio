@@ -4,7 +4,7 @@ client: Institut du monde arabe
 tags:
   - ART DIRECTION, REBRANDING, VISUAL IDENTITY
 year: 2023
-visual: images/69d4128c7c89126f11042b90_animation-logo-compressed.gif
+visual: ./images/minia-ima.webp
 media:
   - type: image
     src: ./images/69d4128c7c89126f11042b90_animation-logo-compressed.gif
