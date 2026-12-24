@@ -7,25 +7,30 @@ year: 2023
 visual: ./images/adidas-rugby-jupldc-scaled.webp
 media:
   - type: image
-    src: ./images/69ca593c1a2aa41cc6bda0fc_v2-p-130x130q80.webp
+    src: ./images/v2.webp
     width: null
     height: null
     fit: original
   - type: image
-    src: ./images/69ca593cfbaa4fe97894932b_v3-p-130x130q80.webp
+    src: ./images/v3.webp
     width: null
     height: null
     fit: original
   - type: image
-    src: ./images/69ca593c7c4ab46555f96501_v5-p-130x130q80.webp
+    src: ./images/v5.webp
     width: null
     height: null
     fit: original
   - type: image
-    src: ./images/69ca593c24ba7e40cdfb9d5d_v1-p-130x130q80.webp
+    src: ./images/v1.webp
     width: null
     height: null
     fit: original
+  - type: image
+    src: ./images/v4.webp
+    width: null
+    height: null
+    fit: fill
   - type: link
     width: 350
     height: null
