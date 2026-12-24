@@ -4,7 +4,7 @@ client: Durex
 tags:
   - BRANDING, CREATIVE CAMPAIGN
 year: 2024
-visual: images/03.jpg
+visual: ./images/minia-durex.webp
 media:
   - type: image
     src: ./images/01.jpg
